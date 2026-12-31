@@ -7,8 +7,9 @@ set -e  # Exit on error
 # Version configurations
 ELTOR_APP_VERSION="0.0.18"
 ELTORD_VERSION="0.0.2"
-# The Mac app is a file of the website. script.js has the same address.
+# The apps are files of the website. script.js has the same addresses.
 MAC_APP_URL="https://oniontunnels.com/downloads/Onion-Tunnels-0.0.19-apple-silicon.dmg"
+LINUX_APP_URL="https://oniontunnels.com/downloads/Onion-Tunnels-0.0.19-amd64.deb"
 DOWNLOAD_URL=""
 
 # Colors for output
@@ -104,8 +105,8 @@ fetch_release_info() {
         return
     fi
     
-    # The Mac app comes from the website, not from GitHub
-    if [ "$OS_TYPE" = "Darwin" ]; then
+    # These apps come from the website, not from GitHub
+    if [ "$OS_TYPE" = "Darwin" ] || [ "$OS_TYPE-$ARCH_TYPE" = "Linux-x86_64" ]; then
         return
     fi
     
@@ -178,7 +179,9 @@ get_asset_name() {
             if [ "$ARCH_TYPE" = "aarch64" ]; then
                 ASSET_PATTERN="arm64.*deb"
             else
-                ASSET_PATTERN="amd64.*deb"
+                DOWNLOAD_URL="$LINUX_APP_URL"
+                FILENAME=$(basename "$DOWNLOAD_URL")
+                return
             fi
             ASSET_EXT="deb"
             ;;
@@ -264,21 +267,23 @@ install_package() {
             print_info "    3. Click 'Open Anyway' next to the message about the app"
             print_info "\n  Method 2:"
             print_info "    1. Go to Applications folder"
-            print_info "    2. Right-click eltor.app and select 'Open'"
+            print_info "    2. Right-click Onion Tunnels and select 'Open'"
             print_info "    3. Click 'Open' in the dialog that appears"
             print_info "\nThis only needs to be done once.\n"
+            if [ -d /Applications/eltor.app ]; then
+                print_warning "The old version is called eltor. Quit it and delete eltor.app from Applications."
+            fi
             ;;
             
         Linux)
             if command_exists dpkg; then
                 print_info "Installing .deb package..."
-                if sudo dpkg -i "$DOWNLOAD_PATH"; then
-                    print_success "Onion Tunnels installed successfully!"
-                    print_info "Run 'eltor' to start the application"
-                else
-                    print_warning "Installation had issues, trying to fix dependencies..."
-                    sudo apt-get install -f -y || print_error "Could not fix dependencies automatically"
+                if ! sudo dpkg -i "$DOWNLOAD_PATH"; then
+                    print_info "Installing the packages it needs..."
+                    sudo apt-get install -f -y || error_exit "Could not install the packages it needs"
                 fi
+                print_success "Onion Tunnels installed successfully!"
+                print_info "Open Onion Tunnels from your applications menu"
             else
                 print_error "dpkg not found. Please install manually:"
                 print_info "Download: $DOWNLOAD_URL"
