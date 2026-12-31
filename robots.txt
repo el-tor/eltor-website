@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eltor.app/sitemap.xml
+Sitemap: https://oniontunnels.com/sitemap.xml

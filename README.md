@@ -2,7 +2,7 @@
 
 Official website for Onion Tunnels.
 
-🌐 **Live Site:** https://eltor.app
+🌐 **Live Site:** https://oniontunnels.com
 
 ## About
 
@@ -36,7 +36,7 @@ Visit `http://localhost:8000` in your browser.
 
 ## DNS Configuration for Custom Domain
 
-To set up the custom domain `eltor.app` with GitHub Pages:
+To set up the custom domain `oniontunnels.com` with GitHub Pages:
 
 ### Step 1: Configure DNS Records
 
@@ -73,14 +73,14 @@ Value: el-tor.github.io
 ### Step 2: Enable GitHub Pages
 
 1. Go to repository Settings → Pages
-2. Under "Source", select the `main` branch and root `/` folder
-3. Under "Custom domain", enter `eltor.app`
+2. Under "Source", select the `master` branch and root `/` folder
+3. Under "Custom domain", enter `oniontunnels.com`
 4. Wait for DNS check to complete (can take up to 24 hours)
 5. Enable "Enforce HTTPS" once DNS is verified
 
 ### Step 3: Verify Setup
 
-- Check DNS propagation: `dig eltor.app`
+- Check DNS propagation: `dig oniontunnels.com`
 - Verify CNAME file exists in repository root
 - Confirm GitHub Pages is serving from custom domain
 
@@ -88,13 +88,13 @@ Value: el-tor.github.io
 
 ```bash
 # Check A records
-dig eltor.app +short
+dig oniontunnels.com +short
 
 # Check CNAME propagation
-dig www.eltor.app +short
+dig www.oniontunnels.com +short
 
 # Full DNS info
-nslookup eltor.app
+nslookup oniontunnels.com
 ```
 
 Expected output should show the GitHub Pages IP addresses.
