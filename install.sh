@@ -7,6 +7,9 @@ set -e  # Exit on error
 # Version configurations
 ELTOR_APP_VERSION="0.0.18"
 ELTORD_VERSION="0.0.2"
+# The Mac app is a file of the website. script.js has the same address.
+MAC_APP_URL="https://oniontunnels.com/downloads/Onion-Tunnels-0.0.19-apple-silicon.dmg"
+DOWNLOAD_URL=""
 
 # Colors for output
 RED='\033[0;31m'
@@ -101,6 +104,11 @@ fetch_release_info() {
         return
     fi
     
+    # The Mac app comes from the website, not from GitHub
+    if [ "$OS_TYPE" = "Darwin" ]; then
+        return
+    fi
+    
     print_info "Fetching latest release information..."
     
     RELEASE_URL="https://api.github.com/repos/el-tor/eltor-app/releases/latest"
@@ -112,9 +120,9 @@ fetch_release_info() {
     
     # Extract version tag
     if [ "$HAS_JQ" = true ]; then
-        VERSION=$(echo "$RELEASE_JSON" | jq -r '.tag_name')
+        VERSION=$(printf '%s\n' "$RELEASE_JSON" | jq -r '.tag_name')
     else
-        VERSION=$(echo "$RELEASE_JSON" | grep -o '"tag_name": *"[^"]*"' | head -1 | sed 's/.*: *"\([^"]*\)".*/\1/')
+        VERSION=$(printf '%s\n' "$RELEASE_JSON" | grep -o '"tag_name": *"[^"]*"' | head -1 | sed 's/.*: *"\([^"]*\)".*/\1/')
     fi
     
     if [ -z "$VERSION" ] || [ "$VERSION" = "null" ]; then
@@ -159,9 +167,12 @@ get_asset_name() {
     # Regular eltor-app installation
     case "$OS_TYPE" in
         Darwin)
-            # macOS uses universal DMG for both architectures
-            ASSET_PATTERN="universal.*dmg"
-            ASSET_EXT="dmg"
+            if [ "$ARCH_TYPE" != "aarch64" ]; then
+                error_exit "The Mac app needs an Apple chip (M1 or later)."
+            fi
+            DOWNLOAD_URL="$MAC_APP_URL"
+            FILENAME=$(basename "$DOWNLOAD_URL")
+            return
             ;;
         Linux)
             if [ "$ARCH_TYPE" = "aarch64" ]; then
@@ -190,13 +201,18 @@ find_download_url() {
         return
     fi
     
+    if [ -n "$DOWNLOAD_URL" ]; then
+        print_success "Found: $FILENAME"
+        return
+    fi
+    
     print_info "Finding download URL for your platform..."
     
     if [ "$HAS_JQ" = true ]; then
-        DOWNLOAD_URL=$(echo "$RELEASE_JSON" | jq -r ".assets[] | select(.name | test(\"$ASSET_PATTERN\"; \"i\")) | .browser_download_url" | head -1)
+        DOWNLOAD_URL=$(printf '%s\n' "$RELEASE_JSON" | jq -r ".assets[] | select(.name | test(\"$ASSET_PATTERN\"; \"i\")) | .browser_download_url" | head -1)
     else
         # Fallback: extract browser_download_url matching our pattern
-        DOWNLOAD_URL=$(echo "$RELEASE_JSON" | grep -o '"browser_download_url": *"[^"]*'"$ASSET_EXT"'"' | grep -i "$ASSET_EXT" | head -1 | sed 's/.*: *"\([^"]*\)".*/\1/')
+        DOWNLOAD_URL=$(printf '%s\n' "$RELEASE_JSON" | grep -o '"browser_download_url": *"[^"]*'"$ASSET_EXT"'"' | grep -i "$ASSET_EXT" | head -1 | sed 's/.*: *"\([^"]*\)".*/\1/')
     fi
     
     if [ -z "$DOWNLOAD_URL" ] || [ "$DOWNLOAD_URL" = "null" ]; then

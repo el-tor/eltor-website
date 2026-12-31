@@ -3,6 +3,9 @@
 // Version configuration - update this when releasing new versions
 const ELTOR_VERSION = '0.0.18';
 
+// The Mac app is a file of this site. install.sh has the same address.
+const MAC_APP = 'downloads/Onion-Tunnels-0.0.19-apple-silicon.dmg';
+
 document.addEventListener('DOMContentLoaded', () => {
     initCopyButtons();
     markPlatform();
@@ -17,8 +20,9 @@ document.addEventListener('DOMContentLoaded', () => {
  * Direct download URL of the current release for 'macos' or 'linux'
  */
 function getDownloadUrl(platform) {
+    if (platform === 'macos') return MAC_APP;
     const base = `https://github.com/el-tor/eltor-app/releases/download/v${ELTOR_VERSION}/eltor_vpn_${ELTOR_VERSION}`;
-    return platform === 'macos' ? `${base}_universal.dmg` : `${base}_${getLinuxArch()}.deb`;
+    return `${base}_${getLinuxArch()}.deb`;
 }
 
 function getLinuxArch() {
