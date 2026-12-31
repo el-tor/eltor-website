@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/svg+xml" href="assets/onion-tunnels-icon.svg?v=1" />
-    <link rel="stylesheet" href="styles.css?v=20261231zzr" />
+    <link rel="stylesheet" href="styles.css?v=20261231zzy" />
 
     <!-- D3.js and TopoJSON draw the map behind the hero -->
     <script defer src="https://d3js.org/d3.v7.min.js"></script>
@@ -99,13 +99,6 @@
         <div id="map-background" class="map-background" aria-hidden="true"></div>
         <div class="container hero-grid">
           <div class="hero-text">
-            <p class="hero-encryption">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="4.5" y="10" width="15" height="11" rx="2.5" />
-                <path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.5v2" />
-              </svg>
-              End to End Encrypted. Onion Routed.
-            </p>
             <h1>Open a private tunnel to any device <em>(or&nbsp;friend)</em> you trust. <span>Then share</span></h1>
             <ul class="shares">
               <li class="share-files"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5" /></svg>Files</li>
@@ -155,40 +148,47 @@
               <span class="block block-chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z" /></svg>Chat</span>
             </div>
           </div>
-        </div>
 
-        <!-- script.js points the main button at the visitor's platform -->
-        <div class="container get-buttons">
-          <a href="https://github.com/el-tor/eltor-app/releases" class="button button-main" id="hero-download" data-download>
-            <svg class="hero-download-icon" width="22" height="22" fill="currentColor" aria-hidden="true" hidden>
-              <use href="#icon-linux" />
-            </svg>
-            <span id="hero-download-label">Download the app</span>
-          </a>
-          <a
-            href="downloads/Onion-Tunnels-0.0.19-apple-silicon.dmg"
-            class="button hero-download-alt"
-            data-platform="macos"
-            title="For Macs with an Apple chip (M1 or later)"
-          >
-            <svg width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#icon-macos" /></svg>
-            macOS
-          </a>
-          <a
-            href="https://github.com/el-tor/eltor-app/releases"
-            class="button hero-download-alt"
-            data-platform="linux"
-          >
-            <svg width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#icon-linux" /></svg>
-            Linux
-          </a>
-          <span class="get-try">or <a href="#try">try it right here</a></span>
+          <!-- script.js points the main button at the visitor's platform -->
+          <div class="get-buttons">
+            <a href="https://github.com/el-tor/eltor-app/releases" class="button button-main" id="hero-download" data-download>
+              <svg class="hero-download-icon" width="22" height="22" fill="currentColor" aria-hidden="true" hidden>
+                <use href="#icon-linux" />
+              </svg>
+              <span id="hero-download-label">Download the app</span>
+            </a>
+            <a
+              href="downloads/Onion-Tunnels-0.0.19-apple-silicon.dmg"
+              class="button hero-download-alt"
+              data-platform="macos"
+              title="For Macs with an Apple chip (M1 or later)"
+            >
+              <svg width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#icon-macos" /></svg>
+              macOS
+            </a>
+            <a
+              href="https://github.com/el-tor/eltor-app/releases"
+              class="button hero-download-alt"
+              data-platform="linux"
+            >
+              <svg width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#icon-linux" /></svg>
+              Linux
+            </a>
+            <span class="get-try">or <a href="#try">try it right here</a></span>
+          </div>
         </div>
       </section>
 
       <!-- What it is, and what it is not -->
       <section class="section section-tint get" id="get">
         <div class="container">
+          <p class="hero-encryption">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4.5" y="10" width="15" height="11" rx="2.5" />
+              <path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.5v2" />
+            </svg>
+            End to End Encrypted. Onion Routed.
+          </p>
           <h2 class="huge"><span>Connect services.</span> <span>Not networks.</span></h2>
           <p class="tidbit get-is"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-info" /></svg><span>A private connector to your own devices, or to someone you trust.</span></p>
           <ul class="nots">
