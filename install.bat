@@ -1,6 +1,6 @@
 @echo off
-REM El Tor Installer Script for Windows
-REM Detects architecture, downloads the appropriate binary, and installs El Tor
+REM Onion Tunnels Installer Script for Windows
+REM Detects architecture, downloads the appropriate binary, and installs Onion Tunnels
 
 setlocal enabledelayedexpansion
 
@@ -22,14 +22,14 @@ set "NC=[0m"
 
 echo.
 echo %PURPLE%━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━%NC%
-echo %PURPLE%   El Tor Installer%NC%
+echo %PURPLE%   Onion Tunnels Installer%NC%
 echo %PURPLE%━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━%NC%
 echo.
 
 if "%INSTALL_DAEMON%"=="true" (
-    echo %BLUE%ℹ%NC% Installing eltord daemon...
+    echo %BLUE%ℹ%NC% Installing relay daemon...
 ) else (
-    echo %BLUE%ℹ%NC% Installing El Tor VPN...
+    echo %BLUE%ℹ%NC% Installing Onion Tunnels...
 )
 
 REM Detect architecture
@@ -61,13 +61,13 @@ mkdir "%TEMP_DIR%"
 
 if "%INSTALL_DAEMON%"=="true" (
     REM Install eltord daemon
-    echo %BLUE%ℹ%NC% Using eltord version: v%ELTORD_VERSION%
+    echo %BLUE%ℹ%NC% Using relay daemon version: v%ELTORD_VERSION%
     set DOWNLOAD_URL=https://github.com/el-tor/eltord/releases/download/v%ELTORD_VERSION%/eltord-windows-x86_64.zip
     set FILENAME=eltord-windows-x86_64.zip
     set INSTALL_DIR=%USERPROFILE%\bin
     set BINARY_NAME=eltord.exe
     
-    echo %BLUE%ℹ%NC% Downloading eltord daemon...
+    echo %BLUE%ℹ%NC% Downloading relay daemon...
     curl -L --progress-bar -o "%TEMP_DIR%\!FILENAME!" "!DOWNLOAD_URL!"
     if errorlevel 1 (
         echo %RED%✗%NC% Download failed
@@ -101,7 +101,7 @@ if "%INSTALL_DAEMON%"=="true" (
     for /r "%TEMP_DIR%" %%f in (eltord.exe) do (
         if exist "%%f" (
             copy "%%f" "!INSTALL_DIR!\eltord.exe" >nul
-            echo %GREEN%✓%NC% eltord installed successfully!
+            echo %GREEN%✓%NC% Relay daemon installed successfully!
             goto :daemon_installed
         )
     )
@@ -114,7 +114,7 @@ if "%INSTALL_DAEMON%"=="true" (
     :daemon_installed
     echo.
     echo %GREEN%━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━%NC%
-    echo %GREEN%eltord daemon installation complete!%NC%
+    echo %GREEN%Relay daemon installation complete!%NC%
     echo %GREEN%━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━%NC%
     echo.
     echo %YELLOW%⚠%NC% Make sure %USERPROFILE%\bin is in your PATH
@@ -131,7 +131,7 @@ if "%INSTALL_DAEMON%"=="true" (
     echo %BLUE%ℹ%NC% Support: https://github.com/el-tor/eltord/issues
     
 ) else (
-    REM Install El Tor VPN
+    REM Install Onion Tunnels
     echo %BLUE%ℹ%NC% Fetching latest release information...
     
     REM Use PowerShell to get JSON and extract version

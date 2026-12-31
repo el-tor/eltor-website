@@ -1,6 +1,6 @@
 #!/bin/sh
-# El Tor Installer Script
-# Detects OS and architecture, downloads the appropriate binary, and installs El Tor
+# Onion Tunnels Installer Script
+# Detects OS and architecture, downloads the appropriate binary, and installs Onion Tunnels
 
 set -e  # Exit on error
 
@@ -35,7 +35,7 @@ print_warning() {
 
 print_header() {
     printf "\n${PURPLE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}\n"
-    printf "${PURPLE}   El Tor Installer${NC}\n"
+    printf "${PURPLE}   Onion Tunnels Installer${NC}\n"
     printf "${PURPLE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}\n\n"
 }
 
@@ -96,7 +96,7 @@ check_dependencies() {
 # Fetch latest release info from GitHub
 fetch_release_info() {
     if [ "$INSTALL_DAEMON" = true ]; then
-        print_info "Using eltord version: v$ELTORD_VERSION"
+        print_info "Using relay daemon version: v$ELTORD_VERSION"
         VERSION="v$ELTORD_VERSION"
         return
     fi
@@ -212,7 +212,7 @@ find_download_url() {
 
 # Download the file
 download_file() {
-    print_info "Downloading $([ "$INSTALL_DAEMON" = true ] && echo "eltord daemon" || echo "El Tor")..."
+    print_info "Downloading $([ "$INSTALL_DAEMON" = true ] && echo "relay daemon" || echo "Onion Tunnels")..."
     
     TEMP_DIR=$(mktemp -d)
     DOWNLOAD_PATH="$TEMP_DIR/$FILENAME"
@@ -232,12 +232,12 @@ install_package() {
         return
     fi
     
-    print_info "Installing El Tor..."
+    print_info "Installing Onion Tunnels..."
     
     case "$OS_TYPE" in
         Darwin)
             print_info "Opening .dmg installer..."
-            print_warning "Please drag El Tor to your Applications folder when the installer opens"
+            print_warning "Please drag the app to your Applications folder when the installer opens"
             open "$DOWNLOAD_PATH"
             print_success "Installer opened. Follow the on-screen instructions."
             print_warning "\n⚠️  Security Notice:"
@@ -245,7 +245,7 @@ install_package() {
             print_info "\n  Method 1 (Easiest):"
             print_info "    1. Go to System Settings > Privacy & Security"
             print_info "    2. Scroll down to Security section"
-            print_info "    3. Click 'Open Anyway' next to the El Tor message"
+            print_info "    3. Click 'Open Anyway' next to the message about the app"
             print_info "\n  Method 2:"
             print_info "    1. Go to Applications folder"
             print_info "    2. Right-click eltor.app and select 'Open'"
@@ -257,7 +257,7 @@ install_package() {
             if command_exists dpkg; then
                 print_info "Installing .deb package..."
                 if sudo dpkg -i "$DOWNLOAD_PATH"; then
-                    print_success "El Tor installed successfully!"
+                    print_success "Onion Tunnels installed successfully!"
                     print_info "Run 'eltor' to start the application"
                 else
                     print_warning "Installation had issues, trying to fix dependencies..."
@@ -272,7 +272,7 @@ install_package() {
             
         Windows)
             print_info "Opening Windows installer..."
-            print_warning "Please run the downloaded .exe file to install El Tor"
+            print_warning "Please run the downloaded .exe file to install Onion Tunnels"
             print_info "Location: $DOWNLOAD_PATH"
             # Try to open the file
             start "$DOWNLOAD_PATH" 2>/dev/null || cmd.exe /c start "$DOWNLOAD_PATH" 2>/dev/null || true
@@ -283,7 +283,7 @@ install_package() {
 
 # Install eltord daemon
 install_daemon() {
-    print_info "Installing eltord daemon..."
+    print_info "Installing relay daemon..."
     
     # Check for unzip
     if ! command_exists unzip; then
@@ -328,7 +328,7 @@ install_daemon() {
                 sudo chmod +x "$INSTALL_DIR/eltord"
             fi
             
-            print_success "eltord installed successfully!"
+            print_success "Relay daemon installed successfully!"
             print_info "Run 'eltord --help' to see available commands"
             ;;
             
@@ -364,7 +364,7 @@ main() {
     INSTALL_DAEMON=false
     if [ "$1" = "--daemon" ]; then
         INSTALL_DAEMON=true
-        print_info "Installing eltord daemon..."
+        print_info "Installing relay daemon..."
     fi
     
     detect_os
@@ -378,7 +378,7 @@ main() {
     
     if [ "$INSTALL_DAEMON" = true ]; then
         print_success "\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-        print_success "eltord daemon installation complete!"
+        print_success "Relay daemon installation complete!"
         print_success "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
         
         print_info "Next steps:"
@@ -390,11 +390,11 @@ main() {
         print_info "Support: https://github.com/el-tor/eltord/issues"
     else
         print_success "\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-        print_success "El Tor installation complete!"
+        print_success "Onion Tunnels installation complete!"
         print_success "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
         
         print_info "Next steps:"
-        printf "  1. Launch El Tor from your applications\n"
+        printf "  1. Launch the app from your applications\n"
         printf "  2. Configure your Lightning wallet\n"
         printf "  3. Start browsing privately or run a relay\n\n"
         

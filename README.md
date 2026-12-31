@@ -1,17 +1,17 @@
-# El Tor Website
+# Onion Tunnels Website
 
-Official marketing website for El Tor - High Bandwidth Tor Network with Bitcoin Lightning Incentives.
+Official website for Onion Tunnels.
 
 🌐 **Live Site:** https://eltor.app
 
 ## About
 
-This repository contains the static website for El Tor, featuring:
+This repository contains the static website for Onion Tunnels, featuring:
 - Quick install via curl command
-- Platform-specific downloads (macOS, Linux, Windows)
-- Installation tutorial video
+- Platform-specific downloads (macOS, Linux)
+- What Onion Tunnels does, with screenshots of the app (sample data)
 - Relay operator information
-- Dark theme matching the El Tor app
+- Dark theme matching the app
 
 ## Local Development
 
@@ -116,7 +116,7 @@ eltor-website/
 ## Technologies
 
 - Pure HTML5, CSS3, JavaScript (no frameworks)
-- Dark theme using El Tor brand colors
+- Dark theme using the app's brand colors
 - Glassmorphism effects
 - Responsive design
 - Platform detection
@@ -151,4 +151,4 @@ MIT License - see [LICENSE](LICENSE) file for details
 
 ---
 
-Built with 💜 by the El Tor community
+Built with 💜 by the Onion Tunnels community

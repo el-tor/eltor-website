@@ -1,160 +1,30 @@
-// El Tor Website Interactive Scripts
+// Onion Tunnels website scripts
 
 // Version configuration - update this when releasing new versions
 const ELTOR_VERSION = '0.0.18';
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize features
     initCopyButtons();
-    detectPlatform();
-    initSmoothScroll();
+    markPlatform();
     setupDownloadLinks();
+    setupHeroDownload();
+    setupSpeedTest();
     initNavToggle();
+    document.getElementById('current-year').textContent = new Date().getFullYear();
 });
 
 /**
- * Setup download links with direct download URLs
+ * Direct download URL of the current release for 'macos' or 'linux'
  */
-function setupDownloadLinks() {
-    const macosCard = document.getElementById('download-macos');
-    const linuxCard = document.getElementById('download-linux');
-    
-    if (macosCard) {
-        // Universal macOS DMG
-        macosCard.href = `https://github.com/el-tor/eltor-app/releases/download/v${ELTOR_VERSION}/eltor_vpn_${ELTOR_VERSION}_universal.dmg`;
-    }
-    
-    if (linuxCard) {
-        // Detect Linux architecture
-        const isArm = /aarch64|arm64/i.test(navigator.userAgent) || 
-                      /aarch64|arm64/i.test(navigator.platform);
-        
-        const arch = isArm ? 'arm64' : 'amd64';
-        linuxCard.href = `https://github.com/el-tor/eltor-app/releases/download/v${ELTOR_VERSION}/eltor_vpn_${ELTOR_VERSION}_${arch}.deb`;
-    }
+function getDownloadUrl(platform) {
+    const base = `https://github.com/el-tor/eltor-app/releases/download/v${ELTOR_VERSION}/eltor_vpn_${ELTOR_VERSION}`;
+    return platform === 'macos' ? `${base}_universal.dmg` : `${base}_${getLinuxArch()}.deb`;
 }
 
-/**
- * Copy to clipboard functionality for install commands
- */
-function initCopyButtons() {
-    // Main install command copy button
-    const copyBtn = document.getElementById('copy-btn');
-    const installCommand = document.getElementById('install-command');
-    
-    if (copyBtn && installCommand) {
-        copyBtn.addEventListener('click', () => {
-            copyToClipboard(installCommand.textContent, copyBtn);
-        });
-    }
-    
-    // Relay install command copy button
-    const relayBtn = document.querySelector('.copy-relay-btn');
-    const relayCommand = document.querySelector('.relay-terminal code');
-    
-    if (relayBtn && relayCommand) {
-        relayBtn.addEventListener('click', () => {
-            copyToClipboard(relayCommand.textContent, relayBtn);
-        });
-    }
-}
-
-/**
- * Copy text to clipboard with visual feedback
- */
-function copyToClipboard(text, button) {
-    navigator.clipboard.writeText(text).then(() => {
-        // Visual feedback
-        button.classList.add('copied');
-        
-        // Change icon to checkmark
-        const originalHTML = button.innerHTML;
-        button.innerHTML = `
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-        `;
-        
-        // Reset after 2 seconds
-        setTimeout(() => {
-            button.classList.remove('copied');
-            button.innerHTML = originalHTML;
-        }, 2000);
-    }).catch(err => {
-        console.error('Failed to copy:', err);
-        // Fallback for older browsers
-        fallbackCopy(text);
-    });
-}
-
-/**
- * Fallback copy method for older browsers
- */
-function fallbackCopy(text) {
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-    try {
-        document.execCommand('copy');
-    } catch (err) {
-        console.error('Fallback copy failed:', err);
-    }
-    document.body.removeChild(textarea);
-}
-
-/**
- * Detect user's platform and highlight appropriate download button
- */
-function detectPlatform() {
-    const platform = getPlatform();
-    
-    console.log('Detected platform:', platform);
-    
-    // Show Windows install note only on Windows
-    const windowsNote = document.querySelector('.windows-only-note');
-    console.log('Windows note element:', windowsNote);
-    if (windowsNote) {
-        if (platform === 'windows') {
-            windowsNote.style.display = 'block';
-            console.log('Windows note displayed');
-        } else {
-            windowsNote.style.display = 'none';
-            console.log('Windows note hidden (not Windows)');
-        }
-    }
-    
-    // Map platform to download card IDs
-    const platformMap = {
-        'macos': 'download-macos',
-        'linux': 'download-linux',
-        'windows': 'download-windows'
-    };
-    
-    const cardId = platformMap[platform];
-    if (cardId) {
-        const card = document.getElementById(cardId);
-        if (card) {
-            card.classList.add('platform-detected');
-            
-            // Update download badge text
-            const badge = card.querySelector('.download-badge');
-            if (badge) {
-                badge.textContent = 'Download for your platform';
-            }
-            
-            // Scroll to download section on first visit (optional)
-            // Uncomment if you want auto-scroll behavior
-            // if (!sessionStorage.getItem('visited')) {
-            //     sessionStorage.setItem('visited', 'true');
-            //     setTimeout(() => {
-            //         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            //     }, 1000);
-            // }
-        }
-    }
+function getLinuxArch() {
+    const isArm = /aarch64|arm64/i.test(navigator.userAgent) ||
+                  /aarch64|arm64/i.test(navigator.platform);
+    return isArm ? 'arm64' : 'amd64';
 }
 
 /**
@@ -163,308 +33,213 @@ function detectPlatform() {
 function getPlatform() {
     const userAgent = navigator.userAgent.toLowerCase();
     const platform = navigator.platform.toLowerCase();
-    
-    // Check for macOS
-    if (platform.includes('mac') || userAgent.includes('mac')) {
-        return 'macos';
+
+    // Phones and tablets have no build. Their user agents also mention "Mac" or "Linux".
+    if (/android|iphone|ipad|ipod/.test(userAgent) ||
+        (platform.includes('mac') && navigator.maxTouchPoints > 1)) {
+        return null;
     }
-    
-    // Check for Windows
-    if (platform.includes('win') || userAgent.includes('win')) {
-        return 'windows';
-    }
-    
-    // Check for Linux
-    if (platform.includes('linux') || userAgent.includes('linux')) {
-        return 'linux';
-    }
-    
-    // Default to null if platform cannot be determined
+    if (platform.includes('mac') || userAgent.includes('mac')) return 'macos';
+    if (platform.includes('win') || userAgent.includes('win')) return 'windows';
+    if (platform.includes('linux') || userAgent.includes('linux')) return 'linux';
     return null;
 }
 
 /**
- * Smooth scroll for navigation links
+ * Setup download links with direct download URLs
  */
-function initSmoothScroll() {
-    const links = document.querySelectorAll('a[href^="#"]');
-    
-    links.forEach(link => {
-        link.addEventListener('click', (e) => {
-            const href = link.getAttribute('href');
-            
-            // Skip if it's just "#"
-            if (href === '#') return;
-            
-            e.preventDefault();
-            
-            const targetId = href.substring(1);
-            const targetElement = document.getElementById(targetId);
-            
-            if (targetElement) {
-                const headerOffset = 80; // Account for fixed header
-                const elementPosition = targetElement.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                });
+function setupDownloadLinks() {
+    ['macos', 'linux'].forEach(platform => {
+        const link = document.querySelector(`.hero-download-alt[data-platform="${platform}"]`);
+        if (link) link.href = getDownloadUrl(platform);
+    });
+
+    // Without a build for the visitor's platform (Windows, phones) the buttons
+    // keep their link to the list of releases.
+    const own = getPlatform();
+    if (own !== 'macos' && own !== 'linux') return;
+    document.querySelectorAll('[data-download]').forEach(link => {
+        link.href = getDownloadUrl(own);
+    });
+}
+
+/**
+ * Name the visitor's platform on the main hero button
+ */
+function setupHeroDownload() {
+    const button = document.getElementById('hero-download');
+    const platform = getPlatform();
+    if (!button || (platform !== 'macos' && platform !== 'linux')) return;
+
+    document.getElementById('hero-download-label').textContent =
+        `Download for ${platform === 'macos' ? 'macOS' : 'Linux'}`;
+
+    const icon = button.querySelector('.hero-download-icon');
+    icon.querySelector('use').setAttribute('href', `#icon-${platform}`);
+    icon.removeAttribute('hidden');
+
+    // The main button already covers this platform
+    document.querySelector(`.hero-download-alt[data-platform="${platform}"]`).hidden = true;
+}
+
+/**
+ * Show the Windows note on Windows
+ */
+function markPlatform() {
+    const windowsNote = document.querySelector('.windows-only-note');
+    if (windowsNote) windowsNote.hidden = getPlatform() !== 'windows';
+}
+
+/**
+ * Copy buttons next to the install commands
+ */
+function initCopyButtons() {
+    document.querySelectorAll('.terminal').forEach(terminal => {
+        const button = terminal.querySelector('.copy-btn');
+        const code = terminal.querySelector('code');
+        button.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(code.textContent);
+            } catch {
+                // No clipboard access: select the command so it can be copied by hand
+                getSelection().selectAllChildren(code);
+                return;
             }
+            const icon = button.innerHTML;
+            if (button.classList.contains('copied')) return;
+            button.classList.add('copied');
+            button.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 6-11 11-5-5" /></svg>';
+            setTimeout(() => {
+                button.classList.remove('copied');
+                button.innerHTML = icon;
+            }, 2000);
         });
     });
 }
 
 /**
- * Add animation on scroll (optional enhancement)
- */
-function initScrollAnimations() {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-    
-    // Observe elements that should animate
-    const animatedElements = document.querySelectorAll('.feature-card, .download-card, .relay-card');
-    animatedElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
-}
-
-// Initialize scroll animations (optional - uncomment if desired)
-// initScrollAnimations();
-
-/**
- * Track analytics (placeholder for future implementation)
- */
-function trackDownload(platform) {
-    // Placeholder for analytics tracking
-    console.log(`Download initiated for platform: ${platform}`);
-    
-    // Future: Add Google Analytics, Plausible, or other tracking here
-    // Example: gtag('event', 'download', { platform: platform });
-}
-
-// Add download tracking to download cards
-document.querySelectorAll('.download-card').forEach(card => {
-    card.addEventListener('click', () => {
-        const platform = card.id.replace('download-', '');
-        trackDownload(platform);
-    });
-});
-
-/**
- * Add keyboard shortcuts for power users
- */
-document.addEventListener('keydown', (e) => {
-    // Ctrl/Cmd + K to focus on search (if we add search later)
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-        e.preventDefault();
-        // Future: implement search
-    }
-    
-    // Ctrl/Cmd + C when hovering over terminal to copy
-    if ((e.ctrlKey || e.metaKey) && e.key === 'c') {
-        const activeElement = document.activeElement;
-        if (activeElement.closest('.terminal-block')) {
-            const code = activeElement.closest('.terminal-block').querySelector('code');
-            if (code) {
-                copyToClipboard(code.textContent, activeElement.querySelector('.copy-btn'));
-            }
-        }
-    }
-});
-
-/**
- * Enhance video loading with YouTube API (optional)
- */
-function initYouTubePlayer() {
-    // Load YouTube IFrame API
-    const tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    const firstScriptTag = document.getElementsByTagName('script')[0];
-    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-    
-    // This function will be called when the YouTube API is ready
-    window.onYouTubeIframeAPIReady = () => {
-        // Future: Add player controls or analytics
-        console.log('YouTube API ready');
-    };
-}
-
-// Uncomment to enable YouTube API features
-// initYouTubePlayer();
-
-/**
- * Add "Back to Top" button (optional enhancement)
- */
-function initBackToTop() {
-    const button = document.createElement('button');
-    button.innerHTML = '↑';
-    button.className = 'back-to-top';
-    button.style.cssText = `
-        position: fixed;
-        bottom: 2rem;
-        right: 2rem;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        background: var(--purple-7);
-        color: white;
-        border: none;
-        font-size: 1.5rem;
-        cursor: pointer;
-        opacity: 0;
-        transition: opacity 0.3s ease, transform 0.3s ease;
-        z-index: 1000;
-        display: none;
-    `;
-    
-    document.body.appendChild(button);
-    
-    // Show/hide based on scroll position
-    window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 300) {
-            button.style.display = 'block';
-            setTimeout(() => button.style.opacity = '1', 10);
-        } else {
-            button.style.opacity = '0';
-            setTimeout(() => button.style.display = 'none', 300);
-        }
-    });
-    
-    button.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
-    
-    button.addEventListener('mouseenter', () => {
-        button.style.transform = 'scale(1.1)';
-    });
-    
-    button.addEventListener('mouseleave', () => {
-        button.style.transform = 'scale(1)';
-    });
-}
-
-// Initialize back to top button (optional - uncomment if desired)
-// initBackToTop();
-
-/**
- * Load latest tweets from @eltordev using CORS proxy
- */
-async function loadLatestTweets() {
-    const tweetsGrid = document.getElementById('tweets-grid');
-    if (!tweetsGrid) return;
-
-    const USERNAME = 'eltordev';
-    const NUM_TWEETS = 3;
-
-    try {
-        // Use CORS proxy to fetch from nitter
-        const corsProxy = 'https://corsproxy.io/?';
-        const nitterUrl = `https://nitter.net/search?f=tweets&q=${USERNAME}`;
-        const response = await fetch(corsProxy + encodeURIComponent(nitterUrl));
-        const html = await response.text();
-
-        // Extract tweet IDs from HTML
-        const tweetIds = [];
-        const regex = /\/eltordev\/status\/(\d+)/g;
-        let match;
-
-        while ((match = regex.exec(html)) !== null && tweetIds.length < NUM_TWEETS) {
-            const id = match[1];
-            if (!tweetIds.includes(id)) {
-                tweetIds.push(id);
-            }
-        }
-
-        if (tweetIds.length > 0) {
-            // Clear loading message
-            tweetsGrid.innerHTML = '';
-
-            // Create tweet embeds
-            tweetIds.forEach(id => {
-                const tweetItem = document.createElement('div');
-                tweetItem.className = 'tweet-item';
-                
-                const blockquote = document.createElement('blockquote');
-                blockquote.className = 'twitter-tweet';
-                blockquote.setAttribute('data-theme', 'dark');
-                blockquote.setAttribute('data-dnt', 'true');
-                
-                const link = document.createElement('a');
-                link.href = `https://twitter.com/eltordev/status/${id}`;
-                
-                blockquote.appendChild(link);
-                tweetItem.appendChild(blockquote);
-                tweetsGrid.appendChild(tweetItem);
-            });
-
-            // Load Twitter widgets to render the tweets
-            if (window.twttr && window.twttr.widgets) {
-                window.twttr.widgets.load(tweetsGrid);
-            }
-
-            console.log(`✅ Loaded ${tweetIds.length} tweets from @${USERNAME}`);
-        } else {
-            tweetsGrid.innerHTML = '<p style="text-align: center; color: var(--gray-6);">No recent tweets found. Follow <a href="https://x.com/eltordev" target="_blank" style="color: var(--purple-5);">@eltordev</a> on X!</p>';
-        }
-    } catch (error) {
-        console.error('Failed to load tweets:', error);
-        tweetsGrid.innerHTML = '<p style="text-align: center; color: var(--gray-6);">Follow <a href="https://x.com/eltordev" target="_blank" style="color: var(--purple-5);">@eltordev</a> on X for the latest updates!</p>';
-    }
-}
-
-/**
- * Initialize navigation toggle for secondary menu
+ * Menu for narrow screens
  */
 function initNavToggle() {
-    const moreBtn = document.getElementById('nav-more-btn');
-    const navSecondary = document.getElementById('nav-secondary');
-    
-    if (moreBtn && navSecondary) {
-        moreBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            navSecondary.classList.toggle('active');
-        });
-        
-        // Close when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!navSecondary.contains(e.target) && !moreBtn.contains(e.target)) {
-                navSecondary.classList.remove('active');
-            }
-        });
-        
-        // Close when clicking a link
-        navSecondary.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navSecondary.classList.remove('active');
-            });
-        });
-    }
+    const button = document.getElementById('nav-more-btn');
+    const menu = document.getElementById('nav-secondary');
+    const show = open => {
+        menu.classList.toggle('active', open);
+        button.setAttribute('aria-expanded', open);
+    };
+
+    button.addEventListener('click', () => show(!menu.classList.contains('active')));
+    document.addEventListener('click', (e) => {
+        if (!button.contains(e.target)) show(false);
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') show(false);
+    });
 }
 
-// Load tweets when page loads
-document.addEventListener('DOMContentLoaded', () => {
-    loadLatestTweets();
+/**
+ * A film plays while it is on screen
+ */
+function initFilm(film) {
+    const videos = [...film.querySelectorAll('video')];
+    const button = film.querySelector('.film-button');
+    let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = false;
+
+    const update = () => {
+        videos.forEach(video => {
+            // Only the one for this screen width is shown
+            if (wanted && visible && video.offsetWidth) video.play().catch(() => {});
+            else video.pause();
+        });
+        button.classList.toggle('still', !wanted);
+        button.setAttribute('aria-label', wanted ? 'Pause the film' : 'Play the film');
+    };
+
+    button.addEventListener('click', () => {
+        wanted = !wanted;
+        update();
+    });
+    film.querySelector('.film-restart').addEventListener('click', () => {
+        videos.forEach(video => { video.currentTime = 0; });
+        wanted = true;
+        update();
+    });
+    new IntersectionObserver(entries => {
+        visible = entries.at(-1).isIntersecting;
+        update();
+    }, { threshold: 0.35 }).observe(film);
+    addEventListener('resize', update);
+    update();
+}
+
+document.querySelectorAll('.film').forEach(initFilm);
+
+// What it is not: the crosses draw themselves once the list is on screen
+document.querySelectorAll('.nots').forEach(list => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    list.classList.add('waiting');
+    const seen = new IntersectionObserver(entries => {
+        if (!entries.at(-1).isIntersecting) return;
+        seen.disconnect();
+        list.classList.remove('waiting');
+    }, { threshold: 0.4 });
+    seen.observe(list);
 });
 
-// Console easter egg for developers
-console.log('%cEl Tor', 'font-size: 3rem; font-weight: bold; background: linear-gradient(135deg, #9163d7 0%, #38A196 100%); -webkit-background-clip: text; color: transparent;');
-console.log('%cHigh bandwidth Tor network fork\nIncentivized by the Bitcoin Lightning Network', 'font-size: 1rem; color: #9163d7;');
-console.log('%c\nWant to contribute? Check out https://github.com/el-tor', 'font-size: 0.9rem; color: #38A196;');
+/**
+ * The hero picture is as high as the text beside it: Bob at the top, Alice at the
+ * bottom, and one curve of tunnel between them. blocks.js moves the services.
+ */
+function drawTunnel() {
+    const picture = document.querySelector('.hero-shots');
+    if (!picture) return;
+
+    const text = document.querySelector('.hero-text');
+    const path = document.getElementById('tunnel-path');
+    const still = [...picture.querySelectorAll('.block')].slice(0, 4);
+    const draw = () => {
+        const { left, right, height } = text.getBoundingClientRect();
+        const beside = picture.getBoundingClientRect().left > (left + right) / 2;
+        const high = beside ? Math.min(640, Math.max(440, height / picture.offsetWidth * 640)) : 476;
+        const alice = high - 156, bob = 8;
+        picture.querySelector('.tunnel').setAttribute('viewBox', `0 0 640 ${high}`);
+        picture.querySelector('.alice').setAttribute('transform', `translate(16 ${alice})`);
+        path.setAttribute('d', `M186 ${alice + 67}H216A104 104 0 0 0 320 ${alice - 37}V${bob + 171}A104 104 0 0 1 424 ${bob + 67}H454`);
+        still.forEach((block, i) => {
+            const spot = path.getPointAtLength(path.getTotalLength() * (i + 0.5) / 4);
+            block.style.left = `${spot.x / 6.4}cqw`;
+            block.style.top = `${spot.y / 6.4}cqw`;
+        });
+    };
+    draw();
+    new ResizeObserver(draw).observe(text);
+}
+
+drawTunnel();
+
+/**
+ * The example speed test: counts up when it comes into view, then wavers a little
+ */
+function setupSpeedTest() {
+    const badge = document.querySelector('.speed');
+    if (!badge || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const values = [...badge.querySelectorAll('[data-speed]')];
+    let timer = 0, ticks = 0;
+    const tick = () => {
+        ticks++;
+        const part = Math.min(1, ticks / 16);
+        const waver = part === 1 && ticks % 8 === 0;
+        if (part === 1 && !waver && ticks > 16) return;
+        values.forEach(value => {
+            const target = Number(value.dataset.speed);
+            value.textContent = Math.round(target * (1 - (1 - part) ** 2) + (waver ? Math.random() * 4 - 2 : 0));
+        });
+    };
+    new IntersectionObserver(([entry]) => {
+        clearInterval(timer);
+        ticks = 0;
+        if (entry.isIntersecting) timer = setInterval(tick, 90);
+    }).observe(badge);
+}

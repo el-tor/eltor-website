@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Videos - Onion Tunnels</title>
+    <meta name="description" content="A talk about Onion Tunnels and a video that shows how to install the app." />
+    <link rel="icon" type="image/svg+xml" href="assets/onion-tunnels-icon.svg?v=1" />
+    <link rel="stylesheet" href="styles.css?v=20261231zzo" />
+    <script defer src="script.js?v=20261231zu"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-content">
+        <a href="./#home" class="brand">
+          <img src="assets/onion-tunnels.svg?v=1" alt="Onion Tunnels" width="241" height="38" />
+        </a>
+        <nav class="nav">
+          <a href="./#services" class="nav-link nav-wide-only">What you can share</a>
+          <a href="./#compare" class="nav-link nav-wide-only">Compare</a>
+          <a href="./#how" class="nav-link nav-wide-only">How it works</a>
+          <a href="./#umbrel" class="nav-link nav-wide-only">Run a relay</a>
+          <a href="https://github.com/el-tor" class="nav-link nav-wide-only">GitHub</a>
+          <a href="https://github.com/el-tor/eltor-app/releases" class="nav-download" data-download>Download</a>
+          <button
+            class="nav-more-btn"
+            id="nav-more-btn"
+            aria-label="More links"
+            aria-expanded="false"
+            aria-controls="nav-secondary"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+          <div class="nav-secondary" id="nav-secondary">
+            <a href="./#services" class="nav-link">What you can share</a>
+            <a href="./#compare" class="nav-link">Compare</a>
+            <a href="./#how" class="nav-link">How it works</a>
+            <a href="./#umbrel" class="nav-link">Run a relay</a>
+            <a href="https://github.com/el-tor" class="nav-link">GitHub</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container">
+        <h1>Videos</h1>
+        <p class="lead">
+          Both were recorded with earlier versions, under our old name. Some
+          screens look different now.
+        </p>
+
+        <div class="videos">
+          <section>
+            <h2>Talk at Bitcoin++ Riga</h2>
+            <p>How the network works and why its relays get paid. The talk starts at 13:21 in the recording of the day.</p>
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/96n34yZAO1U?start=801"
+              title="Talk at Bitcoin++ Riga"
+              loading="lazy"
+              allow="encrypted-media; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+            <a href="https://www.youtube.com/watch?v=96n34yZAO1U&amp;t=801s">Watch on YouTube</a>
+          </section>
+          <section>
+            <h2>Installing the app</h2>
+            <p>A 15-minute walk through the installation.</p>
+            <iframe
+              src="https://rumble.com/embed/v706t5q/?pub=3sb9ai"
+              title="Installation tutorial"
+              loading="lazy"
+              allow="encrypted-media; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+            <a href="https://rumble.com/embed/v706t5q/?pub=3sb9ai">Watch on Rumble</a>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-content">
+        <div>
+          <img class="footer-logo" src="assets/onion-tunnels.svg?v=1" alt="Onion Tunnels" width="190" height="30" />
+          <p>Private tunnels over a network of paid relays, built from Tor’s code.</p>
+        </div>
+        <nav aria-label="Code">
+          <b>Code</b>
+          <a href="https://github.com/el-tor">GitHub</a>
+          <a href="https://github.com/el-tor/eltor-app">Desktop app</a>
+          <a href="https://github.com/el-tor/eltord">Relay daemon</a>
+          <a href="https://github.com/el-tor/eltord/tree/master/spec">Technical specs</a>
+        </nav>
+        <nav aria-label="More">
+          <b>More</b>
+          <a href="https://x.com/eltordev">Follow us on X</a>
+          <a href="videos.html">Videos</a>
+          <a href="https://github.com/el-tor/eltor-app/issues">Report a problem</a>
+        </nav>
+      </div>
+      <p class="container small">© <span id="current-year">2027</span> Onion Tunnels. Open source under the MIT License.</p>
+      <p class="beta">EARLY BETA: use at your own risk</p>
+    </footer>
+  </body>
+</html>
