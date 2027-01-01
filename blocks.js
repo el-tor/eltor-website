@@ -1,6 +1,6 @@
 // The service blocks. They travel through the tunnel in the hero and drop as the visitor
-// scrolls: over the "Share one thing" headline and the tiles, then onto "Connect
-// services", where they stay. Scrolling back to the top returns
+// scrolls: first onto "Try it out", then past the demo, over the feature tiles
+// and down to "Connect services". Scrolling back to the top returns
 // them to the tunnel. A second set drops into the last section. A mouse can throw them
 // around. On a phone nothing falls: there the blocks only travel through the tunnel.
 // Physics: Matter.js. With reduced motion the blocks just stay in the hero.
@@ -11,7 +11,7 @@
     const { Bodies, Body, Composite, Constraint, Engine, Events, Query } = Matter;
     const STEP = 1000 / 120;
     const phone = matchMedia('(max-width: 640px), (max-height: 480px)');
-    const BLOCK = 1, EDGE = 2, THING = 4;
+    const BLOCK = 1, EDGE = 2, THING = 4, INTRO = 8;
     const $ = selector => document.querySelector(selector);
     const all = selector => [...document.querySelectorAll(selector)];
     const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
@@ -24,7 +24,7 @@
     document.body.append(layer);
 
     // The ink of each letter, so blocks tumble over the shapes of the words.
-    function letters(title, gap = 0) {
+    function letters(title, gap = 0, category = THING) {
         const style = getComputedStyle(title);
         const pen = document.createElement('canvas').getContext('2d');
         pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
@@ -43,6 +43,7 @@
                 const spare = (cell.height - font.fontBoundingBoxAscent - font.fontBoundingBoxDescent) / 2;
                 const baseline = cell.top + spare + font.fontBoundingBoxAscent;
                 boxes.push({
+                    category,
                     left: cell.left - gap, width: cell.width + gap * 2, baseline: baseline + scrollY,
                     top: baseline - ink.actualBoundingBoxAscent - gap,
                     height: ink.actualBoundingBoxAscent + ink.actualBoundingBoxDescent + gap * 2,
@@ -61,7 +62,7 @@
      * scene.things()       page elements the blocks bump into, as { letters, boxes, tiles }
      * scene.floor(old)     where the ground is now, in page pixels
      * scene.place(i)       where block i starts
-     * scene.steer(block)   true when the scene moves the block itself
+     * scene.steer(block, engine, blocks)   true when the scene moves the block itself
      * scene.busy()         true while the scene keeps its blocks moving
      * scene.lane(part)     where across the page a block should drift while it falls
      */
@@ -83,7 +84,11 @@
                 const body = solid(el.getBoundingClientRect());
                 return { el, body, x: body.position.x, half: el.offsetWidth / 2, lean: 0, speed: 0 };
             });
-            things = [...found.letters.map(box => solid(box)), ...found.boxes.map(el => solid(el.getBoundingClientRect())), ...tiles.map(tile => tile.body)];
+            things = [
+                ...found.letters.map(box => solid(box, box.category)),
+                ...found.boxes.map(el => solid(el.getBoundingClientRect())),
+                ...tiles.map(tile => tile.body),
+            ];
 
             floorY = scene.floor(old.length ? floorY : 0);
             ground = Bodies.rectangle(width / 2, floorY + 500, width * 3, 1000,
@@ -196,7 +201,7 @@
         function step() {
             for (const block of blocks) {
                 if (grab?.bodyB === block.body) block.body.collisionFilter.mask = BLOCK | EDGE;
-                else if (!scene.steer(block, engine)) fall(block);
+                else if (!scene.steer(block, engine, blocks)) fall(block);
                 if (block.free) block.scale += (1 - block.scale) * 0.08;
             }
             tiles.forEach(rock);
@@ -253,9 +258,10 @@
 
     // First playground: from the hero to the headline after the tiles.
     function heroScene() {
-        const big = $('#services h2'), landing = $('#get h2');
+        const intro = $('#try h2'), big = $('#services h2'), landing = $('#get h2');
         const path = $('#tunnel-path'), TRIP = 32000; // milliseconds per rotation
         let visible;
+        let introY, introLeft, introRight, atIntro = true;
         let thingsEnd = 0, landingY = 0, left = 0, right = 0, track = [], captions = [];
         // On smaller screens keep the blocks in the tunnel until it reaches the header.
         let stacked = false, letGo = 24;
@@ -266,7 +272,7 @@
 
         function measure() {
             // Cache page coordinates here, so animation frames never have to measure the text.
-            captions = all('.get-buttons, .hero-encryption, #services .section-label, #get h2, #get .lead, .alternatives, .tiles b, .tiles b + span, .file-note').map(el => {
+            captions = all('.get-buttons .button, #services .section-label, #get h2, #get .lead, .alternatives, .tiles b, .tiles b + span, .file-note').map(el => {
                 const { left, right, top, bottom } = el.getBoundingClientRect();
                 return { left, right, top: top + scrollY, bottom: bottom + scrollY };
             });
@@ -289,6 +295,28 @@
             return { x: from.x + (to.x - from.x) * rest, y: from.y + (to.y - from.y) * rest };
         }
 
+        function landOnIntro(block, blocks) {
+            // Assign places in the current tunnel order once per drop or resize.
+            if (block.introX == null) {
+                const order = [...blocks].sort((a, b) => a.body.position.x - b.body.position.x);
+                const pitch = Math.max((introRight - introLeft) / order.length, block.size * 1.09);
+                order.forEach((b, i) => {
+                    b.introX = (introLeft + introRight) / 2 + (i - (order.length - 1) / 2) * pitch;
+                    // A resize can move the title above the old row. Start clear of the letters.
+                    if (b.body.position.y + b.size > introY) {
+                        Body.setPosition(b.body, { x: b.introX, y: introY - b.size * 0.7 });
+                    }
+                });
+            }
+            // Steer sideways and damp the spin. Let gravity bounce each block off the letters.
+            const { body } = block;
+            body.collisionFilter.mask = BLOCK | EDGE | INTRO;
+            const dx = block.introX - body.position.x;
+            body.force.x += body.mass * (dx * 0.00006 - body.velocity.x * 0.0008);
+            const tilt = Math.atan2(Math.sin(body.angle), Math.cos(body.angle));
+            Body.setAngularVelocity(body, body.angularVelocity * 0.91 - tilt * 0.012);
+        }
+
         return {
             // Fade before even the corner of a rotating block reaches a logo or caption.
             opacity({ x, y }, size) {
@@ -301,6 +329,10 @@
             },
             things() {
                 measure();
+                const title = letters(intro, 2, INTRO);
+                introY = scrollY + Math.min(...title.map(letter => letter.top));
+                introLeft = Math.min(...title.map(letter => letter.left));
+                introRight = Math.max(...title.map(letter => letter.left + letter.width));
                 // Leave breathing room between the moving blocks and the headline ink.
                 const gap = 16;
                 const target = letters(landing, gap);
@@ -309,18 +341,20 @@
                 right = Math.max(...target.map(letter => letter.left + letter.width));
                 thingsEnd = pageBottom(big);
                 return {
-                    letters: [...letters($('h1')), ...letters(big, gap), ...target],
+                    letters: [...letters($('h1')), ...title, ...letters(big, gap), ...target],
                     boxes: all('.laptop'),
                     tiles: all('.tiles .tile'),
                 };
             },
-            // The ground is the edge of the screen. Once the big headline is in
-            // view it drops to the landing place, so the blocks arrive first. On a
-            // narrow screen that is too far down: there it stays the edge of the screen.
+            // Hold the first bounce on the demo title until it scrolls offscreen.
+            // The blocks can then fall behind the demo towards the feature tiles.
             floor(old) {
+                if (top()) atIntro = true;
+                else if (scrollY >= introY) atIntro = false;
+                if (atIntro) return introY + 10; // Catch any blocks that slip between letters.
                 const edge = scrollY + innerHeight;
                 const now = !stacked && edge > thingsEnd ? landingY : Math.min(edge, landingY);
-                return top() ? now : Math.max(old, now);
+                return Math.max(old, now);
             },
             place(i, original) {
                 original.style.visibility = 'hidden';
@@ -332,7 +366,7 @@
             lane: part => left + (right - left) * part,
             busy: () => phone.matches ? inView($('.tunnel')) : top(),
             hurryAbove: () => pageBottom($('#services')),
-            steer(block, engine) {
+            steer(block, engine, blocks) {
                 const { body, home } = block;
                 if (!top()) {
                     if (!block.free) {
@@ -340,10 +374,13 @@
                         Body.setVelocity(body, { x: (Math.random() - 0.5) * 5, y: 0 });
                         Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.08);
                     }
-                    return false;
+                    if (!atIntro) return false;
+                    landOnIntro(block, blocks);
+                    return true;
                 }
                 // At the top of the page each block glides back into the tunnel and on to Bob.
                 block.free = false;
+                block.introX = null;
                 const part = share(home.order, engine.timing.timestamp);
                 Object.assign(home, along(part));
                 // Shrink to zero at Bob, then reset invisibly. A visible return trip

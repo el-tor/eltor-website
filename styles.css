@@ -7,10 +7,9 @@
     --purple-7: #8050c6;
     --teal-3: #4dc0b5;
     --mint: #78e1bf;
-    --section-space: clamp(3.5rem, 6vw, 5rem);
+    --section-space: clamp(4.5rem, 8vw, 6.5rem);
     --content-gap: clamp(2rem, 4vw, 3.25rem);
     --callout-gap: clamp(1.5rem, 2.5vw, 2rem);
-    --hero-divider-spacing: clamp(3rem, 5vw, 3.5rem);
     --bg: #15131a;
     --bg-tint: #1b1822;
     --panel: #221e2b;
@@ -28,8 +27,9 @@
 }
 
 html {
+    --header-offset: 80px;
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: var(--header-offset);
 }
 
 body {
@@ -285,7 +285,7 @@ h3 {
 .hero {
     position: relative;
     overflow: hidden;
-    padding: 3rem 0 calc(var(--hero-divider-spacing) + 1rem);
+    padding: 3rem 0 calc(var(--section-space) + 1rem);
 }
 
 .map-background {
@@ -312,7 +312,7 @@ h3 {
     position: absolute;
     inset-inline: 0;
     margin-inline: auto;
-    top: calc(-1 * var(--hero-divider-spacing));
+    top: calc(-1 * var(--demo-heading-gap));
     transform: translateY(-50%);
     display: flex;
     width: fit-content;
@@ -496,11 +496,6 @@ h3 {
     background: var(--bg-tint);
 }
 
-/* Adjacent sections on the same background share one gap. */
-.section:not(.section-tint):has(+ .section:not(.section-tint)) {
-    padding-bottom: 0;
-}
-
 .section-label {
     margin-bottom: 1rem;
     color: var(--mint);
@@ -630,13 +625,13 @@ h3 {
 
 /* The falling blocks pass behind the demo, clear of its controls. */
 #try {
+    --demo-heading-gap: var(--section-space);
     scroll-margin-top: 1.6rem;
-    padding: var(--hero-divider-spacing) 0;
+    padding-top: var(--demo-heading-gap);
 }
 
 #try .container {
     z-index: 3;
-    background: var(--bg-tint);
 }
 
 #try h2 {
@@ -654,6 +649,7 @@ h3 {
 /* The app to play with. Its own page draws the buttons and the frame */
 .demo {
     display: block;
+    background: var(--bg-tint);
     width: 100%;
     height: clamp(640px, 88svh, 740px);
     margin: 1rem 0 0;
@@ -823,7 +819,7 @@ details p {
     to { transform: translateX(200px); }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
     /* On a narrow screen the badge is the foot of the picture */
     .film-framed:has(+ .speed) {
         border-radius: 18px 18px 0 0;
@@ -864,7 +860,7 @@ details p {
 
 /* Comparison */
 #compare {
-    margin-top: var(--content-gap);
+    margin-top: var(--section-space);
     scroll-margin-top: 1rem;
 }
 
@@ -1413,6 +1409,20 @@ details p {
 
 /* Reserve landing space only on screens where the service blocks fall. */
 @media (min-width: 641px) and (min-height: 481px) and (prefers-reduced-motion: no-preference) {
+    #try {
+        --demo-heading-gap: calc(min(7.1vw, 5.125rem) + 2.25rem);
+    }
+
+    @media (max-width: 760px) {
+        #try {
+            --demo-heading-gap: 7rem;
+        }
+
+        #try h2 {
+            font-size: 8vw;
+        }
+    }
+
     .last-call {
         padding-bottom: clamp(10rem, 16vw, 14rem);
     }
@@ -1675,19 +1685,6 @@ details p {
         display: block;
     }
 
-    .film-controls {
-        position: static;
-        justify-content: center;
-        margin-top: 0.5rem;
-    }
-
-    .film-framed .film-controls {
-        position: absolute;
-        top: auto;
-        right: 10px;
-        bottom: 10px;
-    }
-
     .tiles li {
         flex-basis: calc((100% - 1rem) / 2);
     }
@@ -1718,6 +1715,223 @@ details p {
 
     .footer-content > div {
         grid-column: 1 / -1;
+    }
+}
+
+/* Fit the selected explainer below the sticky header. Only the film can shrink. */
+@media (max-width: 640px), (max-width: 960px) and (max-height: 520px) {
+    #explainers {
+        --film-gap: clamp(0.5rem, 1.5dvh, 1rem);
+        --toolbar-height: 44px;
+        --film-height: calc(100dvh - var(--header-offset) - 1rem);
+        margin-block: var(--section-space);
+        padding-block: 0;
+    }
+
+    #explainers .container:has([role="tabpanel"]) {
+        display: flex;
+        flex-direction: column;
+        max-height: var(--film-height);
+    }
+
+    #explainers h2 {
+        font-size: clamp(1.375rem, 6.8vw, 1.875rem);
+        line-height: var(--toolbar-height);
+    }
+
+    #explainers .topic-tabs {
+        flex-wrap: nowrap;
+        gap: 0;
+        width: 100%;
+        max-width: 28rem;
+        margin-block: var(--film-gap);
+        border-radius: 99px;
+        background: var(--panel);
+    }
+
+    #explainers .topic-tabs button {
+        flex: auto;
+        min-width: 40px;
+        min-height: var(--toolbar-height);
+        padding: 0;
+        font-size: clamp(0.75rem, 3.5vw, 0.9375rem);
+        text-transform: capitalize;
+    }
+
+    #explainers .topic-tabs [aria-selected="false"] {
+        border-color: transparent;
+        background: transparent;
+    }
+
+    #tab-threads span,
+    #explainers .topic-panel:not([role]) .film-controls,
+    #explainers .callout svg {
+        display: none;
+    }
+
+    #explainers [role="tabpanel"] {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        scroll-margin-top: calc(2 * (var(--toolbar-height) + var(--film-gap)));
+    }
+
+    #explainers h3 {
+        margin-bottom: var(--film-gap);
+        font-size: 1rem;
+    }
+
+    #explainers [role="tabpanel"] .film {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        min-height: 9rem;
+    }
+
+    #explainers video {
+        min-height: 0;
+        object-fit: contain;
+    }
+
+    /* Flank the title so the controls never obscure a frame. */
+    #explainers [role="tabpanel"] .film-controls {
+        inset: 0 18px auto;
+        height: var(--toolbar-height);
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+    }
+
+    #explainers .film-controls button {
+        pointer-events: auto;
+    }
+
+    #explainers .callout {
+        align-items: center;
+        margin-top: var(--film-gap);
+        padding: 0.75rem;
+        font-size: 0.9375rem;
+        line-height: 1.35;
+        text-align: center;
+    }
+
+    #explainers .callout strong {
+        font-size: 1rem;
+    }
+
+    #explainers .speed {
+        gap: 0.5rem;
+        padding: 0.75rem;
+    }
+
+    #explainers .speed-value b {
+        font-size: 2rem;
+    }
+
+    #explainers .speed-value span {
+        font-size: 0.8125rem;
+    }
+}
+
+@media (max-width: 640px) and (max-height: 740px), (max-width: 960px) and (max-height: 520px) {
+    #explainers .callout {
+        padding: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    #explainers .callout strong,
+    #explainers .speed-sats {
+        display: none;
+    }
+
+    #explainers .speed {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* In landscape, put the wide video beside its caption. */
+@media (min-width: 480px) and (max-width: 960px) and (max-height: 520px) {
+    #explainers .container:has([role="tabpanel"]) {
+        --caption-width: clamp(13rem, 40vw, 21rem);
+        display: grid;
+        grid-template-columns: var(--caption-width) minmax(0, 1fr);
+        grid-template-rows: var(--toolbar-height) minmax(0, 1fr);
+        gap: var(--film-gap);
+        height: var(--film-height);
+        padding-inline: var(--film-gap);
+    }
+
+    #explainers h2 {
+        font-size: clamp(1rem, 2.9vw, 1.5rem);
+    }
+
+    #explainers .topic-tabs {
+        margin-block: 0;
+    }
+
+    #explainers .topic-tabs button {
+        font-size: clamp(0.75rem, 1.9vw, 0.9375rem);
+    }
+
+    #explainers [role="tabpanel"] {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-template-rows: 1fr auto auto auto 1fr;
+        scroll-margin-top: calc(var(--toolbar-height) + var(--film-gap));
+    }
+
+    #explainers h3 {
+        grid-row: 2;
+        margin: 0;
+    }
+
+    #explainers .callout {
+        grid-row: 4;
+    }
+
+    #explainers [role="tabpanel"] .film {
+        grid-area: 1 / 2 / -1;
+        min-height: 0;
+        contain: size;
+        border-radius: 16px;
+    }
+
+    #explainers .film-tall {
+        display: none;
+    }
+
+    #explainers .film-wide {
+        display: block;
+        height: 100%;
+    }
+
+    #explainers [role="tabpanel"] .film-controls {
+        left: var(--film-gap);
+        width: var(--caption-width);
+    }
+
+    #explainers .speed {
+        grid-row: 3;
+        margin: var(--film-gap) 0 0;
+        border-top: 1px solid var(--line);
+        border-radius: 12px;
+    }
+
+    #explainers .speed-value b {
+        font-size: 1.5rem;
+    }
+}
+
+/* On very short screens, keep the payment map and its note together. */
+@media (max-width: 559px) and (max-height: 559px), (max-width: 960px) and (max-height: 379px) {
+    #explainers .speed {
+        display: none;
+    }
+
+    #explainers .film-framed {
+        border-radius: 16px;
     }
 }
 
