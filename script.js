@@ -1,6 +1,6 @@
 // Onion Tunnels website scripts
 
-// The apps are files of this site. install.sh has the same addresses.
+// The desktop apps are files of this site. install.sh has the same addresses.
 const MAC_APP = 'downloads/Onion-Tunnels-0.0.19-apple-silicon.dmg';
 const LINUX_APP = 'downloads/Onion-Tunnels-0.0.19-amd64.deb';
 
@@ -12,18 +12,28 @@ document.addEventListener('DOMContentLoaded', () => {
     markPlatform();
     setupDownloadLinks();
     setupHeroDownload();
+    setupDownloadDetails();
     setupSpeedTest();
     initNavToggle();
     document.getElementById('current-year').textContent = new Date().getFullYear();
 });
 
 /**
- * Direct download URL of the current release for 'macos' or 'linux'
+ * Direct download URL for the visitor's platform
  */
 function getDownloadUrl(platform) {
     if (platform === 'macos') return MAC_APP;
+    if (platform === 'android') return `/downloads/Onion-Tunnels-Android-${getAndroidArch()}.apk`;
+    if (platform !== 'linux') return null;
     if (getLinuxArch() === 'amd64') return LINUX_APP;
     return `https://github.com/el-tor/eltor-app/releases/download/v${ELTOR_VERSION}/eltor_vpn_${ELTOR_VERSION}_arm64.deb`;
+}
+
+function getAndroidArch() {
+    // Android browsers often omit the CPU. Keep both builds available in the FAQ.
+    if (getPlatform() !== 'android') return 'arm64-v8a';
+    return /(?:^|[^a-z0-9])(x86_64|amd64|x64)\b/i.test(`${navigator.userAgent} ${navigator.platform}`)
+        ? 'x86_64' : 'arm64-v8a';
 }
 
 function getLinuxArch() {
@@ -36,14 +46,14 @@ function getLinuxArch() {
  * Get user's platform from user agent and navigator
  */
 function getPlatform() {
-    const userAgent = navigator.userAgent.toLowerCase();
-    const platform = navigator.platform.toLowerCase();
+    const userAgent = (navigator.userAgent || '').toLowerCase();
+    const platform = (navigator.platform || '').toLowerCase();
 
-    // Phones and tablets have no build. Their user agents also mention "Mac" or "Linux".
-    if (/android|iphone|ipad|ipod/.test(userAgent) ||
-        (platform.includes('mac') && navigator.maxTouchPoints > 1)) {
-        return null;
-    }
+    // Mobile user agents can also mention Mac or Linux.
+    if (/iphone|ipad|ipod/.test(`${userAgent} ${platform}`) ||
+        (platform.includes('mac') && navigator.maxTouchPoints > 1)) return 'ios';
+    if (userAgent.includes('android') || platform.includes('android') ||
+        navigator.userAgentData?.platform === 'Android') return 'android';
     if (platform.includes('mac') || userAgent.includes('mac')) return 'macos';
     if (platform.includes('win') || userAgent.includes('win')) return 'windows';
     if (platform.includes('linux') || userAgent.includes('linux')) return 'linux';
@@ -54,17 +64,23 @@ function getPlatform() {
  * Setup download links with direct download URLs
  */
 function setupDownloadLinks() {
-    ['macos', 'linux'].forEach(platform => {
+    ['macos', 'linux', 'android'].forEach(platform => {
         const link = document.querySelector(`.hero-download-alt[data-platform="${platform}"]`);
         if (link) link.href = getDownloadUrl(platform);
     });
 
-    // Without a build for the visitor's platform (Windows, phones) the buttons
-    // keep their link to the list of releases.
     const own = getPlatform();
-    if (own !== 'macos' && own !== 'linux') return;
+    const options = document.getElementById('download') ? '#download' : './#download';
+    const url = own === 'ios' ? options : getDownloadUrl(own);
+    if (!url) return;
     document.querySelectorAll('[data-download]').forEach(link => {
-        link.href = getDownloadUrl(own);
+        link.href = url;
+        if (link.id === 'hero-download') return;
+        if (own === 'android') {
+            link.textContent = link.classList.contains('nav-download') ? 'Beta APK' : 'Download Android beta APK';
+        } else if (own === 'ios') {
+            link.textContent = 'Downloads';
+        }
     });
 }
 
@@ -74,10 +90,22 @@ function setupDownloadLinks() {
 function setupHeroDownload() {
     const button = document.getElementById('hero-download');
     const platform = getPlatform();
-    if (!button || (platform !== 'macos' && platform !== 'linux')) return;
-
-    document.getElementById('hero-download-label').textContent =
-        `Download for ${platform === 'macos' ? 'macOS' : 'Linux'}`;
+    if (!button) return;
+    const label = document.getElementById('hero-download-label');
+    if (platform === 'ios') {
+        label.textContent = 'View downloads';
+        document.querySelector('.ios-only-note').hidden = false;
+        return;
+    }
+    if (!getDownloadUrl(platform)) return;
+    if (platform === 'android') {
+        label.textContent = 'Android beta APK';
+        const arch = getAndroidArch() === 'x86_64' ? 'x86_64' : 'ARM64';
+        document.getElementById('android-build').textContent = `Android 7+ · ${arch}`;
+        button.setAttribute('aria-describedby', 'android-build');
+    } else {
+        label.textContent = `Download for ${platform === 'macos' ? 'macOS' : 'Linux'}`;
+    }
 
     const icon = button.querySelector('.hero-download-icon');
     icon.querySelector('use').setAttribute('href', `#icon-${platform}`);
@@ -85,6 +113,17 @@ function setupHeroDownload() {
 
     // The main button already covers this platform
     document.querySelector(`.hero-download-alt[data-platform="${platform}"]`).hidden = true;
+}
+
+function setupDownloadDetails() {
+    for (const id of ['download', 'android-beta']) {
+        const details = document.getElementById(id);
+        if (!details) continue;
+        if (location.hash === `#${id}`) details.open = true;
+        document.querySelectorAll(`a[href="#${id}"]`).forEach(link => {
+            link.addEventListener('click', () => { details.open = true; });
+        });
+    }
 }
 
 /**

@@ -1261,10 +1261,31 @@ details p {
 .get-buttons {
     grid-column: 2;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: 0.8rem;
     white-space: nowrap;
+}
+
+.android-downloads,
+.ios-only-note {
+    flex-basis: 100%;
+    text-align: right;
+}
+
+.android-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.35rem 1rem;
+}
+
+.android-downloads a {
+    padding-block: 0.3rem;
+    font-weight: 600;
+    text-underline-offset: 0.2em;
 }
 
 .get .huge {
@@ -1512,9 +1533,14 @@ details p {
     .get-buttons {
         grid-column: 1;
         width: 100%;
-        flex-wrap: wrap;
         justify-content: center;
         white-space: normal;
+    }
+
+    .android-downloads,
+    .ios-only-note {
+        justify-content: center;
+        text-align: center;
     }
 
     .hero-shots {

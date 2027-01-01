@@ -6,7 +6,7 @@
     <title>Onion Tunnels - Private tunnels between two computers</title>
     <meta
       name="description"
-      content="Pair two computers and share a T3 Code thread, a dev site, SSH or files through onion routing. No open ports and no public address. For macOS and Linux."
+      content="Share a T3 Code thread, a dev site, SSH or files through onion routing on macOS and Linux. Try private pairing on Android with the limited beta."
     />
 
     <!-- Open Graph / Social Media -->
@@ -21,13 +21,13 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/svg+xml" href="assets/onion-tunnels-icon.svg?v=1" />
-    <link rel="stylesheet" href="styles.css?v=pairing-2" />
+    <link rel="stylesheet" href="styles.css?v=android-beta-1" />
 
     <!-- D3.js and TopoJSON draw the map behind the hero -->
     <script defer src="https://d3js.org/d3.v7.min.js"></script>
     <script defer src="https://unpkg.com/topojson@3"></script>
     <script defer src="map-background.js"></script>
-    <script defer src="script.js?v=20261231zw"></script>
+    <script defer src="script.js?v=android-beta-1"></script>
 
     <!-- Falling service blocks -->
     <script defer src="matter-0.20.0.js"></script>
@@ -45,6 +45,10 @@
         <path
           d="M20.581 19.049c-.55-.446-.336-1.431-.907-1.917.553-3.365-.997-6.331-2.845-8.232-1.551-1.595-1.051-3.147-1.051-4.49 0-2.146-.881-4.41-3.55-4.41-2.853 0-3.635 2.38-3.663 3.738-.068 3.262.659 4.11-1.25 6.484-2.246 2.793-2.577 5.579-2.07 7.057-.237.276-.557.582-1.155.835-1.652.72-.441 1.925-.898 2.78-.13.243-.192.497-.192.74 0 .75.596 1.399 1.679 1.302 1.461-.13 2.809.905 3.681.905.77 0 1.402-.438 1.696-1.041 1.377-.339 3.077-.296 4.453.059.247.691.917 1.141 1.662 1.141 1.631 0 1.945-1.849 3.816-2.475.674-.225 1.013-.879 1.013-1.488 0-.39-.139-.761-.419-.988zM11.556 6.898c.337.009.672.018 1.018.034-.333.646-.934.99-1.664.99s-1.331-.344-1.664-.99c.346-.016.682-.025 1.018-.034.433-.013.854-.013 1.292 0zm.832 2.676c-.703-.007-1.417-.043-2.143-.105a.516.516 0 0 1-.451-.617c.082-.424.456-.719.862-.659.754.113 1.516.136 2.28.068a.613.613 0 0 1 .597.414c.099.393-.196.79-.597.824-.479.045-.963.061-1.439.061-.042 0-.084.001-.126.002l.017.013zm1.807 9.415c-.05-.286-.183-.55-.39-.763l-.333-.343a.753.753 0 0 1-.172-.818c.054-.122.123-.235.207-.339.239-.295.607-.463.994-.454.477.012.907.285 1.098.704a1.17 1.17 0 0 1-.06 1.177c-.148.248-.37.446-.629.554-.398.166-.849.122-1.211-.119-.123-.079-.221-.191-.27-.335l-.234-.264zm-3.455.051c-.049.232-.152.451-.302.636a1.13 1.13 0 0 1-.854.428c-.372.015-.738-.145-.975-.424-.238-.278-.315-.661-.2-1.013a1.093 1.093 0 0 1 .673-.707c.346-.124.729-.09 1.048.094.319.185.545.508.611.88l-.001.106z"
         />
+      </symbol>
+      <symbol id="icon-android" viewBox="0 0 24 24">
+        <rect x="5" y="2" width="14" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2" />
+        <circle cx="12" cy="18.5" r="1.2" />
       </symbol>
       <symbol id="mark-y" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#4dc0b5" /><path d="m6.8 12.4 3.6 3.6 7-7.6" fill="none" stroke="#15131a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
       <symbol id="mark-n" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none" stroke="#7d728f" stroke-width="2" /><path d="m8.2 8.2 7.6 7.6M15.8 8.2l-7.6 7.6" fill="none" stroke="#b9b1c6" stroke-width="2.4" stroke-linecap="round" /></symbol>
@@ -175,6 +179,12 @@
               Linux
             </a>
             <span class="get-try">or <a href="#try">try the demo</a></span>
+            <span class="ios-only-note small" hidden>There’s no app for iPhone or iPad.</span>
+            <div class="android-downloads small">
+              <a href="/downloads/Onion-Tunnels-Android-arm64-v8a.apk" class="hero-download-alt" data-platform="android">Android beta APK</a>
+              <span id="android-build">Android 7+ · ARM64</span>
+              <a href="#android-beta" aria-label="Android beta builds &amp; checksums">Builds &amp; checksums</a>
+            </div>
           </div>
         </div>
       </section>
@@ -545,18 +555,31 @@
           <h2>Questions</h2>
           <details>
             <summary>Do we both need the app?</summary>
-            <p>Yes. Install it on both computers, on macOS or Linux. Both must be on and connected while you use a tunnel.</p>
+            <p>Yes. Install it on both devices and keep them connected while you use a tunnel. The desktop app runs on macOS and Linux. There’s also a limited <a href="#android-beta">Android beta</a>.</p>
           </details>
           <details id="download">
             <summary>How do I install it?</summary>
-            <p>Use a Download button, or this command in a terminal:</p>
+            <p>On Android, choose a <a href="#android-beta">beta APK</a>. On macOS or Linux, use a Download button or run this command in a terminal.</p>
             <div class="terminal">
               <code>curl -sSf https://oniontunnels.com/install.sh | sh</code>
               <button class="copy-btn" aria-label="Copy install command">
                 <svg width="20" height="20"><use href="#icon-copy" /></svg>
               </button>
             </div>
-            <p>The Mac app needs an Apple chip (M1 or later). If macOS blocks it, open System Settings → Privacy &amp; Security and choose Open Anyway. The Linux package is for Debian, Ubuntu and similar systems. Every version is on <a href="https://github.com/el-tor/eltor-app/releases">GitHub Releases</a>.</p>
+            <p>The Mac app needs an Apple chip (M1 or later). If macOS blocks it, open System Settings → Privacy &amp; Security and choose Open Anyway. The Linux package is for Debian, Ubuntu and similar systems. Older desktop versions are on <a href="https://github.com/el-tor/eltor-app/releases">GitHub Releases</a>.</p>
+          </details>
+          <details id="android-beta">
+            <summary>What’s in the Android beta?</summary>
+            <p>This beta requires Android 7 or later on a 64-bit device. Most phones use ARM64. We’ve done limited testing on x86_64 and haven’t verified the app on ARM64 hardware.</p>
+            <p>
+              <a href="/downloads/Onion-Tunnels-Android-arm64-v8a.apk">ARM64 beta APK</a> ·
+              <a href="/downloads/Onion-Tunnels-Android-arm64-v8a.apk.sha256" aria-label="ARM64 APK SHA-256 checksum">SHA-256 checksum</a><br />
+              <a href="/downloads/Onion-Tunnels-Android-x86_64.apk">x86_64 beta APK</a> ·
+              <a href="/downloads/Onion-Tunnels-Android-x86_64.apk.sha256" aria-label="x86_64 APK SHA-256 checksum">SHA-256 checksum</a>
+            </p>
+            <p>Open the APK to install it. Choose <strong>Tunnels only</strong> to keep other apps on their current connection. For quick pairing, tap <strong>Use an invitation</strong> and scan or paste a private, one-time code from a device you trust.</p>
+            <p><strong>Use VPN</strong> replaces your current VPN. Your wallet pays for relays every minute, even while idle. Paid tunnel visits are billed separately.</p>
+            <p>On Android, live T3 Code thread history is read-only. Website previews show only the text of a shared HTTP site’s first page.</p>
           </details>
           <details>
             <summary>Do I need Bitcoin?</summary>
@@ -575,7 +598,7 @@
             <p>Each relay signs a record with its address, keys and price, and other relays check it and pass it on. An open public Lightning channel backs its place, which makes a crowd of fake relays expensive. Your app checks the signatures and builds its own list.</p>
           </details>
           <details>
-            <summary>How does a shared thread work?</summary>
+            <summary>How does a shared thread work on desktop?</summary>
             <p>Your friend needs their own T3 Code and this app. They see the thread from its first message and can write prompts, which run with the thread’s own tools and permissions. The agent stays on your computer. The app masks the passwords, keys and local paths it recognizes before text leaves.</p>
           </details>
           <details>
