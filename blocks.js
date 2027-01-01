@@ -1,5 +1,5 @@
 // The service blocks. They travel through the tunnel in the hero and drop as the visitor
-// scrolls: first onto "Try it out", then past the demo, over the feature tiles
+// scrolls: over the downloads and demo, then past the feature tiles
 // and down to "Connect services". Scrolling back to the top returns
 // them to the tunnel. A second set drops into the last section. A mouse can throw them
 // around. On a phone nothing falls: there the blocks only travel through the tunnel.
@@ -9,6 +9,7 @@
     if (!window.Matter || !originals.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const { Bodies, Body, Composite, Constraint, Engine, Events, Query } = Matter;
+    const RESTITUTION = 0.3, FRICTION = 0.6;
     const STEP = 1000 / 120;
     const phone = matchMedia('(max-width: 640px), (max-height: 480px)');
     const BLOCK = 1, EDGE = 2, THING = 4, INTRO = 8;
@@ -24,7 +25,7 @@
     document.body.append(layer);
 
     // The ink of each letter, so blocks tumble over the shapes of the words.
-    function letters(title, gap = 0, category = THING) {
+    function letters(title, gap = 0) {
         const style = getComputedStyle(title);
         const pen = document.createElement('canvas').getContext('2d');
         pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
@@ -43,7 +44,6 @@
                 const spare = (cell.height - font.fontBoundingBoxAscent - font.fontBoundingBoxDescent) / 2;
                 const baseline = cell.top + spare + font.fontBoundingBoxAscent;
                 boxes.push({
-                    category,
                     left: cell.left - gap, width: cell.width + gap * 2, baseline: baseline + scrollY,
                     top: baseline - ink.actualBoundingBoxAscent - gap,
                     height: ink.actualBoundingBoxAscent + ink.actualBoundingBoxDescent + gap * 2,
@@ -53,16 +53,16 @@
         return boxes.filter(box => box.width > 0 && box.height > 0);
     }
 
-    const solid = (box, category = THING) => Bodies.rectangle(
+    const solid = (box, category = THING, radius = 0) => Bodies.rectangle(
         box.left + box.width / 2, box.top + scrollY + box.height / 2, box.width, box.height,
-        { isStatic: true, friction: 0.5, collisionFilter: { category } });
+        { isStatic: true, friction: 0.5, chamfer: radius ? { radius } : null, collisionFilter: { category } });
 
     /**
      * One playground with its own blocks.
-     * scene.things()       page elements the blocks bump into, as { letters, boxes, tiles }
+     * scene.things()       page elements the blocks bump into, as { letters, boxes, tiles, ledges? }
      * scene.floor(old)     where the ground is now, in page pixels
      * scene.place(i)       where block i starts
-     * scene.steer(block, engine, blocks)   true when the scene moves the block itself
+     * scene.steer(block, engine)   true when the scene moves the block itself
      * scene.busy()         true while the scene keeps its blocks moving
      * scene.lane(part)     where across the page a block should drift while it falls
      */
@@ -85,7 +85,7 @@
                 return { el, body, x: body.position.x, half: el.offsetWidth / 2, lean: 0, speed: 0 };
             });
             things = [
-                ...found.letters.map(box => solid(box, box.category)),
+                ...found.letters.map(box => solid(box)),
                 ...found.boxes.map(el => solid(el.getBoundingClientRect())),
                 ...tiles.map(tile => tile.body),
             ];
@@ -103,9 +103,13 @@
                 const body = Bodies.rectangle(
                     Math.min(before?.position.x ?? start.x, width - size / 2), before?.position.y ?? start.y, size, size, {
                         chamfer: { radius: size * 0.24 }, angle: before?.angle ?? start.angle,
-                        restitution: 0.3, friction: 0.6, frictionStatic: 0.8, frictionAir: 0.01, density: 0.002,
+                        restitution: RESTITUTION, friction: FRICTION, frictionStatic: 0.8, frictionAir: 0.01, density: 0.002,
                         collisionFilter: { category: BLOCK, mask: BLOCK | EDGE },
                     });
+                if (before) {
+                    Body.setVelocity(body, before.velocity);
+                    Body.setAngularVelocity(body, before.angularVelocity);
+                }
                 const el = old[i]?.el ?? loosen(original, i);
                 el.style.width = el.style.height = `${size}px`;
                 el.style.fontSize = getComputedStyle(original).fontSize;
@@ -113,7 +117,7 @@
             });
             const order = [...blocks].sort((a, b) => a.home.x - b.home.x);
             order.forEach((block, i) => { block.lane = scene.lane((i + 0.5) / order.length); });
-            Composite.add(world, [ground, side(-200), side(width + 200), ...things, ...blocks.map(block => block.body)]);
+            Composite.add(world, [ground, side(-200), side(width + 200), ...things, ...(found.ledges ?? []), ...blocks.map(block => block.body)]);
         }
 
         function loosen(original, i) {
@@ -200,8 +204,10 @@
 
         function step() {
             for (const block of blocks) {
-                if (grab?.bodyB === block.body) block.body.collisionFilter.mask = BLOCK | EDGE;
-                else if (!scene.steer(block, engine, blocks)) fall(block);
+                if (grab?.bodyB === block.body) {
+                    const filter = block.body.collisionFilter;
+                    filter.mask = BLOCK | EDGE | (filter.mask & INTRO);
+                } else if (!scene.steer(block, engine)) fall(block);
                 if (block.free) block.scale += (1 - block.scale) * 0.08;
             }
             tiles.forEach(rock);
@@ -257,27 +263,29 @@
     }
 
     // First playground: from the hero to the headline after the tiles.
-    function heroScene() {
+    function heroScene(demo) {
         const intro = $('#try h2'), big = $('#services h2'), landing = $('#get h2');
         const path = $('#tunnel-path'), TRIP = 32000; // milliseconds per rotation
-        let visible;
-        let introY, introLeft, introRight, atIntro = true;
+        let ledges, rim, downloadY, introY, drift, servicesY;
+        let atIntro = true;
         let thingsEnd = 0, landingY = 0, left = 0, right = 0, track = [], captions = [];
         // On smaller screens keep the blocks in the tunnel until it reaches the header.
         let stacked = false, letGo = 24;
         const top = () => phone.matches || scrollY < letGo;
         const inView = el => pageBottom(el) > scrollY && pageTop(el) < scrollY + innerHeight;
-        // 0 at Alice, 1 at Bob; above 1 the block waits at Alice's end for its turn
-        const share = (i, time) => ((i + 0.5) / originals.length + time / TRIP) % 1 * originals.length / visible;
+        // A half-space at each end keeps even the first and last service clear of the laptops.
+        const share = (i, time) => {
+            const n = originals.length;
+            return (0.5 + (i + 0.5 + n * time / TRIP) % n) / (n + 1);
+        };
 
         function measure() {
             // Cache page coordinates here, so animation frames never have to measure the text.
-            captions = all('.get-buttons .button, #services .section-label, #get h2, #get .lead, .alternatives, .tiles b, .tiles b + span, .file-note').map(el => {
+            captions = all('#services .section-label, #get h2, #get .lead, .alternatives, .tiles b, .tiles b + span, .file-note').map(el => {
                 const { left, right, top, bottom } = el.getBoundingClientRect();
                 return { left, right, top: top + scrollY, bottom: bottom + scrollY };
             });
             const view = $('.tunnel').getScreenCTM(), length = path.getTotalLength();
-            visible = all('.blocks .in-tunnel').length;
             stacked = pageTop($('.tunnel')) > pageTop($('.hero-text')) + 40;
             letGo = stacked ? Math.max(24, pageTop($('.tunnel')) - 90) : 24;
             track = Array.from({ length: 201 }, (_, i) => {
@@ -287,34 +295,63 @@
         }
 
         function along(part) {
-            if (part > 1) { // in line behind Alice's laptop, so they do not start inside each other
-                const size = originals[0].offsetWidth, places = (originals.length / visible - part) * visible;
-                return { x: track[0].x - places * size * 1.05, y: track[0].y };
-            }
             const at = part * 200, from = track[Math.floor(at)], to = track[Math.ceil(at)], rest = at % 1;
             return { x: from.x + (to.x - from.x) * rest, y: from.y + (to.y - from.y) * rest };
         }
 
-        function landOnIntro(block, blocks) {
-            // Assign places in the current tunnel order once per drop or resize.
-            if (block.introX == null) {
-                const order = [...blocks].sort((a, b) => a.body.position.x - b.body.position.x);
-                const pitch = Math.max((introRight - introLeft) / order.length, block.size * 1.09);
-                order.forEach((b, i) => {
-                    b.introX = (introLeft + introRight) / 2 + (i - (order.length - 1) / 2) * pitch;
-                    // A resize can move the title above the old row. Start clear of the letters.
-                    if (b.body.position.y + b.size > introY) {
-                        Body.setPosition(b.body, { x: b.introX, y: introY - b.size * 0.7 });
-                    }
-                });
-            }
-            // Steer sideways and damp the spin. Let gravity bounce each block off the letters.
-            const { body } = block;
+        function measureLedges() {
+            const title = letters(intro, 2);
+            downloadY = pageTop($('.get-buttons'));
+            introY = pageTop(intro);
+            servicesY = pageTop($('#services'));
+            // On small screens the downloads can extend past both ends of the title.
+            const overhang = title[0].left - $('.get-buttons .button').getBoundingClientRect().left;
+            drift = 3 + Math.max(0, overhang) / 14;
+
+            // The same-origin iframe has a short caption above the app until the tour starts.
+            const box = demo.getBoundingClientRect();
+            const frame = demo.contentDocument?.getElementById('frame');
+            const caption = demo.contentDocument?.querySelector('.demo-intro');
+            const idle = frame && caption?.offsetHeight > 0;
+            const inside = el => ({
+                left: box.left + el.offsetLeft, top: box.top + el.offsetTop,
+                width: el.offsetWidth, height: el.offsetHeight,
+            });
+            rim = solid(idle ? inside(frame) : box, INTRO, 14);
+            demo.style.background = idle ? 'transparent' : '';
+            ledges = [
+                ...all('.get-buttons .button, .hero-encryption').map(el => {
+                    const rect = el.getBoundingClientRect();
+                    return solid(rect, INTRO, Math.min(parseFloat(getComputedStyle(el).borderRadius), rect.height / 2));
+                }),
+                ...title.map(box => solid(box, INTRO)),
+                ...(idle ? [solid(inside(caption), INTRO, 6)] : []),
+                rim,
+            ];
+        }
+
+        function bounce(block) {
+            const { body, size } = block;
             body.collisionFilter.mask = BLOCK | EDGE | INTRO;
-            const dx = block.introX - body.position.x;
-            body.force.x += body.mass * (dx * 0.00006 - body.velocity.x * 0.0008);
-            const tilt = Math.atan2(Math.sin(body.angle), Math.cos(body.angle));
-            Body.setAngularVelocity(body, body.angularVelocity * 0.91 - tilt * 0.012);
+            body.restitution = 0.6;
+            body.friction = 0.085;
+            Body.setAngularVelocity(body, body.angularVelocity * 0.96 - Math.sin(body.angle) * 0.002);
+
+            // Let the air carry some blocks back towards the lettering once
+            // they've cleared the downloads. Leave the actual impact to Matter.
+            const side = Math.sign(body.position.x - rim.position.x) || 1;
+            if (body.position.y > downloadY && body.position.y < introY - size && body.velocity.y > 2) {
+                body.force.x -= body.mass * (body.velocity.x + side * drift) * 0.00048;
+            }
+
+            // Give a slowing block a gentle push along the surface it landed on.
+            // Once it tips past an edge, gravity and its remaining spin take over.
+            if (body.speed > 4) return;
+            const supported = Query.collides(body, ledges).some(({ bodyA, bodyB }) => {
+                const surface = bodyA === body ? bodyB : bodyA;
+                return body.position.y < surface.bounds.min.y;
+            });
+            if (supported) body.force.x += side * body.mass * 0.001;
         }
 
         return {
@@ -329,10 +366,7 @@
             },
             things() {
                 measure();
-                const title = letters(intro, 2, INTRO);
-                introY = scrollY + Math.min(...title.map(letter => letter.top));
-                introLeft = Math.min(...title.map(letter => letter.left));
-                introRight = Math.max(...title.map(letter => letter.left + letter.width));
+                measureLedges();
                 // Leave breathing room between the moving blocks and the headline ink.
                 const gap = 16;
                 const target = letters(landing, gap);
@@ -341,32 +375,32 @@
                 right = Math.max(...target.map(letter => letter.left + letter.width));
                 thingsEnd = pageBottom(big);
                 return {
-                    letters: [...letters($('h1')), ...title, ...letters(big, gap), ...target],
+                    ledges,
+                    letters: [...letters($('h1')), ...letters(big, gap), ...target],
                     boxes: all('.laptop'),
                     tiles: all('.tiles .tile'),
                 };
             },
-            // Hold the first bounce on the demo title until it scrolls offscreen.
-            // The blocks can then fall behind the demo towards the feature tiles.
+            // Keep the viewport floor below the demo so a block can fall off either side.
             floor(old) {
                 if (top()) atIntro = true;
-                else if (scrollY >= introY) atIntro = false;
-                if (atIntro) return introY + 10; // Catch any blocks that slip between letters.
-                const edge = scrollY + innerHeight;
+                else if (scrollY >= rim.bounds.min.y) atIntro = false;
+                const edge = Math.max(servicesY, scrollY + innerHeight);
                 const now = !stacked && edge > thingsEnd ? landingY : Math.min(edge, landingY);
-                return Math.max(old, now);
+                return top() ? now : Math.max(old, now);
             },
             place(i, original) {
                 original.style.visibility = 'hidden';
+                const part = share(i, 0);
                 return {
-                    ...along(share(i, 0)), order: i,
+                    ...along(part), order: i, part,
                     angle: parseFloat(getComputedStyle(original).getPropertyValue('--tilt')) * Math.PI / 180,
                 };
             },
             lane: part => left + (right - left) * part,
             busy: () => phone.matches ? inView($('.tunnel')) : top(),
             hurryAbove: () => pageBottom($('#services')),
-            steer(block, engine, blocks) {
+            steer(block, engine) {
                 const { body, home } = block;
                 if (!top()) {
                     if (!block.free) {
@@ -374,23 +408,26 @@
                         Body.setVelocity(body, { x: (Math.random() - 0.5) * 5, y: 0 });
                         Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.08);
                     }
-                    if (!atIntro) return false;
-                    landOnIntro(block, blocks);
-                    return true;
+                    if (atIntro && body.position.y < rim.bounds.max.y + block.size / 2) {
+                        bounce(block);
+                        return true;
+                    }
+                    body.restitution = RESTITUTION;
+                    body.friction = FRICTION;
+                    return false;
                 }
                 // At the top of the page each block glides back into the tunnel and on to Bob.
-                block.free = false;
-                block.introX = null;
                 const part = share(home.order, engine.timing.timestamp);
                 Object.assign(home, along(part));
-                // Shrink to zero at Bob, then reset invisibly. A visible return trip
-                // would send each service backwards across the headline.
-                const edge = Math.min(part, 1 - part);
-                block.scale = Math.max(0, Math.min(1, edge / (stacked ? 0.16 : 0.085)));
-                if (part > 1) {
+                // Wrap under the laptops, never across the headline or offscreen.
+                if (!block.free && part < home.part) {
                     Body.setPosition(body, home);
                     Body.setVelocity(body, { x: 0, y: 0 });
                 }
+                block.free = false;
+                home.part = part;
+                const end = Math.min(part, 1 - part) * (originals.length + 1);
+                block.scale = Math.min(1, 0.7 + end * 0.3);
                 body.collisionFilter.mask = 0;
                 body.force.y -= body.mass * engine.gravity.y * engine.gravity.scale;
                 const turn = Math.atan2(Math.sin(home.angle - body.angle), Math.cos(home.angle - body.angle));
@@ -433,18 +470,33 @@
     async function start() {
         await document.fonts.ready;
         await Promise.allSettled(originals.flatMap(el => el.getAnimations()).map(animation => animation.finished));
-        const grounds = [playground(heroScene()), playground(lastScene())];
+        const demo = $('.demo');
+        const grounds = [playground(heroScene(demo)), playground(lastScene())];
         addEventListener('scroll', () => grounds.forEach(ground => ground.wake()), { passive: true });
 
-        let size = '', timer = 0;
-        new ResizeObserver(() => {
+        const dimensions = () => [
+            document.body.offsetWidth, document.body.offsetHeight,
+            demo.contentDocument?.querySelector('.demo-intro')?.offsetHeight,
+        ].join('x');
+        let size = dimensions(), timer = 0;
+        const layout = new ResizeObserver(() => {
             clearTimeout(timer);
             timer = setTimeout(() => {
-                const now = `${document.body.offsetWidth}x${document.body.offsetHeight}`;
-                if (size && size !== now) grounds.forEach(ground => { ground.build(); ground.wake(); });
+                const now = dimensions();
+                if (size !== now) grounds.forEach(ground => { ground.build(); ground.wake(); });
                 size = now;
             }, 150);
-        }).observe(document.body);
+        });
+        // The lazy iframe can load after the page. Starting or restarting the tour
+        // also changes the position of the first solid surface inside it.
+        function watchDemo() {
+            layout.disconnect();
+            layout.observe(document.body);
+            const caption = demo.contentDocument?.querySelector('.demo-intro');
+            if (caption) layout.observe(caption);
+        }
+        demo.addEventListener('load', watchDemo);
+        watchDemo();
     }
 
     if (document.readyState === 'complete') start();

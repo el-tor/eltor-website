@@ -257,19 +257,17 @@ function drawTunnel() {
     const compact = matchMedia('(max-width: 760px)');
     const draw = () => {
         const small = compact.matches;
-        const count = small ? 3 : 5;
-        tunnel.setAttribute('viewBox', small ? '0 0 800 356' : desktopBox);
+        tunnel.setAttribute('viewBox', small ? '0 0 800 508' : desktopBox);
         const { width, height } = tunnel.viewBox.baseVal;
         picture.querySelector('.alice').setAttribute('transform', `translate(16 ${small ? 4 : 60})`);
         picture.querySelector('.bob').setAttribute('transform', `translate(${width - 214} ${small ? 4 : 60})`);
         path.setAttribute('d', small
-            ? 'M115 154V166A112 112 0 0 0 227 278H573A112 112 0 0 0 685 166V154'
+            ? 'M115 154V318A112 112 0 0 0 227 430H573A112 112 0 0 0 685 318V154'
             : desktopPath);
         const length = path.getTotalLength();
         blocks.forEach((block, i) => {
-            block.classList.toggle('in-tunnel', i < count);
-            if (i >= count) return;
-            const spot = path.getPointAtLength(length * (i + 0.5) / count);
+            const spot = path.getPointAtLength(length * (i + 1) / (blocks.length + 1));
+            block.classList.add('in-tunnel');
             block.style.left = `${spot.x / width * 100}%`;
             block.style.top = `${spot.y / height * 100}%`;
         });

@@ -568,14 +568,28 @@ h3 {
     scroll-margin-top: 12rem;
 }
 
+#explainers {
+    --player-border: 2px solid #6b5687;
+}
+
 .film {
     position: relative;
+    overflow: hidden;
+    border: var(--player-border);
+    border-radius: 18px;
+    background: var(--bg);
+    box-shadow: 0 10px 26px -12px rgb(0 0 0 / 60%);
 }
 
 .film video {
     display: block;
     width: 100%;
     height: auto;
+}
+
+/* The thread recording has text and app windows right at the edges. */
+#threads .film {
+    padding: clamp(0.5rem, 1.6vw, 1.25rem);
 }
 
 /* Service and video callouts */
@@ -660,23 +674,12 @@ h3 {
     display: none;
 }
 
-.film-framed {
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-}
-
 .film-controls {
     position: absolute;
-    top: 0;
-    right: 0;
-    display: flex;
-    gap: 8px;
-}
-
-.film-framed .film-controls {
     top: 14px;
     right: 14px;
+    display: flex;
+    gap: 8px;
 }
 
 .film-button,
@@ -821,7 +824,7 @@ details p {
 
 @media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
     /* On a narrow screen the badge is the foot of the picture */
-    .film-framed:has(+ .speed) {
+    .film:has(+ .speed) {
         border-radius: 18px 18px 0 0;
     }
 
@@ -830,9 +833,9 @@ details p {
         justify-content: space-between;
         gap: 0.9rem 1rem;
         width: auto;
-        margin: -1px 0 0;
+        margin: -2px 0 0;
         padding: 1.1rem;
-        border: 1px solid var(--line);
+        border: var(--player-border);
         border-top: 2px solid var(--teal-3);
         border-radius: 0 0 18px 18px;
         box-shadow: none;
@@ -1407,15 +1410,24 @@ details p {
     text-align: center;
 }
 
-/* Reserve landing space only on screens where the service blocks fall. */
+/* Leave room for falling blocks above the title and beside the app window. */
 @media (min-width: 641px) and (min-height: 481px) and (prefers-reduced-motion: no-preference) {
     #try {
         --demo-heading-gap: calc(min(7.1vw, 5.125rem) + 2.25rem);
     }
 
+    .demo {
+        max-width: 82vw;
+        margin-inline: auto;
+    }
+
     @media (max-width: 760px) {
         #try {
             --demo-heading-gap: 7rem;
+        }
+
+        .demo {
+            max-width: 420px;
         }
 
         #try h2 {
@@ -1590,7 +1602,7 @@ details p {
 
     .hero-text span {
         margin-top: 5cqw;
-        height: 44.5cqw;
+        height: 63.5cqw;
         padding-top: 5.1cqw;
         font-size: 7.4cqw;
     }
@@ -1624,8 +1636,8 @@ details p {
     }
 
     .block {
-        --size: 14cqw;
-        font-size: calc(var(--size) * 0.19);
+        --size: 11.5cqw;
+        font-size: calc(var(--size) * 0.205);
     }
 }
 
@@ -1715,6 +1727,32 @@ details p {
 
     .footer-content > div {
         grid-column: 1 / -1;
+    }
+}
+
+/* On wide players the question and controls share a bar clear of the footage. */
+@media (min-width: 641px) and (min-height: 521px), (min-width: 961px) {
+    #explainers .topic-panel {
+        position: relative;
+    }
+
+    #explainers h3 {
+        display: grid;
+        place-content: center;
+        min-height: 68px;
+        padding: 0.625rem 7rem;
+        margin: 0;
+        border: var(--player-border);
+        border-bottom: 1px solid var(--line);
+        border-radius: 18px 18px 0 0;
+        background: var(--bg-tint);
+    }
+
+    #explainers .film {
+        position: static;
+        border-top: 0;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
     }
 }
 
@@ -1915,7 +1953,7 @@ details p {
     #explainers .speed {
         grid-row: 3;
         margin: var(--film-gap) 0 0;
-        border-top: 1px solid var(--line);
+        border: 1px solid var(--line);
         border-radius: 12px;
     }
 
@@ -1930,7 +1968,7 @@ details p {
         display: none;
     }
 
-    #explainers .film-framed {
+    #explainers .film {
         border-radius: 16px;
     }
 }
