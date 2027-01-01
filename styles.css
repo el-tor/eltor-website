@@ -7,6 +7,9 @@
     --purple-7: #8050c6;
     --teal-3: #4dc0b5;
     --mint: #78e1bf;
+    --section-space: clamp(3.5rem, 6vw, 5rem);
+    --content-gap: clamp(2rem, 4vw, 3.25rem);
+    --callout-gap: clamp(1.5rem, 2.5vw, 2rem);
     --hero-divider-spacing: clamp(3rem, 5vw, 3.5rem);
     --bg: #15131a;
     --bg-tint: #1b1822;
@@ -50,6 +53,7 @@ a {
 
 a:focus-visible,
 button:focus-visible,
+[role="tabpanel"]:focus-visible,
 summary:focus-visible {
     outline: 2px solid var(--purple-2);
     outline-offset: 3px;
@@ -174,11 +178,21 @@ summary:focus-visible {
 
 /* Text */
 h1,
+h2,
+h3,
+.lead,
+.step p,
+.card p,
+.videos p {
+    text-align: center;
+    text-wrap: balance;
+}
+
+h1,
 h2 {
     font-weight: 800;
     letter-spacing: -0.035em;
     line-height: 1.04;
-    text-wrap: balance;
 }
 
 h1 {
@@ -187,6 +201,7 @@ h1 {
 
 h2 {
     max-width: 19ch;
+    margin-inline: auto;
     font-size: clamp(2rem, 4.4vw, 3.3rem);
 }
 
@@ -196,7 +211,7 @@ h3 {
     line-height: 1.3;
 }
 
-/* Two staggered lines, big enough for the service blocks to land on */
+/* Two centered lines, big enough for the service blocks to land on */
 .huge {
     max-width: none;
     font-size: min(8.9vw, 6.5rem);
@@ -204,28 +219,24 @@ h3 {
     line-height: 1;
 }
 
-/* These have a long line */
-:is(#get, #network, #services, #cost) .huge {
+#services .huge {
     font-size: min(7.8vw, 6.5rem);
 }
 
-#privacy .huge {
-    font-size: min(6.4vw, 5rem);
+#get h2,
+#how h2 {
+    max-width: none;
+    text-wrap: balance;
 }
 
 .huge span {
     display: block;
-    width: fit-content;
     white-space: nowrap;
-}
-
-.huge span + span {
-    margin-left: 0.85em;
 }
 
 .lead {
     max-width: 38em;
-    margin-top: 1.25rem;
+    margin: 1.25rem auto 0;
     font-size: 1.2rem;
     color: var(--text-soft);
 }
@@ -280,9 +291,8 @@ h3 {
 .map-background {
     position: absolute;
     inset: 0;
-    opacity: 0.28;
-    -webkit-mask-image: linear-gradient(black 55%, transparent);
-    mask-image: linear-gradient(black 55%, transparent);
+    opacity: 0.17;
+    mask-image: linear-gradient(black 25%, transparent 85%);
 }
 
 .map-background canvas {
@@ -293,13 +303,15 @@ h3 {
 
 .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    align-items: center;
-    gap: 1.8rem 3rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 3vw, 2.5rem);
+    container-type: inline-size;
 }
 
 .hero-encryption {
     position: absolute;
+    inset-inline: 0;
+    margin-inline: auto;
     top: calc(-1 * var(--hero-divider-spacing));
     transform: translateY(-50%);
     display: flex;
@@ -323,85 +335,33 @@ h3 {
     height: 1.2em;
 }
 
-h1 span {
+/* One centered headline framed by the ends of the tunnel. */
+.hero-text,
+.hero-shots {
+    grid-area: 1 / 1;
+}
+
+.hero-text {
+    z-index: 1;
+    font-size: 5.45cqw;
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    text-wrap: nowrap;
+}
+
+.hero-text span {
     display: block;
     color: var(--purple-3);
 }
 
-h1 em {
+.hero-text em {
     color: var(--teal-3);
     font-style: normal;
 }
 
-/* What can be shared: small still copies of the blocks in the tunnel */
-.shares {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem;
-    max-width: 400px;
-    margin-top: 1.4rem;
-    list-style: none;
-}
-
-.shares li {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    width: 82px;
-    height: 82px;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: var(--panel);
-    font-size: 0.82rem;
-    font-weight: 700;
-    line-height: 1;
-    transition: border-color 0.4s, box-shadow 0.4s;
-    animation: share-pulse 4.2s ease-in-out infinite;
-}
-
-/* The pulse runs from one to the next */
-.shares li:nth-child(2) { animation-delay: 0.6s; }
-.shares li:nth-child(3) { animation-delay: 1.2s; }
-.shares li:nth-child(4) { animation-delay: 1.8s; }
-.shares li:nth-child(5) { animation-delay: 2.4s; }
-.shares li:nth-child(6) { animation-delay: 3s; }
-.shares li:nth-child(7) { animation-delay: 3.6s; }
-
-@keyframes share-pulse {
-    0%, 30%, 100% {
-        transform: none;
-        background: var(--panel);
-    }
-    15% {
-        transform: scale(1.08);
-        background: #352a4d;
-    }
-}
-
-.shares svg {
-    width: 32px;
-    fill: none;
-    stroke: var(--purple-3);
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.shares :is(.share-web, .share-tcp) svg { stroke: var(--teal-3); }
-.shares :is(.share-https, .share-chat) svg { stroke: var(--pink); }
-
-/* Two laptops and the tunnel between them */
-.hero-shots,
-.get-buttons {
-    /* Keep the download row flush with the extended illustration. */
-    width: min(106%, 50vw - 40px);
-}
-
 .hero-shots {
     position: relative;
-    container-type: inline-size;
+    align-self: end;
 }
 
 .tunnel {
@@ -440,41 +400,16 @@ h1 em {
     }
 }
 
-.laptop {
-    fill: var(--panel);
-    stroke-width: 4;
-}
-
-.laptop-base {
-    fill: #39324a;
-}
-
-.alice .laptop {
-    stroke: #ffb066;
-}
-
-.bob .laptop {
-    stroke: var(--teal-3);
-}
-
-.laptop-face {
-    font-size: 40px;
-}
-
 .laptop-name {
-    fill: var(--text);
-    font-size: 24px;
-}
-
-.laptop-note {
-    fill: var(--text-soft);
-    font-size: 15px;
-    font-weight: 400;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1.1px;
+    text-anchor: middle;
 }
 
 /* Service blocks. Their places are along the tunnel. */
 .block {
-    --size: 14cqw;
+    --size: 7.1cqw;
     --tilt: 0deg;
     position: absolute;
     margin: calc(var(--size) / -2);
@@ -523,8 +458,8 @@ h1 em {
 .block-web { --tilt: 9deg; }
 .block-t3 { --tilt: -6deg; }
 
-/* Four fit in the tunnel. The others wait for their turn. */
-.blocks .block:nth-child(n + 5) {
+/* drawTunnel positions the still frame before the animation starts. */
+.blocks .block:not(.in-tunnel) {
     visibility: hidden;
 }
 
@@ -553,22 +488,93 @@ h1 em {
 }
 
 /* Sections */
-.stage {
-    padding-bottom: 9rem;
-}
-
 .section {
-    padding: 6.5rem 0;
+    padding: var(--section-space) 0;
 }
 
 .section-tint {
     background: var(--bg-tint);
 }
 
-/* A film of a shared thread, in one shape for wide screens and one for phones */
+/* Adjacent sections on the same background share one gap. */
+.section:not(.section-tint):has(+ .section:not(.section-tint)) {
+    padding-bottom: 0;
+}
+
+.section-label {
+    margin-bottom: 1rem;
+    color: var(--mint);
+    text-align: center;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+/* Topic selectors for comparisons and video explainers */
+.topic-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 2rem auto;
+}
+
+.topic-tabs button {
+    min-height: 44px;
+    padding: 0.5rem 1.125rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--text-soft);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.topic-tabs button:hover {
+    border-color: var(--purple-3);
+    color: var(--text);
+}
+
+.topic-tabs [aria-selected="true"] {
+    background: var(--purple-7);
+    border-color: var(--purple-6);
+    color: white;
+}
+
+@media (max-width: 680px) {
+    .topic-tabs {
+        max-width: 22rem;
+        margin-block: 1.5rem;
+    }
+
+    .topic-tabs button {
+        padding-inline: 0.875rem;
+        font-size: 0.9375rem;
+    }
+}
+
+.topic-panel h3 {
+    margin-bottom: 1.25rem;
+    text-align: center;
+    text-wrap: balance;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    font-weight: 600;
+}
+
+.topic-panel:not([role]) {
+    margin-top: var(--content-gap);
+}
+
+/* Leave the heading and topic buttons in view on a direct link to a film. */
+.topic-panel[role="tabpanel"] {
+    scroll-margin-top: 12rem;
+}
+
 .film {
     position: relative;
-    margin: 3.5rem 0 3rem;
 }
 
 .film video {
@@ -577,36 +583,55 @@ h1 em {
     height: auto;
 }
 
-/* A small handwritten note, never a paragraph. Caveat, under the SIL Open Font License */
-@font-face {
-    font-family: Caveat;
-    font-weight: 600;
-    font-display: swap;
-    src: url(assets/caveat.woff2) format('woff2');
-}
-
-.tidbit {
-    max-width: 34em;
-    margin-inline: auto;
-    text-align: center;
+/* Service and video callouts */
+.callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 42rem;
+    margin: var(--callout-gap) auto 0;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--bg-tint);
+    color: var(--text-soft);
+    text-align: left;
+    line-height: 1.5;
     text-wrap: balance;
-    color: var(--teal-3);
-    font: 600 1.85rem/1.2 Caveat, 'Segoe Print', 'Bradley Hand', cursive;
 }
 
-.tidbit svg {
-    display: inline;
-    width: 1em;
-    height: 1em;
-    margin-right: 0.25em;
-    vertical-align: -0.12em;
-    color: var(--pink);
+.callout svg {
+    flex: none;
+    width: 1.75rem;
+    fill: none;
+    stroke: var(--mint);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.callout strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--text);
+    font-size: 1.125rem;
+}
+
+@media (max-width: 640px) {
+    .callout {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.625rem;
+        padding: 1.125rem;
+        font-size: 1rem;
+        text-align: center;
+    }
 }
 
 /* The falling blocks pass behind the demo, clear of its controls. */
 #try {
     scroll-margin-top: 1.6rem;
-    padding: var(--hero-divider-spacing) 0 0;
+    padding: var(--hero-divider-spacing) 0;
 }
 
 #try .container {
@@ -615,13 +640,11 @@ h1 em {
 }
 
 #try h2 {
-    text-align: center;
     font-size: clamp(2rem, 5.2vw, 4.5rem);
 }
 
 #try h2 span {
     display: inline-block;
-    margin: 0;
 }
 
 #try h2 span + span {
@@ -699,10 +722,6 @@ details p {
 }
 
 /* Speed test on the lower edge of the map */
-.film-framed:has(+ .speed) {
-    margin-bottom: 0;
-}
-
 .speed {
     position: relative;
     z-index: 1;
@@ -710,7 +729,7 @@ details p {
     align-items: center;
     gap: 2rem;
     width: fit-content;
-    margin: -112px auto 5rem;
+    margin: -112px auto 0;
     padding: 0.9rem 1.8rem;
     border: 2px solid var(--teal-3);
     border-radius: 22px;
@@ -815,7 +834,7 @@ details p {
         justify-content: space-between;
         gap: 0.9rem 1rem;
         width: auto;
-        margin: -1px 0 3.5rem;
+        margin: -1px 0 0;
         padding: 1.1rem;
         border: 1px solid var(--line);
         border-top: 2px solid var(--teal-3);
@@ -844,9 +863,65 @@ details p {
 }
 
 /* Comparison */
+#compare {
+    margin-top: var(--content-gap);
+    scroll-margin-top: 1rem;
+}
+
+#compare .topic-tabs {
+    width: fit-content;
+    margin: 0 auto 1.5rem;
+    padding: 4px;
+    flex-wrap: nowrap;
+    gap: 4px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+}
+
+#compare .topic-tabs button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: min(9.5rem, 40vw);
+    padding-inline: 0.75rem;
+    border-radius: 11px;
+}
+
+#compare .topic-tabs [aria-selected="false"]:not(:hover) {
+    border-color: transparent;
+}
+
+#compare .topic-tabs svg {
+    width: 1.2em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.comparison-panel {
+    scroll-margin-top: 6rem;
+}
+
+.comparison-panel + .comparison-panel:not([role]) {
+    margin-top: var(--section-space);
+}
+
+.comparison-panel h3 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+    text-wrap: balance;
+}
+
+.comparison-panel h3 span {
+    color: var(--purple-3);
+}
+
 .compare {
     width: 100%;
-    margin-top: 4.5rem;
     border-collapse: separate;
     border-spacing: 0;
     table-layout: fixed;
@@ -892,7 +967,7 @@ details p {
 .compare td {
     color: var(--text-soft);
     font-size: 1rem;
-    text-wrap: pretty;
+    text-wrap: balance;
 }
 
 .compare td svg {
@@ -947,7 +1022,7 @@ details p {
 .compare-group th {
     padding: 1.6rem 0 0.9rem;
     /* Continue the highlighted column through the full-width group heading. */
-    background: linear-gradient(90deg, var(--purple-6) 2px, #2a2138 2px calc(100% - 2px), var(--purple-6) calc(100% - 2px)) right / 20% 100% no-repeat;
+    background: linear-gradient(90deg, var(--purple-6) 2px, #2a2138 2px calc(100% - 2px), var(--purple-6) calc(100% - 2px)) right / var(--last-column, 20%) 100% no-repeat;
 }
 
 .compare-group span {
@@ -966,6 +1041,55 @@ details p {
     rotate: 1.5deg;
 }
 
+/* The privacy chart compares six services. Keep each status above its explanation. */
+.privacy-table {
+    --products: 6;
+    --last-column: 15.5%;
+}
+
+.privacy-table thead td {
+    width: 17%;
+}
+
+.privacy-table thead th:last-child {
+    width: var(--last-column);
+}
+
+.privacy-table thead b {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    height: 48px;
+    margin-bottom: 0.6rem;
+    color: white;
+    font-size: clamp(1rem, 1.55vw, 1.2rem);
+    letter-spacing: -0.035em;
+}
+
+.privacy-table tr:not(.compare-group) > :is(th, td) {
+    padding-inline: clamp(0.625rem, 1vw, 0.875rem);
+    font-size: clamp(0.875rem, 1.3vw, 1rem);
+}
+
+.privacy-table tbody tr th[scope="row"] {
+    padding-left: 0;
+}
+
+.privacy-table td[class] {
+    vertical-align: top;
+}
+
+.privacy-table td svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    margin: 0 0 0.4rem;
+}
+
+.privacy-table .compare-best > :last-child {
+    color: var(--mint);
+}
+
 .sr-only {
     position: absolute;
     width: 1px;
@@ -975,43 +1099,55 @@ details p {
     white-space: nowrap;
 }
 
-/* Tiles */
+/* Sharing options */
 .tiles {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1.25rem;
-    margin: 3.5rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem 1rem;
+    margin-top: var(--content-gap);
     list-style: none;
     color: var(--text-soft);
-    font-size: 0.95rem;
+    font-size: 0.9375rem;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.tiles li {
+    flex: 1 1 0;
+    text-wrap: balance;
 }
 
 .tiles b {
     display: block;
+    margin-bottom: 0.35rem;
     color: var(--text);
-    font-size: 1.3rem;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
 }
 
 .tile {
     display: grid;
     place-items: center;
-    width: 76px;
-    height: 76px;
-    margin-bottom: 1rem;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1rem;
     border: 1px solid var(--line);
-    border-radius: 20px;
+    border-radius: 18px;
     background: var(--panel);
     color: var(--purple-3);
     transform-origin: bottom;
-    transform: rotate(-5deg);
 }
 
 .tiles li:nth-child(even) .tile {
-    color: var(--teal-3);
-    transform: rotate(4deg);
+    color: var(--mint);
 }
 
-.tile svg {
+.file-note {
+    margin-top: var(--content-gap);
+}
+
+.tile svg:not(.t3-mark) {
     width: 34px;
     fill: none;
     stroke: currentColor;
@@ -1020,130 +1156,93 @@ details p {
     stroke-linejoin: round;
 }
 
-#how {
-    overflow-x: clip;
-}
-
-/* Steps: three cards of one size, each tilted its own way */
+/* Pair, choose and open */
 .steps {
+    --step-gap: 1.5rem;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4.5rem;
-    margin: 5rem 0 0;
-    padding: 0;
+    gap: var(--step-gap);
+    margin-top: var(--content-gap);
     list-style: none;
 }
 
 .step {
-    --ink: #ffb066;
-    --lean: -3.5deg;
     position: relative;
     display: flex;
     flex-direction: column;
-}
-
-.step:nth-child(2) {
-    --ink: var(--teal-3);
-    --lean: 3deg;
-}
-
-.step:nth-child(3) {
-    --ink: var(--pink);
-    --lean: -2.5deg;
-}
-
-.step-card {
-    position: relative;
-    margin-top: auto; /* keeps the cards level when a caption takes two lines */
-    rotate: var(--lean);
-    transition: rotate 0.35s cubic-bezier(0.3, 1.8, 0.5, 1), translate 0.35s;
-}
-
-/* A coloured card behind it, turned the other way */
-.step-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 18px;
-    background: var(--ink);
-    rotate: calc(var(--lean) * -1.9);
-    transition: rotate 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
-}
-
-.step-card img {
-    position: relative;
-    display: block;
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    align-items: center;
 }
 
 .step-number {
-    position: absolute;
-    top: -40px;
-    left: -34px;
     display: grid;
     place-items: center;
-    width: 60px;
-    height: 60px;
-    border: 5px solid var(--bg);
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--purple-6);
     border-radius: 50%;
-    background: var(--ink);
-    color: var(--bg);
-    font-size: 1.7rem;
+    background: #2a2138;
+    color: var(--purple-2);
+    font-size: 1.125rem;
     font-weight: 700;
 }
 
-.step:hover .step-card {
-    rotate: 0deg;
-    translate: 0 -8px;
-}
-
-.step:hover .step-card::before {
-    rotate: calc(var(--lean) * -2.6);
-}
-
-.step-arrow {
+.step:not(:last-child)::after {
+    content: '';
     position: absolute;
-    bottom: 35%;
-    left: 100%;
-    z-index: 1;
-    width: 4.5rem;
+    top: 1.25rem;
+    left: calc(50% + 2.25rem);
+    width: calc(100% + var(--step-gap) - 4.5rem);
+    height: 1px;
+    background: var(--line);
+}
+
+.step h3 {
+    font-size: clamp(1.25rem, 1.85vw, 1.375rem);
+    letter-spacing: -0.025em;
+}
+
+.step p {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.step-card {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle, rgb(195 161 240 / 11%) 1px, transparent 1px) center / 16px 16px,
+        radial-gradient(ellipse at center, #282035, var(--bg-tint) 75%);
+    fill: var(--text);
+}
+
+.step-icon {
     fill: none;
-    stroke: var(--text);
-    stroke-width: 5;
+    stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 
-.step h3 {
-    font-size: 1.5rem;
-    letter-spacing: -0.02em;
-}
-
-.step p {
-    margin-bottom: 3.75rem;
-}
-
-@media (max-width: 1240px) {
-    .step-number {
-        left: -18px;
-    }
+.service-row {
+    fill: var(--panel);
+    stroke: var(--line);
 }
 
 /* Cards */
 .relays {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1.4fr;
     gap: 1.5rem;
-    margin: 3rem 0;
+    margin-top: var(--content-gap);
 }
 
 .card {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.8rem;
     min-width: 0;
     padding: 2rem;
@@ -1173,16 +1272,10 @@ details p {
     margin: 0;
     border-radius: 14px;
     background: var(--bg);
-    transform: none;
 }
 
 .card .tile svg {
     width: 28px;
-}
-
-.relays {
-    grid-template-columns: 1fr 1.4fr;
-    margin-bottom: 0;
 }
 
 /* Commands */
@@ -1248,146 +1341,86 @@ details p {
     margin-top: 0.7rem;
 }
 
-/* Download, right below the hero */
-.section.get {
-    padding: var(--hero-divider-spacing) 0 4.5rem;
-    text-align: center;
-}
-
-.get h2 {
-    margin: 0 auto 1.8rem;
-}
-
+/* Downloads in the hero */
 .get-buttons {
-    grid-column: 2;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.8rem;
-    white-space: nowrap;
+    justify-content: center;
+    gap: 0.75rem;
 }
 
-.android-downloads,
-.ios-only-note {
-    flex-basis: 100%;
-    text-align: right;
-}
-
-.android-downloads {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.35rem 1rem;
-}
-
-.android-downloads a {
-    padding-block: 0.3rem;
-    font-weight: 600;
-    text-underline-offset: 0.2em;
-}
-
-.get .huge {
-    margin: 0;
-    text-align: left;
-}
-
-/* Under the tunnel, so the falling blocks land on it */
-@media (min-width: 641px) {
-    .get .huge {
-        width: fit-content;
-        margin-left: auto;
-    }
-
-    .get .get-is {
-        text-align: right;
-    }
-}
-
-/* What it is not: each picture gets crossed out once it is on screen */
-.nots {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin: 4rem 0 0;
-    list-style: none;
-}
-
-.nots h3 {
-    margin: 1rem 0 0.3rem;
-}
-
-.nots p {
-    max-width: 17em;
-    margin: 0 auto;
-    color: var(--text-soft);
-}
-
-.not-icon {
-    position: relative;
-    display: block;
-    width: 124px;
-    margin: 0 auto;
-    padding: 14px;
-}
-
-.not-icon svg {
-    display: block;
-    width: 100%;
-    fill: none;
-    stroke: var(--purple-3);
-    stroke-width: 1.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.not-icon .cross {
-    position: absolute;
-    inset: 0;
-    stroke: #ff6b6b;
-    stroke-width: 4.5;
-}
-
-.cross path {
-    stroke-dasharray: 1 2;
-}
-
-.nots.waiting .cross path {
-    stroke-dashoffset: 1.1;
-}
-
-.nots:not(.waiting) .cross path {
-    transition: stroke-dashoffset 0.28s ease-out calc(var(--turn) * 0.55s + 0.3s);
-}
-
-.nots:not(.waiting) .cross path + path {
-    transition-delay: calc(var(--turn) * 0.55s + 0.55s);
-}
-
-.nots li:nth-child(1) { --turn: 0; }
-.nots li:nth-child(2) { --turn: 1; }
-.nots li:nth-child(3) { --turn: 2; }
-
-.get-is {
-    max-width: none;
-    margin: 1.8rem 0 0;
-    text-align: left;
-}
-
-.get-try {
-    margin-left: 0.4rem;
-    color: var(--text-soft);
+.get-buttons .button {
+    min-height: 3.5rem;
+    padding-inline: 1.125rem;
 }
 
 .get-buttons .button-main {
-    padding: 0.95rem 1.6rem;
-    font-size: 1.1rem;
+    padding-inline: 1.5rem;
+}
+
+.ios-only-note {
+    flex-basis: 100%;
+    text-align: center;
+}
+
+.get {
+    text-align: center;
+}
+
+/* Keep the wordmarks in a common row regardless of aspect ratio. */
+.alternatives {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: var(--content-gap);
+    list-style: none;
+}
+
+.alternatives li {
+    padding-inline: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.alternatives li + li {
+    border-left: 1px solid var(--line);
+}
+
+.versus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    height: 48px;
+    margin-bottom: 1.25rem;
+    font-size: 0.9375rem;
+    color: var(--text-soft);
+}
+
+.versus :is(img, svg) {
+    max-width: calc(100% - 2.25rem);
+    object-fit: contain;
+}
+
+.alternatives p {
+    max-width: 19em;
+    margin-inline: auto;
+    color: var(--text-soft);
+    font-size: 1rem;
+    text-wrap: balance;
 }
 
 .last-call {
-    padding-bottom: 17rem;
     text-align: center;
+}
+
+/* Reserve landing space only on screens where the service blocks fall. */
+@media (min-width: 641px) and (min-height: 481px) and (prefers-reduced-motion: no-preference) {
+    .last-call {
+        padding-bottom: clamp(10rem, 16vw, 14rem);
+    }
+}
+
+.last-call img {
+    display: block;
+    margin-inline: auto;
 }
 
 .last-call h2 {
@@ -1487,14 +1520,8 @@ details p {
     }
 
     main,
-    .footer,
-    .get .get-is,
-    .get .huge {
+    .footer {
         text-align: center;
-    }
-
-    .card {
-        align-items: center;
     }
 
     .terminal {
@@ -1502,19 +1529,8 @@ details p {
         margin-inline: auto;
     }
 
-    .footer-content :is(.footer-logo, p, a),
-    .lead,
-    .tiles .tile,
-    h2,
-    .get .huge,
-    .huge span,
-    .huge span + span,
-    .shares {
+    .footer-content :is(.footer-logo, p, a) {
         margin-inline: auto;
-    }
-
-    .shares {
-        justify-content: center;
     }
 
     .hero {
@@ -1522,31 +1538,10 @@ details p {
     }
 
     .hero-encryption {
-        inset-inline: 0;
-        margin-inline: auto;
         gap: 0.4em;
         padding-inline: 0.75em;
         font-size: clamp(0.8125rem, 4vw, 1rem);
         text-wrap: balance;
-    }
-
-    .get-buttons {
-        grid-column: 1;
-        width: 100%;
-        justify-content: center;
-        white-space: normal;
-    }
-
-    .android-downloads,
-    .ios-only-note {
-        justify-content: center;
-        text-align: center;
-    }
-
-    .hero-shots {
-        width: 100%;
-        max-width: 620px;
-        margin: 2.2rem auto 0;
     }
 
     .videos {
@@ -1557,38 +1552,70 @@ details p {
         min-height: 0;
     }
 
-    .hero-grid,
     .steps {
         grid-template-columns: minmax(0, 1fr);
-    }
-
-    .steps {
+        gap: 2.5rem;
         max-width: 400px;
         margin-inline: auto;
     }
 
-    .step-card {
-        width: 88%;
-        margin-inline: auto;
-    }
-
-    .step-arrow {
+    .step:not(:last-child)::after {
         display: none;
     }
 
-    .section {
-        padding: 4.5rem 0;
-    }
-
-    .tiles {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        row-gap: 2rem;
-    }
-
     .tiles li {
-        width: calc((100% - 2.5rem) / 3);
+        flex: 0 0 calc((100% - 2rem) / 3);
+    }
+}
+
+/* On phones the two laptops flank just the last line. */
+@media (max-width: 760px) {
+    .hero-grid {
+        max-width: 570px;
+    }
+
+    .hero-text {
+        font-size: 9.8cqw;
+    }
+
+    .hero-text span {
+        margin-top: 5cqw;
+        height: 44.5cqw;
+        padding-top: 5.1cqw;
+        font-size: 7.4cqw;
+    }
+
+    .laptop-name {
+        font-size: 40px;
+    }
+
+    .get-buttons {
+        justify-self: center;
+        width: min(100%, 26rem);
+        gap: 0.625rem;
+    }
+
+    .get-buttons .button {
+        flex: 1;
+        min-height: 3.125rem;
+        padding: 0.75rem;
+        font-size: 1rem;
+    }
+
+    .get-buttons .button-main {
+        flex-basis: 100%;
+    }
+
+    /* With no native app, give all three downloads equal space. */
+    .get-buttons:not(:has(.button-main)) .button {
+        flex-direction: column;
+        gap: 0.25rem;
+        padding-inline: 0.25rem;
+    }
+
+    .block {
+        --size: 14cqw;
+        font-size: calc(var(--size) * 0.19);
     }
 }
 
@@ -1596,20 +1623,28 @@ details p {
 @media (max-width: 720px) {
     .demo {
         max-width: 420px;
-        height: clamp(680px, 92svh, 780px);
+        /* Leave room for the sticky header and a little space around the app. */
+        height: clamp(480px, 100svh - 88px, 780px);
         margin: 1rem auto 0;
+    }
+
+    .alternatives {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+
+    .alternatives li + li {
+        border: 0;
+        border-top: 1px solid var(--line);
+        padding-top: 1.75rem;
+    }
+
+    .versus {
+        margin-bottom: 0.75rem;
     }
 }
 
 @media (max-width: 640px) {
-    .shares {
-        gap: 0.55rem;
-    }
-
-    .shares li {
-        width: calc((100% - 1.65rem) / 4);
-    }
-
     .container {
         padding-left: 18px;
         padding-right: 18px;
@@ -1626,10 +1661,6 @@ details p {
 
     .lead {
         font-size: 1.1rem;
-    }
-
-    .hero-shots {
-        width: 100%;
     }
 
     .relays {
@@ -1658,34 +1689,22 @@ details p {
     }
 
     .tiles li {
-        width: calc((100% - 1.25rem) / 2);
+        flex-basis: calc((100% - 1rem) / 2);
     }
 
-    .nots {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        margin: 2.6rem 0 0;
+    .tiles li:last-child {
+        flex-basis: 100%;
     }
 
-    .not-icon {
-        width: 72px;
-        padding: 8px;
+    .tiles b {
+        font-size: 1.0625rem;
     }
 
-    .nots h3 {
-        margin: 0.5rem 0 0.1rem;
-    }
-
-    .tidbit {
-        font-size: 1.6rem;
-    }
-
-    .get-buttons .button-main {
-        width: 100%;
-    }
-
-    .last-call {
-        padding-bottom: 14rem;
+    .tiles .tile {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 0.75rem;
+        border-radius: 16px;
     }
 
     /* A whole window is too small to read on a phone: show its left part */
@@ -1703,10 +1722,9 @@ details p {
 }
 
 @media (max-width: 960px) {
-    /* The question gets its own line above the four answers. */
+    /* The question gets its own line above the answers. */
     .compare {
         display: block;
-        margin-top: 3rem;
     }
 
     .compare :is(thead, tbody) {
@@ -1715,7 +1733,7 @@ details p {
 
     .compare tr {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(var(--products, 4), minmax(0, 1fr));
     }
 
     /* The names stay in view while the answers go by */
@@ -1726,13 +1744,17 @@ details p {
         background: var(--bg-tint);
     }
 
-    .compare thead img {
+    .compare thead :is(img, b) {
         height: clamp(26px, 7vw, 48px);
         margin-bottom: 0.4rem;
     }
 
     .compare thead td {
         display: none;
+    }
+
+    .privacy-table thead th:last-child {
+        width: auto;
     }
 
     .compare tr > :is(th, td, td[class]) {
@@ -1777,6 +1799,41 @@ details p {
     }
 }
 
+/* Six columns get too narrow on a phone. Label each answer in its own cell. */
+@media (max-width: 720px) {
+    .privacy-table {
+        --products: 2;
+    }
+
+    .privacy-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .privacy-table tr {
+        gap: 0.25rem;
+    }
+
+    .privacy-table tbody td::before {
+        content: attr(data-product);
+        content: attr(data-product) / "";
+        display: block;
+        color: var(--text);
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .privacy-table td svg {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        margin: -2px 5px 0 0;
+    }
+}
+
 @media (max-width: 480px) {
     .compare {
         width: calc(100% + 20px);
@@ -1804,15 +1861,30 @@ details p {
         scroll-behavior: auto;
     }
 
-    .tunnel-flow,
-    .shares li {
+    .tunnel-flow {
         animation: none;
     }
 }
 
-/* Without scripts nothing places the blocks */
+/* The desktop SVG remains in place without scripts. Fit a few labels in its straight section. */
 @media (scripting: none) {
     .blocks {
+        position: absolute;
+        inset: 83% 24% auto;
+        display: flex;
+        justify-content: space-evenly;
+        transform: translateY(-50%);
+    }
+
+    .blocks .block:nth-child(-n+3) {
+        all: unset;
+        background: #191325;
+        padding-inline: 0.4em;
+        font-size: clamp(0.6rem, 2.5cqw, 1.2rem);
+        font-weight: 700;
+    }
+
+    .blocks svg {
         display: none;
     }
 }

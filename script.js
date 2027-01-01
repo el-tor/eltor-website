@@ -11,8 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCopyButtons();
     markPlatform();
     setupDownloadLinks();
-    setupHeroDownload();
-    setupDownloadDetails();
+    setupLinkedDetails();
     setupSpeedTest();
     initNavToggle();
     document.getElementById('current-year').textContent = new Date().getFullYear();
@@ -64,74 +63,50 @@ function getPlatform() {
  * Setup download links with direct download URLs
  */
 function setupDownloadLinks() {
-    ['macos', 'linux', 'android'].forEach(platform => {
-        const link = document.querySelector(`.hero-download-alt[data-platform="${platform}"]`);
-        if (link) link.href = getDownloadUrl(platform);
+    const own = getPlatform();
+    document.querySelectorAll('.get-buttons [data-platform]').forEach(link => {
+        const platform = link.dataset.platform;
+        link.href = getDownloadUrl(platform);
+        if (platform === own) {
+            link.classList.add('button-main');
+            link.querySelector('span').textContent = link.getAttribute('aria-label');
+            link.parentElement.prepend(link);
+        }
     });
 
-    const own = getPlatform();
     const options = document.getElementById('download') ? '#download' : './#download';
     const url = own === 'ios' ? options : getDownloadUrl(own);
     if (!url) return;
     document.querySelectorAll('[data-download]').forEach(link => {
         link.href = url;
-        if (link.id === 'hero-download') return;
-        if (own === 'android') {
-            link.textContent = link.classList.contains('nav-download') ? 'Beta APK' : 'Download Android beta APK';
-        } else if (own === 'ios') {
-            link.textContent = 'Downloads';
-        }
+        if (own === 'ios') link.textContent = 'Downloads';
+    });
+}
+
+function setupLinkedDetails() {
+    // Direct links and repeated clicks should both expand the destination.
+    const openTarget = () => {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target?.matches('details')) target.open = true;
+    };
+    openTarget();
+    window.addEventListener('hashchange', openTarget);
+    document.querySelectorAll('details[id]').forEach(details => {
+        document.querySelectorAll(`a[href="#${details.id}"]`).forEach(link => {
+            link.addEventListener('click', () => { details.open = true; });
+        });
     });
 }
 
 /**
- * Name the visitor's platform on the main hero button
- */
-function setupHeroDownload() {
-    const button = document.getElementById('hero-download');
-    const platform = getPlatform();
-    if (!button) return;
-    const label = document.getElementById('hero-download-label');
-    if (platform === 'ios') {
-        label.textContent = 'View downloads';
-        document.querySelector('.ios-only-note').hidden = false;
-        return;
-    }
-    if (!getDownloadUrl(platform)) return;
-    if (platform === 'android') {
-        label.textContent = 'Android beta APK';
-        const arch = getAndroidArch() === 'x86_64' ? 'x86_64' : 'ARM64';
-        document.getElementById('android-build').textContent = `Android 7+ · ${arch}`;
-        button.setAttribute('aria-describedby', 'android-build');
-    } else {
-        label.textContent = `Download for ${platform === 'macos' ? 'macOS' : 'Linux'}`;
-    }
-
-    const icon = button.querySelector('.hero-download-icon');
-    icon.querySelector('use').setAttribute('href', `#icon-${platform}`);
-    icon.removeAttribute('hidden');
-
-    // The main button already covers this platform
-    document.querySelector(`.hero-download-alt[data-platform="${platform}"]`).hidden = true;
-}
-
-function setupDownloadDetails() {
-    for (const id of ['download', 'android-beta']) {
-        const details = document.getElementById(id);
-        if (!details) continue;
-        if (location.hash === `#${id}`) details.open = true;
-        document.querySelectorAll(`a[href="#${id}"]`).forEach(link => {
-            link.addEventListener('click', () => { details.open = true; });
-        });
-    }
-}
-
-/**
- * Show the Windows note on Windows
+ * Show only the notes relevant to this device
  */
 function markPlatform() {
+    const platform = getPlatform();
     const windowsNote = document.querySelector('.windows-only-note');
-    if (windowsNote) windowsNote.hidden = getPlatform() !== 'windows';
+    const iosNote = document.querySelector('.ios-only-note');
+    if (windowsNote) windowsNote.hidden = platform !== 'windows';
+    if (iosNote) iosNote.hidden = platform !== 'ios';
 }
 
 /**
@@ -217,47 +192,90 @@ function initFilm(film) {
     update();
 }
 
+// The charts and films have independent tab lists. Without JS all panels stay visible.
+function setupTabs(list) {
+    const section = list.closest('section');
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+    function select(index) {
+        tabs.forEach((tab, i) => {
+            tab.setAttribute('aria-selected', i === index);
+            tab.tabIndex = i === index ? 0 : -1;
+            panels[i].hidden = i !== index;
+        });
+    }
+
+    // A direct link to a panel should also bring its selector into view.
+    function followLink() {
+        const index = panels.findIndex(panel => panel.id === location.hash.slice(1));
+        if (index < 0) return;
+        select(index);
+        section.scrollIntoView();
+    }
+
+    tabs.forEach((tab, i) => {
+        panels[i].setAttribute('role', 'tabpanel');
+        panels[i].setAttribute('aria-labelledby', tab.id);
+        panels[i].tabIndex = 0;
+        tab.addEventListener('click', () => {
+            select(i);
+            history.replaceState(history.state, '', '#' + panels[i].id);
+        });
+        tab.addEventListener('keydown', event => {
+            const next = {
+                ArrowLeft: (i + tabs.length - 1) % tabs.length,
+                ArrowRight: (i + 1) % tabs.length,
+                Home: 0,
+                End: tabs.length - 1,
+            }[event.key];
+            if (next === undefined) return;
+            event.preventDefault();
+            tabs[next].focus();
+            tabs[next].click();
+        });
+    });
+    list.hidden = false;
+    select(0);
+    followLink();
+    window.addEventListener('hashchange', followLink);
+}
+
+document.querySelectorAll('.topic-tabs').forEach(setupTabs);
 document.querySelectorAll('.film').forEach(initFilm);
 
-// What it is not: the crosses draw themselves once the list is on screen
-document.querySelectorAll('.nots').forEach(list => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    list.classList.add('waiting');
-    const seen = new IntersectionObserver(entries => {
-        if (!entries.at(-1).isIntersecting) return;
-        seen.disconnect();
-        list.classList.remove('waiting');
-    }, { threshold: 0.4 });
-    seen.observe(list);
-});
-
-/**
- * The hero picture is as high as the text beside it: Bob at the top, Alice at the
- * bottom, and one curve of tunnel between them. blocks.js moves the services.
- */
+// Keep one path for the illustration, still frame and moving services.
 function drawTunnel() {
     const picture = document.querySelector('.hero-shots');
     if (!picture) return;
 
-    const text = document.querySelector('.hero-text');
-    const path = document.getElementById('tunnel-path');
-    const still = [...picture.querySelectorAll('.block')].slice(0, 4);
+    const tunnel = picture.querySelector('.tunnel');
+    const path = picture.querySelector('#tunnel-path');
+    const blocks = picture.querySelectorAll('.block');
+    const desktopPath = path.getAttribute('d');
+    const desktopBox = tunnel.getAttribute('viewBox');
+    const compact = matchMedia('(max-width: 760px)');
     const draw = () => {
-        const { left, right, height } = text.getBoundingClientRect();
-        const beside = picture.getBoundingClientRect().left > (left + right) / 2;
-        const high = beside ? Math.min(640, Math.max(440, height / picture.offsetWidth * 640)) : 476;
-        const alice = high - 156, bob = 8;
-        picture.querySelector('.tunnel').setAttribute('viewBox', `0 0 640 ${high}`);
-        picture.querySelector('.alice').setAttribute('transform', `translate(16 ${alice})`);
-        path.setAttribute('d', `M186 ${alice + 67}H216A104 104 0 0 0 320 ${alice - 37}V${bob + 171}A104 104 0 0 1 424 ${bob + 67}H454`);
-        still.forEach((block, i) => {
-            const spot = path.getPointAtLength(path.getTotalLength() * (i + 0.5) / 4);
-            block.style.left = `${spot.x / 6.4}cqw`;
-            block.style.top = `${spot.y / 6.4}cqw`;
+        const small = compact.matches;
+        const count = small ? 3 : 5;
+        tunnel.setAttribute('viewBox', small ? '0 0 800 356' : desktopBox);
+        const { width, height } = tunnel.viewBox.baseVal;
+        picture.querySelector('.alice').setAttribute('transform', `translate(16 ${small ? 4 : 60})`);
+        picture.querySelector('.bob').setAttribute('transform', `translate(${width - 214} ${small ? 4 : 60})`);
+        path.setAttribute('d', small
+            ? 'M115 154V166A112 112 0 0 0 227 278H573A112 112 0 0 0 685 166V154'
+            : desktopPath);
+        const length = path.getTotalLength();
+        blocks.forEach((block, i) => {
+            block.classList.toggle('in-tunnel', i < count);
+            if (i >= count) return;
+            const spot = path.getPointAtLength(length * (i + 0.5) / count);
+            block.style.left = `${spot.x / width * 100}%`;
+            block.style.top = `${spot.y / height * 100}%`;
         });
     };
     draw();
-    new ResizeObserver(draw).observe(text);
+    compact.addEventListener('change', draw);
 }
 
 drawTunnel();

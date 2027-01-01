@@ -21,21 +21,37 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/svg+xml" href="assets/onion-tunnels-icon.svg?v=1" />
-    <link rel="stylesheet" href="styles.css?v=android-beta-1" />
+    <link rel="stylesheet" href="styles.css?v=charts-1" />
 
     <!-- D3.js and TopoJSON draw the map behind the hero -->
     <script defer src="https://d3js.org/d3.v7.min.js"></script>
     <script defer src="https://unpkg.com/topojson@3"></script>
     <script defer src="map-background.js"></script>
-    <script defer src="script.js?v=android-beta-1"></script>
+    <script defer src="script.js?v=charts-1"></script>
 
     <!-- Falling service blocks -->
     <script defer src="matter-0.20.0.js"></script>
-    <script defer src="blocks.js?v=20261231zz"></script>
+    <script defer src="blocks.js?v=topics-1"></script>
   </head>
   <body>
-    <!-- Icons used more than once -->
+    <!-- Icons and wordmarks -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <!-- https://nordvpn.com/press-area/ -->
+      <symbol id="logo-nordvpn" viewBox="0 0 720 158" fill="white" stroke="none">
+        <path d="M702.965 53.8358C702.965 51.6079 703.882 49.38 705.455 47.8074C707.028 46.2348 709.255 45.3174 711.483 45.3174C713.711 45.3174 715.939 46.2348 717.512 47.8074C719.084 49.38 720.002 51.6079 720.002 53.8358C720.002 55.0153 719.74 56.0637 719.346 57.1121C718.953 58.1605 718.298 59.0779 717.512 59.8642C716.725 60.6505 715.808 61.3058 714.76 61.6989C713.711 62.0921 712.663 62.3542 711.483 62.3542C710.304 62.3542 709.255 62.0921 708.207 61.6989C707.159 61.3058 706.241 60.6505 705.455 59.8642C704.669 59.0779 704.013 58.1605 703.62 57.1121C703.096 56.0637 702.965 54.8842 702.965 53.8358ZM704.537 53.8358C704.537 54.7532 704.669 55.6705 705.062 56.4568C705.455 57.2432 705.848 58.0295 706.503 58.6847C707.159 59.34 707.945 59.8642 708.731 60.2574C709.518 60.6505 710.435 60.7816 711.352 60.7816C713.187 60.7816 715.022 59.9953 716.201 58.6847C717.512 57.3742 718.167 55.6705 718.167 53.7048C718.167 51.87 717.381 50.0353 716.201 48.7248C714.891 47.4142 713.187 46.6279 711.352 46.6279C710.435 46.6279 709.518 46.759 708.731 47.1521C707.945 47.5453 707.159 48.0695 706.503 48.7248C705.848 49.38 705.324 50.1663 705.062 50.9526C704.669 52.0011 704.537 52.9184 704.537 53.8358ZM710.173 58.6847H708.207V48.9869H712.007C713.973 48.9869 715.546 50.0353 715.546 52.0011C715.546 52.6563 715.415 53.1805 715.022 53.7048C714.629 54.229 714.235 54.6221 713.58 54.7532L715.546 58.6847H713.318L711.483 55.1463H710.042V58.6847H710.173ZM711.876 50.8216H710.173V53.1805H711.876C712.663 53.1805 713.449 52.9184 713.449 52.0011C713.449 51.0837 712.663 50.8216 711.876 50.8216Z" />
+        <path d="M303.383 121.066L268.523 68.7758V121.066H253.059V45.3174H271.013L303.907 94.8552V45.3174H319.371V121.066H303.383Z" />
+        <path d="M354.897 68.2549C339.171 68.2549 326.59 79.9186 326.59 95.3827C326.59 110.847 339.04 122.249 354.766 122.249C370.492 122.249 383.073 110.585 383.073 94.9896C382.942 79.6565 370.361 68.2549 354.897 68.2549ZM354.766 108.357C347.689 108.357 341.923 102.984 341.923 95.1206C341.923 87.2575 347.558 82.0154 354.635 82.0154C361.712 82.0154 367.478 87.3885 367.478 95.1206C367.478 102.853 361.843 108.357 354.766 108.357Z" />
+        <path d="M421.992 69.302V84.111C420.42 83.8489 418.716 83.7178 417.144 83.7178C409.936 83.7178 404.825 88.6978 404.825 98.3957V121.068H390.016V69.4331H404.3V77.0341H404.431C407.184 71.1368 412.426 68.9089 417.799 68.9089C419.371 68.7778 420.682 69.0399 421.992 69.302Z" />
+        <path d="M465.227 45.1904V75.2014H465.096C459.723 68.9109 452.646 68.3867 449.632 68.3867C434.823 68.3867 424.863 82.0162 424.863 95.1214C424.863 109.013 434.43 121.987 449.501 121.987C453.04 121.987 460.772 121.463 465.621 114.386H465.752V120.939H480.43V45.1904H465.227ZM452.909 108.358C445.832 108.358 440.065 102.985 440.065 95.1214C440.065 87.2583 445.832 82.0162 452.909 82.0162C459.985 82.0162 465.752 87.3893 465.752 95.1214C465.621 102.854 459.854 108.358 452.909 108.358Z" />
+        <path d="M512.417 121.066L485.027 45.3174H501.933L521.591 102.98L541.38 45.3174H558.024L530.503 121.066H512.417Z" />
+        <path d="M592.61 45.1904H564.434V121.07H580.16V94.3351H592.086C607.943 94.3351 619.738 86.3409 619.738 69.5662C619.607 53.4467 607.812 45.1904 592.61 45.1904ZM591.299 79.6572H580.029V59.9993H591.168C597.721 59.9993 603.88 62.4893 603.88 69.8283C603.88 77.0362 597.459 79.6572 591.299 79.6572Z" />
+        <path d="M677.93 121.066L643.07 68.7758V121.066H627.605V45.3174H645.56L678.454 94.8552V45.3174H693.918V121.066H677.93Z" />
+        <path d="M18.7405 157.107C6.55263 140.332 0 120.019 0 99.313C0 44.9262 44.0336 0.892578 98.2894 0.892578C152.545 0.892578 196.579 44.9262 196.579 99.313C196.579 120.019 190.026 140.332 177.838 157.107L130.659 80.3104L126.072 88.0425L130.659 109.535L98.2894 53.9688L78.2383 87.9114L82.9562 109.535L65.9194 80.4414L18.7405 157.107Z" />
+      </symbol>
+      <!-- https://t3.codes/ -->
+      <symbol id="logo-t3-code" viewBox="15.5309 37 94.3941 56.96" fill="white" stroke="none">
+        <path d="M33.4509 93V47.56H15.5309V37H64.3309V47.56H46.4109V93H33.4509ZM86.7253 93.96C82.832 93.96 78.9653 93.4533 75.1253 92.44C71.2853 91.3733 68.032 89.88 65.3653 87.96L70.4053 78.04C72.5386 79.5867 75.0186 80.8133 77.8453 81.72C80.672 82.6267 83.5253 83.08 86.4053 83.08C89.6586 83.08 92.2186 82.44 94.0853 81.16C95.952 79.88 96.8853 78.12 96.8853 75.88C96.8853 73.7467 96.0586 72.0667 94.4053 70.84C92.752 69.6133 90.0853 69 86.4053 69H80.4853V60.44L96.0853 42.76L97.5253 47.4H68.1653V37H107.365V45.4L91.8453 63.08L85.2853 59.32H89.0453C95.9253 59.32 101.125 60.8667 104.645 63.96C108.165 67.0533 109.925 71.0267 109.925 75.88C109.925 79.0267 109.099 81.9867 107.445 84.76C105.792 87.48 103.259 89.6933 99.8453 91.4C96.432 93.1067 92.0586 93.96 86.7253 93.96Z" />
+      </symbol>
       <symbol id="icon-macos" viewBox="0 0 24 24">
         <path
           d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"
@@ -47,13 +63,12 @@
         />
       </symbol>
       <symbol id="icon-android" viewBox="0 0 24 24">
-        <rect x="5" y="2" width="14" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2" />
-        <circle cx="12" cy="18.5" r="1.2" />
+        <path d="m5.4 5 2.1 3.6m11.1-3.6-2.1 3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <path fill-rule="evenodd" d="M.5 18.5a11.5 11.5 0 0 1 23 0ZM7 15a1.1 1.1 0 1 0 0-2.2A1.1 1.1 0 0 0 7 15Zm10 0a1.1 1.1 0 1 0 0-2.2A1.1 1.1 0 0 0 17 15Z" />
       </symbol>
       <symbol id="mark-y" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#4dc0b5" /><path d="m6.8 12.4 3.6 3.6 7-7.6" fill="none" stroke="#15131a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
       <symbol id="mark-n" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none" stroke="#7d728f" stroke-width="2" /><path d="m8.2 8.2 7.6 7.6M15.8 8.2l-7.6 7.6" fill="none" stroke="#b9b1c6" stroke-width="2.4" stroke-linecap="round" /></symbol>
       <symbol id="mark-p" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#ffb066" /><path d="M7 12h10" fill="none" stroke="#15131a" stroke-width="2.8" stroke-linecap="round" /></symbol>
-      <symbol id="icon-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M13.500 2.700C7.600 1.900 2.700 6 2.600 11.800c0 5.600 4.200 9.600 9.500 9.600 5.500-.1 9.400-4.300 9.300-9.600C21.300 7 18 3.300 12.300 3" /><path d="M12.100 11.200c.2 2 0 3.800.1 5.800M12 7.200v.1" /></g></symbol>
       <symbol id="icon-restart" viewBox="0 0 24 24"><path d="M4.5 4v5.5H10M5 9.3A8 8 0 1 1 4 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
       <symbol id="icon-copy" viewBox="0 0 24 24">
         <g fill="none" stroke="currentColor" stroke-width="2">
@@ -69,9 +84,10 @@
           <img src="assets/onion-tunnels.svg?v=1" alt="Onion Tunnels" width="241" height="38" />
         </a>
         <nav class="nav">
-          <a href="#services" class="nav-link nav-wide-only">What you can share</a>
+          <a href="#services" class="nav-link nav-wide-only">Features</a>
           <a href="#compare" class="nav-link nav-wide-only">Compare</a>
           <a href="#how" class="nav-link nav-wide-only">How it works</a>
+          <a href="#explainers" class="nav-link nav-wide-only">Explainers</a>
           <a href="#umbrel" class="nav-link nav-wide-only">Run a relay</a>
           <a href="https://github.com/el-tor" class="nav-link nav-wide-only">GitHub</a>
           <a href="https://github.com/el-tor/eltor-app/releases" class="nav-download" data-download>Download</a>
@@ -87,9 +103,10 @@
             </svg>
           </button>
           <div class="nav-secondary" id="nav-secondary">
-            <a href="#services" class="nav-link">What you can share</a>
+            <a href="#services" class="nav-link">Features</a>
             <a href="#compare" class="nav-link">Compare</a>
             <a href="#how" class="nav-link">How it works</a>
+            <a href="#explainers" class="nav-link">Explainers</a>
             <a href="#umbrel" class="nav-link">Run a relay</a>
             <a href="https://github.com/el-tor" class="nav-link">GitHub</a>
           </div>
@@ -102,46 +119,92 @@
       <section class="hero" id="home">
         <div id="map-background" class="map-background" aria-hidden="true"></div>
         <div class="container hero-grid">
-          <div class="hero-text">
-            <h1>Open a private tunnel to any device <em>(or&nbsp;friend)</em> you trust. <span>Then share</span></h1>
-            <ul class="shares">
-              <li class="share-files"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5" /></svg>Files</li>
-              <li class="share-https"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2" /></svg>HTTP</li>
-              <li class="share-t3"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>AI thread</li>
-              <li class="share-ssh"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M13 15h4" /></svg>SSH</li>
-              <li class="share-web"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" /></svg>Website</li>
-              <li class="share-tcp"><svg viewBox="0 0 24 24"><path d="M9 15 15 9M11 6l1-1a5 5 0 0 1 7 7l-1 1M13 18l-1 1a5 5 0 0 1-7-7l1-1" /></svg>TCP</li>
-              <li class="share-chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z" /></svg>Chat</li>
-            </ul>
-          </div>
+          <h1 class="hero-text">Open a private <br />tunnel to any device <br /><em>(or&nbsp;friend)</em> you trust. <span>Then share</span></h1>
 
-          <!-- script.js draws this as high as the text next to it -->
           <div class="hero-shots">
-            <svg class="tunnel" viewBox="0 0 640 476" role="img" aria-labelledby="tunnel-title">
-              <title id="tunnel-title">Files, web ports and more travel from Alice’s laptop to Bob’s through a private onion tunnel</title>
-              <defs><path id="tunnel-path" d="M186 387H216A104 104 0 0 0 320 283V179A104 104 0 0 1 424 75H454" /></defs>
+            <svg class="tunnel" viewBox="0 0 1280 456" role="img" aria-labelledby="tunnel-title">
+              <title id="tunnel-title">Alice shares files, HTTP services, AI threads, SSH, websites, TCP ports and chats with Bob through a private onion tunnel.</title>
+              <defs>
+                <path id="tunnel-path" d="M115 210A168 168 0 0 0 283 378H997A168 168 0 0 0 1165 210" />
+                <!-- Studio laptops, also used in the pairing illustration. -->
+                <linearGradient id="studio-rim" x2=".12" y2="1">
+                  <stop stop-color="#dad9e4" />
+                  <stop offset=".065" stop-color="#686578" />
+                  <stop offset=".95" stop-color="#888698" />
+                  <stop offset="1" stop-color="#4b485c" />
+                </linearGradient>
+                <linearGradient id="studio-silver">
+                  <stop stop-color="#737186" />
+                  <stop offset=".03" stop-color="#d1d0dd" />
+                  <stop offset=".11" stop-color="#9c99a9" />
+                  <stop offset=".4" stop-color="#cac9d2" />
+                  <stop offset=".85" stop-color="#8c899c" />
+                  <stop offset=".96" stop-color="#cac8d7" />
+                  <stop offset="1" stop-color="#79758b" />
+                </linearGradient>
+                <linearGradient id="alice-screen" x2="1" y2="1">
+                  <stop stop-color="#413269" />
+                  <stop offset=".4" stop-color="#1d1829" />
+                  <stop offset="1" stop-color="#111018" />
+                </linearGradient>
+                <linearGradient id="bob-screen" x2="1" y2="1">
+                  <stop stop-color="#174449" />
+                  <stop offset=".4" stop-color="#1d1829" />
+                  <stop offset="1" stop-color="#111018" />
+                </linearGradient>
+                <linearGradient id="alice-wave" x2="1" y2=".25">
+                  <stop stop-color="#413269" />
+                  <stop offset="1" stop-color="#845ac0" />
+                </linearGradient>
+                <linearGradient id="bob-wave" x2="1" y2=".25">
+                  <stop stop-color="#174449" />
+                  <stop offset="1" stop-color="#298c8c" />
+                </linearGradient>
+                <rect id="studio-glass" x="10" y="8" width="178" height="112" rx="5" />
+                <clipPath id="studio-clip"><use href="#studio-glass" /></clipPath>
+                <g id="studio-display">
+                  <rect x="3" y="1" width="192" height="134" rx="10" fill="#0e0d14" stroke="url(#studio-rim)" stroke-width="2" />
+                  <use href="#studio-glass" />
+                </g>
+                <g id="studio-waves" clip-path="url(#studio-clip)">
+                  <path d="M-2 77C78 161 151 66 202 69V130H0Z" opacity=".66" />
+                  <path d="M-2 69C46 151 140 84 203 104V130H-2Z" fill="currentColor" />
+                  <path d="M-2 88C74 155 139 84 199 88Q129 101 152 131H0Z" fill="#171526" opacity=".85" />
+                  <path d="M8 11L120 6 67 125H6Z" fill="white" opacity=".035" />
+                </g>
+                <g id="studio-trim">
+                  <rect x="84" y="5" width="30" height="10" rx="4" fill="#0e0d14" />
+                  <circle cx="99" cy="9" r="1.55" fill="#474758" />
+                  <path d="M-14 128H212V133Q212 143 197 143H1Q-14 143-14 133Z" fill="url(#studio-rim)" />
+                  <path d="M-14 128H212V134H-14Z" fill="url(#studio-silver)" />
+                  <path d="M74 128H124L121 131Q120 132 117 132H81Q78 132 77 131Z" fill="#5d596f" />
+                  <path d="M0 142H198" stroke="#34303e" stroke-width="2" />
+                </g>
+              </defs>
               <!-- The skins of the onion, from the outside in -->
               <g class="skins">
                 <use href="#tunnel-path" /><use href="#tunnel-path" /><use href="#tunnel-path" />
                 <use href="#tunnel-path" /><use href="#tunnel-path" /><use href="#tunnel-path" />
               </g>
               <use class="tunnel-flow" href="#tunnel-path" />
-              <g class="alice" transform="translate(16 320)">
-                <path class="laptop-base" d="M-14 134H212L200 150H-2Z" />
-                <rect class="laptop" width="198" height="134" rx="14" />
-                <text class="laptop-face" x="99" y="62">🦊</text>
-                <text class="laptop-name" x="99" y="94">Alice</text>
-                <text class="laptop-note" x="99" y="117">Sharing with Bob</text>
+              <g class="alice" transform="translate(16 60)">
+                <g class="laptop" id="alice-laptop">
+                  <use href="#studio-display" fill="url(#alice-screen)" />
+                  <use href="#studio-waves" fill="url(#alice-wave)" color="#413269" />
+                  <use href="#studio-trim" />
+                  <text class="laptop-name" x="99" y="77" fill="var(--purple-3)">Alice</text>
+                </g>
               </g>
-              <g class="bob" transform="translate(426 8)">
-                <path class="laptop-base" d="M-14 134H212L200 150H-2Z" />
-                <rect class="laptop" width="198" height="134" rx="14" />
-                <text class="laptop-face" x="99" y="62">🐼</text>
-                <text class="laptop-name" x="99" y="94">Bob</text>
-                <text class="laptop-note" x="99" y="117">Connected to Alice</text>
+              <g class="bob" transform="translate(1066 60)">
+                <g class="laptop" id="bob-laptop">
+                  <use href="#studio-display" fill="url(#bob-screen)" />
+                  <use href="#studio-waves" fill="url(#bob-wave)" color="#174449" transform="translate(198 0) scale(-1 1)" />
+                  <use href="#studio-trim" />
+                  <text class="laptop-name" x="99" y="77" fill="var(--mint)">Bob</text>
+                </g>
               </g>
             </svg>
-            <!-- blocks.js moves these through the tunnel, four at a time, and lets them fall while the visitor scrolls -->
+            <!-- The same services travel through the tunnel and fall as the visitor scrolls. -->
             <div class="blocks" aria-hidden="true">
               <span class="block block-files"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5" /></svg>Files</span>
               <span class="block block-https"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2" /></svg>HTTP</span>
@@ -153,38 +216,24 @@
             </div>
           </div>
 
-          <!-- script.js points the main button at the visitor's platform -->
-          <div class="get-buttons">
-            <a href="https://github.com/el-tor/eltor-app/releases" class="button button-main" id="hero-download" data-download>
-              <svg class="hero-download-icon" width="22" height="22" fill="currentColor" aria-hidden="true" hidden>
-                <use href="#icon-linux" />
-              </svg>
-              <span id="hero-download-label">Download the app</span>
+          <!-- Put the visitor's platform first when we have a matching download. -->
+          <div class="get-buttons" role="group" aria-label="Download Onion Tunnels">
+            <a class="button" data-platform="macos" href="downloads/Onion-Tunnels-0.0.19-apple-silicon.dmg"
+              aria-label="Download for macOS" title="For Macs with an Apple chip (M1 or later)">
+              <svg width="20" height="20" fill="currentColor" aria-hidden="true"><use href="#icon-macos" /></svg>
+              <span>macOS</span>
             </a>
-            <a
-              href="downloads/Onion-Tunnels-0.0.19-apple-silicon.dmg"
-              class="button hero-download-alt"
-              data-platform="macos"
-              title="For Macs with an Apple chip (M1 or later)"
-            >
-              <svg width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#icon-macos" /></svg>
-              macOS
+            <a class="button" data-platform="linux" href="https://github.com/el-tor/eltor-app/releases"
+              aria-label="Download for Linux">
+              <svg width="20" height="20" fill="currentColor" aria-hidden="true"><use href="#icon-linux" /></svg>
+              <span>Linux</span>
             </a>
-            <a
-              href="https://github.com/el-tor/eltor-app/releases"
-              class="button hero-download-alt"
-              data-platform="linux"
-            >
-              <svg width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#icon-linux" /></svg>
-              Linux
+            <a class="button" data-platform="android" href="/downloads/Onion-Tunnels-Android-arm64-v8a.apk"
+              aria-label="Download for Android">
+              <svg width="20" height="20" fill="currentColor" aria-hidden="true"><use href="#icon-android" /></svg>
+              <span>Android</span>
             </a>
-            <span class="get-try">or <a href="#try">try the demo</a></span>
             <span class="ios-only-note small" hidden>There’s no app for iPhone or iPad.</span>
-            <div class="android-downloads small">
-              <a href="/downloads/Onion-Tunnels-Android-arm64-v8a.apk" class="hero-download-alt" data-platform="android">Android beta APK</a>
-              <span id="android-build">Android 7+ · ARM64</span>
-              <a href="#android-beta" aria-label="Android beta builds &amp; checksums">Builds &amp; checksums</a>
-            </div>
           </div>
         </div>
       </section>
@@ -200,318 +249,535 @@
             End to End Encrypted. Onion Routed.
           </p>
           <h2 class="huge"><span>Try it out.</span> <span>Right here.</span></h2>
-          <iframe class="demo" src="demo.html?v=pairing-2" title="Demo of the Onion Tunnels app: pair a home server, then share something with Bob and open it on his side" loading="lazy"></iframe>
-        </div>
-      </section>
-
-      <!-- What it is, and what it is not -->
-      <section class="section section-tint get" id="get">
-        <div class="container">
-          <h2 class="huge"><span>Connect services.</span> <span>Not networks.</span></h2>
-          <p class="tidbit get-is"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-info" /></svg><span>A private connector to your own devices, or to someone you trust.</span></p>
-          <ul class="nots">
-            <li>
-              <span class="not-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.500 6v5.500c0 4.600 3.100 8 7.500 9.500 4.400-1.500 7.500-4.900 7.500-9.500V6z" /><path d="M9 12l2.200 2.200L15.200 10" /></svg>
-                <svg class="cross" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M14 17C38 38 62 60 87 84" /><path pathLength="1" d="M85 14C64 36 38 63 15 87" /></svg>
-              </span>
-              <h3>Not a VPN</h3>
-              <p>It doesn’t reroute your whole computer.</p>
-            </li>
-            <li>
-              <span class="not-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.500" /><circle cx="5" cy="18" r="2.500" /><circle cx="19" cy="18" r="2.500" /><path d="M10.800 7.200 6.200 15.800M13.200 7.200l4.600 8.600M7.500 18h9" /></svg>
-                <svg class="cross" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M14 17C38 38 62 60 87 84" /><path pathLength="1" d="M85 14C64 36 38 63 15 87" /></svg>
-              </span>
-              <h3>Not a private network</h3>
-              <p>Like Tailscale. There’s no network to join.</p>
-            </li>
-            <li>
-              <span class="not-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" /></svg>
-                <svg class="cross" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M14 17C38 38 62 60 87 84" /><path pathLength="1" d="M85 14C64 36 38 63 15 87" /></svg>
-              </span>
-              <h3>Not a public tunnel</h3>
-              <p>Like Cloudflare Tunnel. There’s no public address.</p>
-            </li>
-          </ul>
+          <iframe class="demo" src="demo.html?v=tour-intro-2" title="Demo of the Onion Tunnels app: pair a home server, then share something with Bob and open it on his side" loading="lazy"></iframe>
         </div>
       </section>
 
       <!-- What you can share -->
-      <section class="section stage" id="services">
+      <section class="section" id="services">
         <div class="container">
+          <p class="section-label">Features</p>
           <h2 class="huge"><span>Share one thing.</span> <span>Keep the rest private.</span></h2>
 
           <ul class="tiles">
             <li>
-              <span class="tile"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg></span>
+              <span class="tile"><svg class="t3-mark" width="38" height="23" aria-hidden="true"><use href="#logo-t3-code" /></svg></span>
               <b>T3 Code thread</b>
+              <span>Code together</span>
             </li>
             <li>
               <span class="tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" /></svg></span>
               <b>Website</b>
+              <span>Preview a local site</span>
             </li>
             <li>
               <span class="tile"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M13 15h4" /></svg></span>
               <b>SSH</b>
+              <span>Open a remote shell</span>
             </li>
             <li>
               <span class="tile"><svg viewBox="0 0 24 24"><path d="M9 15 15 9M11 6l1-1a5 5 0 0 1 7 7l-1 1M13 18l-1 1a5 5 0 0 1-7-7l1-1" /></svg></span>
               <b>Any TCP port</b>
+              <span>Connect to a database</span>
             </li>
             <li>
               <span class="tile"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z" /></svg></span>
               <b>Chats and files</b>
+              <span>Send a message or file</span>
             </li>
           </ul>
-          <p class="tidbit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-info" /></svg><span>Unlike Dropbox, nothing sits in a cloud. Files go from your computer to theirs, so there’s no storage plan to fill up. Share large files.</span></p>
-        </div>
-      </section>
-
-      <!-- Privacy -->
-      <section class="section" id="privacy">
-        <div class="container">
-          <h2 class="huge"><span>They get the shared service.</span> <span>Not your location.</span></h2>
-
-          <div class="film">
-            <video class="film-wide" width="1920" height="900" poster="assets/path-wide.webp?v=20261231zx" muted loop playsinline preload="none" aria-label="Alice and Bob each build a path of three relays that join in the middle. A dev site travels along it as a locked box. Bob cannot see where Alice is, and a stranger finds nothing to connect to.">
-              <source src="assets/path-wide.mp4?v=20261231zx" type="video/mp4" />
-            </video>
-            <video class="film-tall" width="880" height="1480" poster="assets/path-tall.webp?v=20261231zx" muted loop playsinline preload="none" aria-label="Alice and Bob each build a path of three relays that join in the middle. A dev site travels along it as a locked box. Bob cannot see where Alice is, and a stranger finds nothing to connect to.">
-              <source src="assets/path-tall.mp4?v=20261231zx" type="video/mp4" />
-            </video>
-            <div class="film-controls">
-              <button class="film-restart" type="button" aria-label="Start the film over"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-restart" /></svg></button>
-              <button class="film-button" type="button" aria-label="Pause the film"></button>
+          <div class="callout file-note" role="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M9 14l3-3 3 3m-3-3v7" />
+            </svg>
+            <div>
+              <strong>Share large files without a Dropbox plan.</strong>
+              <p>Files go straight from your device to theirs, with no cloud storage quota.</p>
             </div>
           </div>
-
-          <p class="tidbit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-info" /></svg><span>An onion tunnel runs through relays on both sides. Neither of you sees the other’s IP address or location.</span></p>
         </div>
       </section>
 
-      <!-- Comparison -->
-      <section class="section section-tint" id="compare">
+      <!-- How private sharing works -->
+      <section class="section get" id="get">
         <div class="container">
-          <h2 class="huge"><span>How we compare.</span> <span>Side by side.</span></h2>
+          <h2>Connect services. Not networks.</h2>
+          <p class="lead">Pair two devices and choose exactly what the other person can open.</p>
 
-          <table class="compare" role="table" aria-label="Cloudflare Tunnel, Tailscale, Tor onion services and Onion Tunnels compared">
-            <thead role="rowgroup">
-              <tr role="row">
-                <td role="cell"></td>
-                <th role="columnheader" scope="col" aria-label="Cloudflare Tunnel">
-                  <img src="assets/cloudflare-logo.svg?v=1" alt="Cloudflare" width="140" height="47" />
-                  <span>Tunnel</span>
-                </th>
-                <th role="columnheader" scope="col" aria-label="Tailscale">
-                  <img src="assets/tailscale-logo-white.svg?v=1" alt="Tailscale" width="148" height="29" />
-                  <span>Mesh VPN</span>
-                </th>
-                <th role="columnheader" scope="col" aria-label="Tor onion services">
-                  <img class="logo-tor" src="assets/tor-logo-white.svg?v=1" alt="Tor" width="68" height="41" />
-                  <span>Onion services</span>
-                </th>
-                <th role="columnheader" scope="col" aria-label="Onion Tunnels">
-                  <img src="assets/onion-tunnels.svg?v=1" alt="Onion Tunnels" width="190" height="30" />
-                  <span>Private tunnels</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody role="rowgroup">
-              <tr class="compare-group" role="row">
-                <th role="columnheader" scope="colgroup" colspan="5"><span>Where we win</span></th>
-              </tr>
-              <tr role="row">
-                <th role="rowheader" scope="row">No account</th>
-                <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Account and a domain</td>
-                <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Sign in, for example with Google</td>
-                <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Share a .onion link</td>
-                <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Scan a code</td>
-              </tr>
-              <tr role="row">
-                <th role="rowheader" scope="row">Nobody in the middle can read it</th>
-                <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Cloudflare unlocks web traffic</td>
-                <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Locked from end to end</td>
-                <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Locked from end to end</td>
-                <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Locked from end to end</td>
-              </tr>
-              <tr role="row">
-                <th role="rowheader" scope="row">Your friend can’t see your IP address</th>
-                <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Cloudflare in between</td>
-                <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Devices connect directly</td>
-                <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Relays in between</td>
-                <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Relays in between</td>
-              </tr>
-              <tr role="row">
-                <th role="rowheader" scope="row">No central service</th>
-                <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Runs through Cloudflare</td>
-                <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Tailscale introduces devices</td>
-                <td role="cell" class="is-p"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-p" /></svg><span class="sr-only">Partly. </span>Directory authorities vote on the relay list</td>
-                <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Relays find each other</td>
-              </tr>
-              <tr role="row">
-                <th role="rowheader" scope="row">Speed and Reliability</th>
-                <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Four links across data centers</td>
-                <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Direct links with relay backup</td>
-                <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Can slow down or fail under load</td>
-                <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Paid relays and automatic retries</td>
-              </tr>
-              <tr role="row">
-                <th role="rowheader" scope="row">Share a live T3 Code thread</th>
-                <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Not built in</td>
-                <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Not built in</td>
-                <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Not built in</td>
-                <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Built in</td>
-              </tr>
-            </tbody>
-            <tbody role="rowgroup">
-              <tr class="compare-group" role="row">
-                <th role="columnheader" scope="colgroup" colspan="5"><span>Where they win</span></th>
-              </tr>
-              <tr role="row">
-                <th role="rowheader" scope="row">Your friend needs no app</th>
-                <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Any browser, for websites</td>
-                <td role="cell" class="is-p"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-p" /></svg><span class="sr-only">Partly. </span>With Funnel, in beta</td>
-                <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Needs a Tor client</td>
-                <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Both need the app</td>
-              </tr>
-            </tbody>
-            <tbody role="rowgroup">
-              <tr class="compare-best" role="row">
-                <th role="rowheader" scope="row">Best for</th>
-                <td role="cell">A public website</td>
-                <td role="cell">Your own devices and team</td>
-                <td role="cell">Hosting a .onion site</td>
-                <td role="cell">
-                  Your Friends and Devices
-                  <small>Public tunnels coming soon</small>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+          <ul class="alternatives" aria-label="How Onion Tunnels compares">
+            <li>
+              <div class="versus">vs. <svg role="img" aria-label="NordVPN" width="146" height="32" viewBox="0 0 720 158"><use href="#logo-nordvpn" /></svg></div>
+              <h3>No VPN required</h3>
+              <p>Your other apps keep using their usual internet connection.</p>
+            </li>
+            <li>
+              <div class="versus">vs. <img src="assets/tailscale-logo-white.svg?v=1" alt="Tailscale" width="148" height="29" /></div>
+              <h3>No network to join</h3>
+              <p>Give a friend access to one service without adding them to your network.</p>
+            </li>
+            <li>
+              <div class="versus">vs. <img src="assets/cloudflare-logo.svg?v=1" alt="Cloudflare Tunnel" width="139" height="47" /></div>
+              <h3>No public URL</h3>
+              <p>Your friend opens your site at a local address on their own device.</p>
+            </li>
+          </ul>
 
-      <!-- Shared thread -->
-      <section class="section" id="threads">
-        <div class="container">
-          <h2 class="huge"><span>Two people.</span> <span>One coding thread.</span></h2>
-
-          <div class="film">
-            <video class="film-wide" width="2160" height="1268" poster="assets/thread-wide.webp?v=20261231zg" muted loop playsinline preload="none" aria-label="A shared thread, step by step. Alice asks for a pricing table and Bob sees it. Bob asks to make the middle plan stand out and Alice sees it with Bob’s name. Alice replies, and the agent answers both of them.">
-              <source src="assets/thread-wide.mp4?v=20261231zg" type="video/mp4" />
-            </video>
-            <video class="film-tall" width="1080" height="1764" poster="assets/thread-tall.webp?v=20261231zg" muted loop playsinline preload="none" aria-label="A shared thread, step by step. Alice asks for a pricing table and Bob sees it. Bob asks to make the middle plan stand out and Alice sees it with Bob’s name. Alice replies, and the agent answers both of them.">
-              <source src="assets/thread-tall.mp4?v=20261231zg" type="video/mp4" />
-            </video>
-            <div class="film-controls">
-              <button class="film-restart" type="button" aria-label="Start the film over"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-restart" /></svg></button>
-              <button class="film-button" type="button" aria-label="Pause the film"></button>
+          <section id="compare" aria-label="Compare services">
+            <div class="topic-tabs" role="tablist" aria-label="Comparison charts" hidden>
+              <button type="button" role="tab" id="tab-compare-features" aria-controls="compare-features">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 10h18M10 10v10" /></svg>
+                Features
+              </button>
+              <button type="button" role="tab" id="tab-compare-privacy" aria-controls="compare-privacy">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.5v5C3.5 16 7 20 12 22c5-2 8.5-6 8.5-11.5v-5L12 2Z" /><path d="m8.5 12 2.3 2.3 4.8-5" /></svg>
+                Privacy
+              </button>
             </div>
-          </div>
 
-          <p class="tidbit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-info" /></svg><span>Share a thread only with someone you would let use your keyboard.</span></p>
+            <div id="compare-features" class="comparison-panel">
+              <table class="compare" role="table" aria-label="Cloudflare Tunnel, Tailscale, Tor onion services and Onion Tunnels compared">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <td role="cell"></td>
+                    <th role="columnheader" scope="col" aria-label="Cloudflare Tunnel">
+                      <img src="assets/cloudflare-logo.svg?v=1" alt="Cloudflare" width="140" height="47" />
+                      <span>Tunnel</span>
+                    </th>
+                    <th role="columnheader" scope="col" aria-label="Tailscale">
+                      <img src="assets/tailscale-logo-white.svg?v=1" alt="Tailscale" width="148" height="29" />
+                      <span>Mesh VPN</span>
+                    </th>
+                    <th role="columnheader" scope="col" aria-label="Tor onion services">
+                      <img class="logo-tor" src="assets/tor-logo-white.svg?v=1" alt="Tor" width="68" height="41" />
+                      <span>Onion services</span>
+                    </th>
+                    <th role="columnheader" scope="col" aria-label="Onion Tunnels">
+                      <img src="assets/onion-tunnels.svg?v=1" alt="Onion Tunnels" width="190" height="30" />
+                      <span>Private tunnels</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup">
+                  <tr class="compare-group" role="row">
+                    <th role="columnheader" scope="colgroup" colspan="5"><span>Where we win</span></th>
+                  </tr>
+                  <tr role="row">
+                    <th role="rowheader" scope="row">No account</th>
+                    <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Account and a domain</td>
+                    <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Sign in, for example with Google</td>
+                    <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Share a .onion link</td>
+                    <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Scan a code</td>
+                  </tr>
+                  <tr role="row">
+                    <th role="rowheader" scope="row">Nobody in the middle can read it</th>
+                    <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Cloudflare unlocks web traffic</td>
+                    <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Locked from end to end</td>
+                    <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Locked from end to end</td>
+                    <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Locked from end to end</td>
+                  </tr>
+                  <tr role="row">
+                    <th role="rowheader" scope="row">Your friend can’t see your IP address</th>
+                    <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Cloudflare in between</td>
+                    <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Devices connect directly</td>
+                    <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Relays in between</td>
+                    <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Relays in between</td>
+                  </tr>
+                  <tr role="row">
+                    <th role="rowheader" scope="row">No central service</th>
+                    <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Runs through Cloudflare</td>
+                    <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Tailscale introduces devices</td>
+                    <td role="cell" class="is-p"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-p" /></svg><span class="sr-only">Partly. </span>Directory authorities vote on the relay list</td>
+                    <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Relays find each other</td>
+                  </tr>
+                  <tr role="row">
+                    <th role="rowheader" scope="row">Speed and Reliability</th>
+                    <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Four links across data centers</td>
+                    <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Direct links with relay backup</td>
+                    <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Can slow down or fail under load</td>
+                    <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Paid relays and automatic retries</td>
+                  </tr>
+                  <tr role="row">
+                    <th role="rowheader" scope="row">Share a live T3 Code thread</th>
+                    <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Not built in</td>
+                    <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Not built in</td>
+                    <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Not built in</td>
+                    <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Built in</td>
+                  </tr>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="compare-group" role="row">
+                    <th role="columnheader" scope="colgroup" colspan="5"><span>Where they win</span></th>
+                  </tr>
+                  <tr role="row">
+                    <th role="rowheader" scope="row">Your friend needs no app</th>
+                    <td role="cell" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Any browser, for websites</td>
+                    <td role="cell" class="is-p"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-p" /></svg><span class="sr-only">Partly. </span>With Funnel, in beta</td>
+                    <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Needs a Tor client</td>
+                    <td role="cell" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Both need the app</td>
+                  </tr>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="compare-best" role="row">
+                    <th role="rowheader" scope="row">Best for</th>
+                    <td role="cell">A public website</td>
+                    <td role="cell">Your own devices and team</td>
+                    <td role="cell">Hosting a .onion site</td>
+                    <td role="cell">
+                      Your Friends and Devices
+                      <small>Public tunnels coming soon</small>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="compare-privacy" class="comparison-panel">
+              <h3>Private by default. <span>Who sees what?</span></h3>
+              <table class="compare privacy-table" role="table" aria-label="Privacy and metadata across six services">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <td role="cell"></td>
+                    <th role="columnheader" scope="col" aria-label="Cloudflare Tunnel">
+                      <img src="assets/cloudflare-logo.svg?v=1" alt="Cloudflare" width="140" height="47" />
+                      <span>Web tunnel</span>
+                    </th>
+                    <th role="columnheader" scope="col" aria-label="Tailscale">
+                      <img src="assets/tailscale-logo-white.svg?v=1" alt="Tailscale" width="148" height="29" />
+                      <span>Mesh VPN</span>
+                    </th>
+                    <th role="columnheader" scope="col" aria-label="WireGuard">
+                      <b>WireGuard</b>
+                      <span>Direct VPN</span>
+                    </th>
+                    <th role="columnheader" scope="col" aria-label="Signal">
+                      <b>
+                        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                          <circle cx="12" cy="12" r="11.5" fill="#396ff5" />
+                          <circle cx="12" cy="12" r="9" stroke="white" stroke-dasharray="2 1" fill="none" />
+                          <path fill="white" d="M6 15a7 7 0 1 1 3 3l-4 1Z" />
+                        </svg>
+                        Signal
+                      </b>
+                      <span>Messenger</span>
+                    </th>
+                    <th role="columnheader" scope="col" aria-label="Tor onion services">
+                      <img class="logo-tor" src="assets/tor-logo-white.svg?v=1" alt="Tor" width="68" height="41" />
+                      <span>Onion services</span>
+                    </th>
+                    <th role="columnheader" scope="col" aria-label="Onion Tunnels">
+                      <img src="assets/onion-tunnels.svg?v=1" alt="Onion Tunnels" width="190" height="30" />
+                      <span>Private tunnels</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup">
+                  <tr class="compare-group" role="row">
+                    <th role="columnheader" scope="colgroup" colspan="7"><span>What stays private?</span></th>
+                  </tr>
+                  <tr role="row">
+                    <th role="rowheader" scope="row">End-to-end encryption</th>
+                    <td role="cell" data-product="Cloudflare" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>TLS ends at Cloudflare</td>
+                    <td role="cell" data-product="Tailscale" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>WireGuard</td>
+                    <td role="cell" data-product="WireGuard" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Peer keys</td>
+                    <td role="cell" data-product="Signal" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Encrypted chats</td>
+                    <td role="cell" data-product="Tor" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Onion circuit</td>
+                    <td role="cell" data-product="Onion Tunnels" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Onion circuit</td>
+                  </tr>
+                  <tr role="row">
+                    <th role="rowheader" scope="row">Host IP hidden from the visitor</th>
+                    <td role="cell" data-product="Cloudflare" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Proxied site</td>
+                    <td role="cell" data-product="Tailscale" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Direct path</td>
+                    <td role="cell" data-product="WireGuard" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Peer endpoint</td>
+                    <td role="cell" data-product="Signal">— No host</td>
+                    <td role="cell" data-product="Tor" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Rendezvous</td>
+                    <td role="cell" data-product="Onion Tunnels" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Rendezvous</td>
+                  </tr>
+                  <tr role="row">
+                    <th role="rowheader" scope="row">Visitor IP hidden from the host</th>
+                    <td role="cell" data-product="Cloudflare" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Forwarded in headers</td>
+                    <td role="cell" data-product="Tailscale" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Direct path</td>
+                    <td role="cell" data-product="WireGuard" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Peer endpoint</td>
+                    <td role="cell" data-product="Signal">— No visitor</td>
+                    <td role="cell" data-product="Tor" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Rendezvous</td>
+                    <td role="cell" data-product="Onion Tunnels" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Rendezvous</td>
+                  </tr>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="compare-group" role="row">
+                    <th role="columnheader" scope="colgroup" colspan="7"><span>Who coordinates the connection?</span></th>
+                  </tr>
+                  <tr role="row">
+                    <th role="rowheader" scope="row">No provider account needed</th>
+                    <td role="cell" data-product="Cloudflare" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Named tunnel</td>
+                    <td role="cell" data-product="Tailscale" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Managed login</td>
+                    <td role="cell" data-product="WireGuard" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Local keys</td>
+                    <td role="cell" data-product="Signal" class="is-n"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-n" /></svg><span class="sr-only">No. </span>Signal account</td>
+                    <td role="cell" data-product="Tor" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Local keys</td>
+                    <td role="cell" data-product="Onion Tunnels" class="is-y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark-y" /></svg><span class="sr-only">Yes. </span>Pair by code</td>
+                  </tr>
+                  <tr role="row">
+                    <th role="rowheader" scope="row">How peers find each other</th>
+                    <td role="cell" data-product="Cloudflare">Cloudflare DNS &amp; edge</td>
+                    <td role="cell" data-product="Tailscale">Coordination server</td>
+                    <td role="cell" data-product="WireGuard">Configured endpoints</td>
+                    <td role="cell" data-product="Signal">Username or number</td>
+                    <td role="cell" data-product="Tor">Onion service directory</td>
+                    <td role="cell" data-product="Onion Tunnels">Private pairing &amp; onion routing</td>
+                  </tr>
+                  <tr role="row">
+                    <th role="rowheader" scope="row">Examples of visible metadata</th>
+                    <td role="cell" data-product="Cloudflare">Cloudflare sees web requests</td>
+                    <td role="cell" data-product="Tailscale">Control server knows device endpoints</td>
+                    <td role="cell" data-product="WireGuard">Peers see IPs and timing</td>
+                    <td role="cell" data-product="Signal">Service sees delivery target</td>
+                    <td role="cell" data-product="Tor">Entry relay sees a client IP</td>
+                    <td role="cell" data-product="Onion Tunnels">Entry relay sees a client IP</td>
+                  </tr>
+                  <tr class="compare-best" role="row">
+                    <th role="rowheader" scope="row">Risks to consider</th>
+                    <td role="cell" data-product="Cloudflare">Trust in the web proxy</td>
+                    <td role="cell" data-product="Tailscale">Account and device records</td>
+                    <td role="cell" data-product="WireGuard">Exposed peer addresses</td>
+                    <td role="cell" data-product="Signal">Direct calls can reveal IPs</td>
+                    <td role="cell" data-product="Tor">Traffic correlation</td>
+                    <td role="cell" data-product="Onion Tunnels">New network, not a lot of relays</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
         </div>
       </section>
 
       <!-- Steps -->
-      <section class="section" id="how">
+      <section class="section section-tint" id="how">
         <div class="container">
-          <h2 class="huge"><span>Scan a code.</span> <span>You’re connected.</span></h2>
+          <p class="section-label">How it works</p>
+          <h2><span>Scan a code.</span> <span>You’re connected.</span></h2>
 
           <ol class="steps">
             <li class="step">
+              <span class="step-number" aria-hidden="true">1</span>
               <h3>Pair the two computers</h3>
               <p>Once is enough.</p>
-              <div class="step-card">
-                <img src="assets/step-pair.webp?v=20261231t" width="830" height="876" loading="lazy" alt="Alice’s and Bob’s laptops with a QR code between them, and a label: Paired" />
-                <span class="step-number" aria-hidden="true">1</span>
-              </div>
-              <svg class="step-arrow" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 56C30 20 62 14 66 34S38 56 44 38 84 22 108 44M92 46 109 45 106 28" /></svg>
+              <svg class="step-card" viewBox="0 0 360 232" role="img" aria-label="Alice and Bob pair their laptops with a QR code.">
+                <defs>
+                  <g id="qr-corner" fill="var(--bg)">
+                    <rect width="22" height="22" rx="3" />
+                    <rect x="4" y="4" width="14" height="14" rx="1" fill="var(--purple-2)" />
+                    <rect x="8" y="8" width="6" height="6" />
+                  </g>
+                </defs>
+                <path d="M104 100H256" stroke="var(--mint)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 6" />
+                <use href="#alice-laptop" transform="translate(24.4 73.6) scale(.4)" />
+                <use href="#bob-laptop" transform="translate(256.4 73.6) scale(.4)" />
+                <g transform="translate(142 62)">
+                  <path class="step-icon" d="M-6 8V0Q-6-6 0-6H8M68-6H76Q82-6 82 0V8M82 68V76Q82 82 76 82H68M8 82H0Q-6 82-6 76V68" stroke="var(--mint)" stroke-width="3" />
+                  <rect width="76" height="76" rx="7" fill="var(--purple-2)" />
+                  <use href="#qr-corner" x="9" y="9" />
+                  <use href="#qr-corner" x="45" y="9" />
+                  <use href="#qr-corner" x="9" y="45" />
+                  <path fill="var(--bg)" d="M35 9h6v11h-6zM35 25h6v16H25v-6h10zM9 35h11v6H9zM45 35h11v6H45zM61 35h6v12h-6zM35 45h12v6H35zM51 45h5v12h11v10h-6v-5H51zM35 56h6v11h-6zM45 61h6v6h-6z" />
+                </g>
+                <rect x="128" y="166" width="104" height="34" rx="17" fill="var(--mint)" fill-opacity=".1" />
+                <path class="step-icon" d="m146 183 4 4 8-9" stroke="var(--mint)" />
+                <text x="167" y="188" font-size="15" font-weight="600" fill="var(--mint)">Paired</text>
+              </svg>
             </li>
             <li class="step">
+              <span class="step-number" aria-hidden="true">2</span>
               <h3>Choose what to share</h3>
               <p>A port, or a T3 Code thread.</p>
-              <div class="step-card">
-                <img src="assets/step-share.webp?v=20261231t" width="830" height="876" loading="lazy" alt="Alice picks the Website tile for Bob. SSH, Photos, Files, Chat, T3 Code and Database stay locked" />
-                <span class="step-number" aria-hidden="true">2</span>
-              </div>
-              <svg class="step-arrow" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 56C30 20 62 14 66 34S38 56 44 38 84 22 108 44M92 46 109 45 106 28" /></svg>
+              <svg class="step-card" viewBox="0 0 360 232" role="img" aria-label="Alice shares her website with Bob. SSH and files stay locked.">
+                <defs>
+                  <g id="service-lock" class="step-icon" stroke="var(--text-soft)">
+                    <rect x="-7" y="-1" width="14" height="11" rx="2" />
+                    <path d="M-4-1V-5a4 4 0 0 1 8 0v4" />
+                  </g>
+                </defs>
+                <g font-size="16" fill="var(--text-soft)">
+                  <rect class="service-row" x="52" y="28" width="256" height="48" rx="12" />
+                  <rect class="service-row" x="52" y="156" width="256" height="48" rx="12" />
+                  <g class="step-icon" stroke="var(--text-soft)">
+                    <rect x="71" y="43" width="23" height="18" rx="3" />
+                    <path d="m76 48 4 4-4 4m7 0h5M74 169h11l6 6v16H74zM85 169v6h6" />
+                  </g>
+                  <text x="108" y="58">SSH</text>
+                  <text x="108" y="186">Files</text>
+                  <use href="#service-lock" x="278" y="52" />
+                  <use href="#service-lock" x="278" y="180" />
+                </g>
+                <rect x="36" y="86" width="288" height="60" rx="14" fill="#302443" stroke="var(--purple-6)" stroke-width="2" />
+                <g class="step-icon" stroke="var(--purple-3)">
+                  <circle cx="69" cy="116" r="13" />
+                  <ellipse cx="69" cy="116" rx="6" ry="13" />
+                  <path d="M56 116h26" />
+                </g>
+                <text x="96" y="122" font-size="18" font-weight="700">Website</text>
+                <path class="step-icon" d="m220 116 4 4 8-9" stroke="var(--mint)" />
+                <text x="240" y="121" font-size="15" font-weight="600" fill="var(--mint)">For Bob</text>
+              </svg>
             </li>
             <li class="step">
+              <span class="step-number" aria-hidden="true">3</span>
               <h3>They press Open</h3>
               <p>In the browser, the terminal or T3 Code.</p>
-              <div class="step-card">
-                <img src="assets/step-open.webp?v=20261231t" width="830" height="876" loading="lazy" alt="Bob presses Open, and Alice’s website appears in the browser: Hi, Bob!" />
-                <span class="step-number" aria-hidden="true">3</span>
-              </div>
+              <svg class="step-card" viewBox="0 0 360 232" role="img" aria-label="Bob opens Alice’s website in his browser. The page says “Hi, Bob!”">
+                <defs>
+                  <clipPath id="site-window"><rect x="44" y="28" width="272" height="152" rx="12" /></clipPath>
+                  <linearGradient id="site-sky" x2="0" y2="1">
+                    <stop stop-color="#272036" />
+                    <stop offset="1" stop-color="#664497" />
+                  </linearGradient>
+                </defs>
+                <g clip-path="url(#site-window)">
+                  <rect x="44" y="28" width="272" height="36" fill="var(--panel)" />
+                  <path d="M60 46h24" stroke="var(--text-soft)" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 10" />
+                  <use href="#service-lock" transform="translate(132 45) scale(.68)" />
+                  <text x="145" y="51" font-size="14">Alice’s website</text>
+                  <rect x="44" y="63" width="272" height="117" fill="url(#site-sky)" />
+                  <circle cx="263" cy="104" r="19" fill="var(--mint)" />
+                  <path d="M44 159 94 131 151 150 206 108 226 122 275 93 316 125V180H44Z" fill="#8961c7" />
+                  <path d="M44 138 91 151 122 142 181 158 257 119 316 150V180H44Z" fill="#503876" />
+                  <path d="M44 150 138 163 231 150 267 157 316 134V180H44Z" fill="#302443" />
+                  <text x="66" y="112" font-size="26" font-weight="700">Hi, Bob!</text>
+                </g>
+                <rect x="44" y="28" width="272" height="152" rx="12" fill="none" stroke="var(--line)" stroke-width="2" />
+                <rect x="122" y="161" width="116" height="44" rx="11" fill="var(--purple-7)" stroke="var(--purple-3)" />
+                <text x="147" y="189" font-size="18" font-weight="700" fill="white">Open</text>
+                <path class="step-icon" d="M205 177h11v11m0-11-12 12" stroke="white" />
+              </svg>
             </li>
           </ol>
         </div>
       </section>
 
-      <!-- Payments -->
-      <section class="section" id="cost">
+      <!-- All topics remain readable without JavaScript. -->
+      <section class="section" id="explainers">
         <div class="container">
-          <h2 class="huge"><span>Relays get paid.</span> <span>So it stays fast.</span></h2>
-
-          <div class="film film-framed">
-            <video class="film-wide" width="1920" height="1066" poster="assets/relays-pay-wide.webp?v=20261231o" muted loop playsinline preload="none" aria-label="The app’s world map. Coins fly from you to each of three relays, one sat each. A tunnel adds three hidden relays on the other side. You pay the other side four sats, and it pays its own relays.">
-              <source src="assets/relays-pay-wide.mp4?v=20261231o" type="video/mp4" />
-            </video>
-            <video class="film-tall" width="880" height="680" poster="assets/relays-pay-tall.webp?v=20261231o" muted loop playsinline preload="none" aria-label="The app’s world map. Coins fly from you to each of three relays, one sat each. A tunnel adds three hidden relays on the other side. You pay the other side four sats, and it pays its own relays.">
-              <source src="assets/relays-pay-tall.mp4?v=20261231o" type="video/mp4" />
-            </video>
-            <div class="film-controls">
-              <button class="film-restart" type="button" aria-label="Start the film over"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-restart" /></svg></button>
-              <button class="film-button" type="button" aria-label="Pause the film"></button>
-            </div>
+          <h2>Video explainers</h2>
+          <div class="topic-tabs" role="tablist" aria-label="Explainer topics" hidden>
+            <button type="button" role="tab" id="tab-privacy" aria-controls="privacy">Privacy</button>
+            <button type="button" role="tab" id="tab-threads" aria-controls="threads">Coding threads</button>
+            <button type="button" role="tab" id="tab-cost" aria-controls="cost">Payments</button>
+            <button type="button" role="tab" id="tab-speed" aria-controls="speed">Speed</button>
+            <button type="button" role="tab" id="tab-network" aria-controls="network">Network</button>
           </div>
-          <div class="speed" role="img" aria-label="Example speed test: 50 megabits per second down and 45 up, while sats flow to the relays over the Lightning Network">
-            <div class="speed-name">Speed test<small>example</small></div>
-            <div class="speed-value"><b data-speed="50">50</b><span>Mbps<br />↓ download</span></div>
-            <div class="speed-value"><b data-speed="45">45</b><span>Mbps<br />↑ upload</span></div>
-            <div class="speed-sats">
-              <div class="sat-road">
-                <i class="sat"></i><i class="sat"></i><i class="sat"></i><i class="sat"></i>
-                <svg viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 7-10h-5z" /></svg><svg viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 7-10h-5z" /></svg><svg viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 7-10h-5z" /></svg>
+
+          <div class="topic-panel" id="privacy">
+            <h3>How does a tunnel hide your IP address?</h3>
+            <div class="film">
+              <video class="film-wide" width="1920" height="900" poster="assets/path-wide.webp?v=20261231zx" muted loop playsinline preload="none" aria-label="Alice and Bob each build a path of three relays that join in the middle. A dev site travels along it as a locked box. Bob cannot see where Alice is, and a stranger finds nothing to connect to.">
+                <source src="assets/path-wide.mp4?v=20261231zx" type="video/mp4" />
+              </video>
+              <video class="film-tall" width="880" height="1480" poster="assets/path-tall.webp?v=20261231zx" muted loop playsinline preload="none" aria-label="Alice and Bob each build a path of three relays that join in the middle. A dev site travels along it as a locked box. Bob cannot see where Alice is, and a stranger finds nothing to connect to.">
+                <source src="assets/path-tall.mp4?v=20261231zx" type="video/mp4" />
+              </video>
+              <div class="film-controls">
+                <button class="film-restart" type="button" aria-label="Start the film over"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-restart" /></svg></button>
+                <button class="film-button" type="button" aria-label="Pause the film"></button>
               </div>
-              <span>Sats flow over Lightning</span>
+            </div>
+
+            <div class="callout" role="note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.5v5C3.5 16 7 20 12 22c5-2 8.5-6 8.5-11.5v-5L12 2Z" /><path d="m8.5 12 2.3 2.3 4.8-5" /></svg>
+              <div>
+                <strong>How onion routing works</strong>
+                <p>An onion tunnel runs through relays on both sides. Neither of you sees the other’s IP address or location.</p>
+              </div>
             </div>
           </div>
 
-          <div class="film">
-            <video class="film-wide" width="1920" height="986" poster="assets/speed-wide.webp?v=20261231zz" muted loop playsinline preload="none" aria-label="In Tor, volunteers pay for every relay. Their batteries run low, the lights flicker and a file crawls along. In Onion Tunnels, sats keep landing on each relay, the light runs faster with every coin, and the same file arrives first.">
-              <source src="assets/speed-wide.mp4?v=20261231zz" type="video/mp4" />
-            </video>
-            <video class="film-tall" width="880" height="1280" poster="assets/speed-tall.webp?v=20261231zz" muted loop playsinline preload="none" aria-label="In Tor, volunteers pay for every relay. Their batteries run low, the lights flicker and a file crawls along. In Onion Tunnels, sats keep landing on each relay, the light runs faster with every coin, and the same file arrives first.">
-              <source src="assets/speed-tall.mp4?v=20261231zz" type="video/mp4" />
-            </video>
-            <div class="film-controls">
-              <button class="film-restart" type="button" aria-label="Start the film over"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-restart" /></svg></button>
-              <button class="film-button" type="button" aria-label="Pause the film"></button>
+          <div class="topic-panel" id="threads">
+            <h3>How do two people work in one T3 Code thread?</h3>
+            <div class="film">
+              <video class="film-wide" width="2160" height="1268" poster="assets/thread-wide.webp?v=20261231zg" muted loop playsinline preload="none" aria-label="A shared thread, step by step. Alice asks for a pricing table and Bob sees it. Bob asks to make the middle plan stand out and Alice sees it with Bob’s name. Alice replies, and the agent answers both of them.">
+                <source src="assets/thread-wide.mp4?v=20261231zg" type="video/mp4" />
+              </video>
+              <video class="film-tall" width="1080" height="1764" poster="assets/thread-tall.webp?v=20261231zg" muted loop playsinline preload="none" aria-label="A shared thread, step by step. Alice asks for a pricing table and Bob sees it. Bob asks to make the middle plan stand out and Alice sees it with Bob’s name. Alice replies, and the agent answers both of them.">
+                <source src="assets/thread-tall.mp4?v=20261231zg" type="video/mp4" />
+              </video>
+              <div class="film-controls">
+                <button class="film-restart" type="button" aria-label="Start the film over"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-restart" /></svg></button>
+                <button class="film-button" type="button" aria-label="Pause the film"></button>
+              </div>
+            </div>
+
+            <div class="callout" role="note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" /><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15.5h8" /></svg>
+              <div>
+                <strong>Before sharing a thread</strong>
+                <p>Share a thread only with someone you would let use your keyboard.</p>
+              </div>
             </div>
           </div>
-          <p class="tidbit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-info" /></svg><span>Bitcoin’s Lightning Network pays each relay in sats, every minute. More users pay for more bandwidth, and you set the limit.</span></p>
-        </div>
-      </section>
 
-      <!-- The network -->
-      <section class="section" id="network">
-        <div class="container">
-          <h2 class="huge"><span>No central authorities.</span> <span>Just gossip.</span></h2>
+          <div class="topic-panel" id="cost">
+            <h3>How do relays get paid over Lightning?</h3>
+            <div class="film film-framed">
+              <video class="film-wide" width="1920" height="1066" poster="assets/relays-pay-wide.webp?v=20261231o" muted loop playsinline preload="none" aria-label="The app’s world map. Coins fly from you to each of three relays, one sat each. A tunnel adds three hidden relays on the other side. You pay the other side four sats, and it pays its own relays.">
+                <source src="assets/relays-pay-wide.mp4?v=20261231o" type="video/mp4" />
+              </video>
+              <video class="film-tall" width="880" height="680" poster="assets/relays-pay-tall.webp?v=20261231o" muted loop playsinline preload="none" aria-label="The app’s world map. Coins fly from you to each of three relays, one sat each. A tunnel adds three hidden relays on the other side. You pay the other side four sats, and it pays its own relays.">
+                <source src="assets/relays-pay-tall.mp4?v=20261231o" type="video/mp4" />
+              </video>
+              <div class="film-controls">
+                <button class="film-restart" type="button" aria-label="Start the film over"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-restart" /></svg></button>
+                <button class="film-button" type="button" aria-label="Pause the film"></button>
+              </div>
+            </div>
+            <div class="speed" role="img" aria-label="Example speed test: 50 megabits per second down and 45 up, while sats flow to the relays over the Lightning Network">
+              <div class="speed-name">Speed test<small>example</small></div>
+              <div class="speed-value"><b data-speed="50">50</b><span>Mbps<br />↓ download</span></div>
+              <div class="speed-value"><b data-speed="45">45</b><span>Mbps<br />↑ upload</span></div>
+              <div class="speed-sats">
+                <div class="sat-road">
+                  <i class="sat"></i><i class="sat"></i><i class="sat"></i><i class="sat"></i>
+                  <svg viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 7-10h-5z" /></svg><svg viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 7-10h-5z" /></svg><svg viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 7-10h-5z" /></svg>
+                </div>
+                <span>Sats flow over Lightning</span>
+              </div>
+            </div>
 
-          <div class="film">
-            <video class="film-wide" width="1920" height="966" poster="assets/gossip-wide.webp?v=20261231zg" muted loop playsinline preload="none" aria-label="In Tor, nine directory authorities vote on one list of relays. That side is crossed out in red. In Onion Tunnels, a new relay shows an open Lightning channel as its ticket, relays pass the news on to each other, and your app makes its own list.">
-              <source src="assets/gossip-wide.mp4?v=20261231zg" type="video/mp4" />
-            </video>
-            <video class="film-tall" width="880" height="1720" poster="assets/gossip-tall.webp?v=20261231zg" muted loop playsinline preload="none" aria-label="In Tor, nine directory authorities vote on one list of relays. That side is crossed out in red. In Onion Tunnels, a new relay shows an open Lightning channel as its ticket, relays pass the news on to each other, and your app makes its own list.">
-              <source src="assets/gossip-tall.mp4?v=20261231zg" type="video/mp4" />
-            </video>
-            <div class="film-controls">
-              <button class="film-restart" type="button" aria-label="Start the film over"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-restart" /></svg></button>
-              <button class="film-button" type="button" aria-label="Pause the film"></button>
+            <div class="callout" role="note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7l1-8Z" /></svg>
+              <div>
+                <strong>Lightning payments</strong>
+                <p>Bitcoin’s Lightning Network pays each relay in sats, every minute. More users pay for more bandwidth, and you set the limit.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-panel" id="speed">
+            <h3>How does a transfer compare with Tor?</h3>
+            <div class="film">
+              <video class="film-wide" width="1920" height="986" poster="assets/speed-wide.webp?v=20261231zz" muted loop playsinline preload="none" aria-label="In Tor, volunteers pay for every relay. Their batteries run low, the lights flicker and a file crawls along. In Onion Tunnels, sats keep landing on each relay, the light runs faster with every coin, and the same file arrives first.">
+                <source src="assets/speed-wide.mp4?v=20261231zz" type="video/mp4" />
+              </video>
+              <video class="film-tall" width="880" height="1280" poster="assets/speed-tall.webp?v=20261231zz" muted loop playsinline preload="none" aria-label="In Tor, volunteers pay for every relay. Their batteries run low, the lights flicker and a file crawls along. In Onion Tunnels, sats keep landing on each relay, the light runs faster with every coin, and the same file arrives first.">
+                <source src="assets/speed-tall.mp4?v=20261231zz" type="video/mp4" />
+              </video>
+              <div class="film-controls">
+                <button class="film-restart" type="button" aria-label="Start the film over"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-restart" /></svg></button>
+                <button class="film-button" type="button" aria-label="Pause the film"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-panel" id="network">
+            <h3>How do relays find each other?</h3>
+            <div class="film">
+              <video class="film-wide" width="1920" height="966" poster="assets/gossip-wide.webp?v=20261231zg" muted loop playsinline preload="none" aria-label="In Tor, nine directory authorities vote on one list of relays. That side is crossed out in red. In Onion Tunnels, a new relay shows an open Lightning channel as its ticket, relays pass the news on to each other, and your app makes its own list.">
+                <source src="assets/gossip-wide.mp4?v=20261231zg" type="video/mp4" />
+              </video>
+              <video class="film-tall" width="880" height="1720" poster="assets/gossip-tall.webp?v=20261231zg" muted loop playsinline preload="none" aria-label="In Tor, nine directory authorities vote on one list of relays. That side is crossed out in red. In Onion Tunnels, a new relay shows an open Lightning channel as its ticket, relays pass the news on to each other, and your app makes its own list.">
+                <source src="assets/gossip-tall.mp4?v=20261231zg" type="video/mp4" />
+              </video>
+              <div class="film-controls">
+                <button class="film-restart" type="button" aria-label="Start the film over"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-restart" /></svg></button>
+                <button class="film-button" type="button" aria-label="Pause the film"></button>
+              </div>
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 // The service blocks. They travel through the tunnel in the hero and drop as the visitor
-// scrolls: onto the letters of "Connect services", over the next headline and the tiles,
-// and down to the headline after those, where they stay. Scrolling back to the top returns
+// scrolls: over the "Share one thing" headline and the tiles, then onto "Connect
+// services", where they stay. Scrolling back to the top returns
 // them to the tunnel. A second set drops into the last section. A mouse can throw them
 // around. On a phone nothing falls: there the blocks only travel through the tunnel.
 // Physics: Matter.js. With reduced motion the blocks just stay in the hero.
@@ -24,7 +24,7 @@
     document.body.append(layer);
 
     // The ink of each letter, so blocks tumble over the shapes of the words.
-    function letters(title) {
+    function letters(title, gap = 0) {
         const style = getComputedStyle(title);
         const pen = document.createElement('canvas').getContext('2d');
         pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
@@ -43,9 +43,9 @@
                 const spare = (cell.height - font.fontBoundingBoxAscent - font.fontBoundingBoxDescent) / 2;
                 const baseline = cell.top + spare + font.fontBoundingBoxAscent;
                 boxes.push({
-                    left: cell.left, width: cell.width, baseline: baseline + scrollY,
-                    top: baseline - ink.actualBoundingBoxAscent,
-                    height: ink.actualBoundingBoxAscent + ink.actualBoundingBoxDescent,
+                    left: cell.left - gap, width: cell.width + gap * 2, baseline: baseline + scrollY,
+                    top: baseline - ink.actualBoundingBoxAscent - gap,
+                    height: ink.actualBoundingBoxAscent + ink.actualBoundingBoxDescent + gap * 2,
                 });
             }
         }
@@ -206,6 +206,11 @@
         function draw() {
             for (const { el, body, size, scale } of blocks) {
                 el.style.transform = `translate3d(${body.position.x - size / 2}px, ${body.position.y - size / 2}px, 0) rotate(${body.angle}rad) scale(${scale})`;
+                if (scene.opacity) {
+                    const opacity = grab?.bodyB === body ? 1 : scene.opacity(body.position, size);
+                    el.style.opacity = opacity;
+                    el.style.visibility = opacity === 0 ? 'hidden' : '';
+                }
             }
             for (const { el, lean } of tiles) el.style.rotate = lean ? `${lean}rad` : '';
         }
@@ -240,6 +245,7 @@
         }
 
         build();
+        step();
         draw();
         wake();
         return { build, wake };
@@ -247,20 +253,26 @@
 
     // First playground: from the hero to the headline after the tiles.
     function heroScene() {
-        const big = $('#services h2'), landing = $('#services + section h2');
-        const path = $('#tunnel-path'), TRIP = 27000, IN_VIEW = 4; // ms for a round, blocks in the tunnel at once
-        let thingsEnd = 0, landingY = 0, left = 0, right = 0, track = [];
-        // On a narrow screen the tunnel lies below the text. There the blocks stay in
-        // it until it has been seen and reaches the page header.
+        const big = $('#services h2'), landing = $('#get h2');
+        const path = $('#tunnel-path'), TRIP = 32000; // milliseconds per rotation
+        let visible;
+        let thingsEnd = 0, landingY = 0, left = 0, right = 0, track = [], captions = [];
+        // On smaller screens keep the blocks in the tunnel until it reaches the header.
         let stacked = false, letGo = 24;
         const top = () => phone.matches || scrollY < letGo;
         const inView = el => pageBottom(el) > scrollY && pageTop(el) < scrollY + innerHeight;
         // 0 at Alice, 1 at Bob; above 1 the block waits at Alice's end for its turn
-        const share = (i, time) => ((i + 0.5) / originals.length + time / TRIP) % 1 * originals.length / IN_VIEW;
+        const share = (i, time) => ((i + 0.5) / originals.length + time / TRIP) % 1 * originals.length / visible;
 
         function measure() {
+            // Cache page coordinates here, so animation frames never have to measure the text.
+            captions = all('.get-buttons, .hero-encryption, #services .section-label, #get h2, #get .lead, .alternatives, .tiles b, .tiles b + span, .file-note').map(el => {
+                const { left, right, top, bottom } = el.getBoundingClientRect();
+                return { left, right, top: top + scrollY, bottom: bottom + scrollY };
+            });
             const view = $('.tunnel').getScreenCTM(), length = path.getTotalLength();
-            stacked = pageTop($('.tunnel')) > pageBottom($('.hero-text')) - 40;
+            visible = all('.blocks .in-tunnel').length;
+            stacked = pageTop($('.tunnel')) > pageTop($('.hero-text')) + 40;
             letGo = stacked ? Math.max(24, pageTop($('.tunnel')) - 90) : 24;
             track = Array.from({ length: 201 }, (_, i) => {
                 const spot = path.getPointAtLength(length * i / 200).matrixTransform(view);
@@ -270,7 +282,7 @@
 
         function along(part) {
             if (part > 1) { // in line behind Alice's laptop, so they do not start inside each other
-                const size = originals[0].offsetWidth, places = (originals.length / IN_VIEW - part) * IN_VIEW;
+                const size = originals[0].offsetWidth, places = (originals.length / visible - part) * visible;
                 return { x: track[0].x - places * size * 1.05, y: track[0].y };
             }
             const at = part * 200, from = track[Math.floor(at)], to = track[Math.ceil(at)], rest = at % 1;
@@ -278,16 +290,27 @@
         }
 
         return {
+            // Fade before even the corner of a rotating block reaches a logo or caption.
+            opacity({ x, y }, size) {
+                if (y < captions[0].top - size - 28) return 1;
+                let distance = Infinity;
+                for (const box of captions) {
+                    distance = Math.min(distance, Math.max(box.left - x, x - box.right, box.top - y, y - box.bottom));
+                }
+                return Math.max(0, Math.min(1, (distance - size * Math.SQRT1_2) / 28));
+            },
             things() {
                 measure();
-                const target = letters(landing);
+                // Leave breathing room between the moving blocks and the headline ink.
+                const gap = 16;
+                const target = letters(landing, gap);
                 landingY = Math.max(...target.map(letter => letter.baseline));
                 left = Math.min(...target.map(letter => letter.left));
                 right = Math.max(...target.map(letter => letter.left + letter.width));
                 thingsEnd = pageBottom(big);
                 return {
-                    letters: [...letters($('h1')), ...letters($('#get h2')), ...letters(big), ...target],
-                    boxes: all('.shares li, .laptop').filter(el => el.getBoundingClientRect().width < innerWidth * 0.6),
+                    letters: [...letters($('h1')), ...letters(big, gap), ...target],
+                    boxes: all('.laptop'),
                     tiles: all('.tiles .tile'),
                 };
             },
@@ -295,30 +318,25 @@
             // view it drops to the landing place, so the blocks arrive first. On a
             // narrow screen that is too far down: there it stays the edge of the screen.
             floor(old) {
-                let edge = scrollY + innerHeight;
-                // Once "Connect services" is in view, a block that slides off it drops past the
-                // small text below and waits at the next headline.
-                if (edge > pageBottom($('#get h2'))) edge = Math.max(edge, pageBottom($('#get')) + originals[0].offsetWidth * 1.2);
+                const edge = scrollY + innerHeight;
                 const now = !stacked && edge > thingsEnd ? landingY : Math.min(edge, landingY);
                 return top() ? now : Math.max(old, now);
             },
             place(i, original) {
                 original.style.visibility = 'hidden';
-                const order = originals.length - 1 - i;
                 return {
-                    ...along(share(order, 0)), order,
+                    ...along(share(i, 0)), order: i,
                     angle: parseFloat(getComputedStyle(original).getPropertyValue('--tilt')) * Math.PI / 180,
                 };
             },
             lane: part => left + (right - left) * part,
             busy: () => phone.matches ? inView($('.tunnel')) : top(),
-            hurryAbove: () => pageBottom($('#get')),
+            hurryAbove: () => pageBottom($('#services')),
             steer(block, engine) {
                 const { body, home } = block;
                 if (!top()) {
                     if (!block.free) {
                         block.free = true;
-                        block.shown = 1;
                         Body.setVelocity(body, { x: (Math.random() - 0.5) * 5, y: 0 });
                         Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.08);
                     }
@@ -328,15 +346,14 @@
                 block.free = false;
                 const part = share(home.order, engine.timing.timestamp);
                 Object.assign(home, along(part));
-                block.shown ??= part > 1 ? 0 : 1;
-                block.shown += ((part > 1 ? 0 : 1) - block.shown) * 0.07;
-                if (part > 1 && block.shown < 0.02) {
+                // Shrink to zero at Bob, then reset invisibly. A visible return trip
+                // would send each service backwards across the headline.
+                const edge = Math.min(part, 1 - part);
+                block.scale = Math.max(0, Math.min(1, edge / (stacked ? 0.16 : 0.085)));
+                if (part > 1) {
                     Body.setPosition(body, home);
                     Body.setVelocity(body, { x: 0, y: 0 });
-                    block.shown = 0;
                 }
-                const settled = Math.hypot(home.x - body.position.x, home.y - body.position.y) < block.size;
-                block.scale = block.shown * (settled && part <= 1 ? Math.min(1, Math.min(part, 1 - part) / 0.11) : 1);
                 body.collisionFilter.mask = 0;
                 body.force.y -= body.mass * engine.gravity.y * engine.gravity.scale;
                 const turn = Math.atan2(Math.sin(home.angle - body.angle), Math.cos(home.angle - body.angle));

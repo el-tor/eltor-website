@@ -311,6 +311,10 @@ html,body{height:100%;overflow:hidden;background:transparent}
 /* The first screen: a smaller map, so that the steps below it are in view */
 .scroll:has(.steps) .world{width:min(100%,460px);margin-inline:auto}
 @media(max-height:690px){.scroll:has(.steps) .world{width:min(100%,300px)}}
+@media(max-height:565px){
+ .scroll:has(.steps) .world{width:min(100%,180px)}
+ .steps li{padding-block:6px}
+}
 .stage[data-narrow] #gives[hidden]~#pairs{grid-column:1/3}
 /* The invitation, connection and receipt are all part of the local simulation. */
 #pairing {
@@ -442,13 +446,19 @@ html,body{height:100%;overflow:hidden;background:transparent}
 .stage{transform-origin:0 0}
 .touring .stage{will-change:transform}
 .touring .spot{backdrop-filter:blur(3.5px);-webkit-backdrop-filter:blur(3.5px)}
-.touring .tale{transition:transform .92s cubic-bezier(.33,0,.2,1)}
 .touring .win{bottom:12px}
-@media(prefers-reduced-motion:reduce){.touring .tale{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+ .touring:not(.arriving) .tale{transition:transform .92s cubic-bezier(.33,0,.2,1)}
+ .arriving .spot{animation:tour-reveal 1.3s ease-in-out both}
+ .arriving .spot-ring{animation:tour-reveal .75s .55s ease-in-out both}
+ .arriving .tale{animation:tour-reveal .6s .9s ease-out both}
+ @keyframes tour-reveal{from{opacity:0}to{opacity:1}}
+}
 
 .whose{flex:none;display:flex;justify-content:center;align-items:baseline;gap:14px;margin:-4px 0 -6px}
 .whose #whose{margin:0}
 #demo-guide{border:0;padding:0;background:none;color:#c3a1f0;font-size:15px;text-decoration:underline;text-underline-offset:3px}#demo-guide.off{display:none}
+.arriving #demo-guide.off{display:block;visibility:hidden}
 #demo-guide:focus-visible,.tale button:focus-visible{outline:2px solid #9163d7;outline-offset:2px}
 .spot{position:fixed;inset:0;z-index:60;background:rgb(10 8 13/.62)}
 .spot-ring{position:fixed;z-index:61;border-radius:14px;box-shadow:0 0 0 2px #78e1bf,0 0 35px 6px rgb(77 192 181/.24);pointer-events:none}
@@ -781,6 +791,8 @@ function flip(){
 function send(){const s=$('text').value.trim();if(!s||!T[open])return;$('text').value='';post(open,{text:s});$('text').focus({preventScroll:true})}
 
 document.addEventListener('click',e=>{
+ // Choosing another part of the app during the overview means free exploration.
+ if(lead?.overview && e.target.closest('button,[data-go]') && !e.target.closest('#pair,#pairs,#pairs2'))endTour(false)
  const g=e.target.closest('[data-go]');if(g)return dlg?0:show(g.dataset.go)
  const b=e.target.closest('button'),d=b?.dataset
  if(about&&!e.target.closest('#conn')){about=false;side()}
@@ -1090,6 +1102,7 @@ function pairs(){
  if(dlg)shut()
  journey={k,t:crew[k]}
  if(lead) {
+  if(lead.overview)focusTour()
   spot.hidden=halo.hidden=tale.hidden=true
   resetCamera()
  }
@@ -1146,14 +1159,47 @@ const story=[
 const fileStory=[...story.slice(0,-2),
  {b:'Bob received your file',s:'Here’s the copy on Bob’s device.',at:lastCard,go:()=>1}]
 const say2=v=>typeof v=='function'?v():v
-function tourFrom(list=story,i=0){next('');lead={list,full:list===story,i:-1,box:null};step2(i);[spot,halo,tale].forEach(n=>n.hidden=false);$('demo-guide').classList.add('off');document.body.classList.add('touring');requestAnimationFrame(follow)}
-function endTour(ask=true){if(!lead)return;const all=lead.full;resetCamera();lead=null;[spot,halo,tale].forEach(n=>n.hidden=true);$('demo-guide').classList.remove('off');document.body.classList.remove('touring');if(ask&&!win)next(mine?'flip':fresh?'flip':all?goal():'')}
+const guideButton=$('demo-guide')
+function tourFrom(list=story,i=0){
+ next('')
+ lead={list,full:list===story,i:-1,box:null}
+ step2(i)
+ if(!lead.full||i!==0)return focusTour()
+ // Give the visitor a moment to see the whole app before the first close-up.
+ guideButton.textContent='Skip tour'
+ intoView(0,innerHeight,reduceMotion.matches)
+ lead.overview=setTimeout(focusTour,3500)
+}
+function focusTour(){
+ const arriving=!!lead.overview&&!journey&&!reduceMotion.matches
+ clearTimeout(lead.overview)
+ lead.overview=null
+ guideButton.classList.add('off')
+ document.body.classList.add('touring')
+ if(journey)return // Pair was pressed during the overview. Resume when it closes.
+ if(arriving)document.body.classList.add('arriving')
+ spot.hidden=tale.hidden=false
+ requestAnimationFrame(follow)
+}
+function endTour(ask=true){
+ if(!lead)return
+ const all=lead.full
+ clearTimeout(lead.overview)
+ resetCamera()
+ lead=null
+ spot.hidden=halo.hidden=tale.hidden=true
+ guideButton.textContent='Show me around'
+ guideButton.classList.remove('off')
+ document.body.classList.remove('touring')
+ if(ask&&!win)next(mine?'flip':fresh?'flip':all?goal():'')
+}
 function step2(i){const l=lead;l.i=i;l.lost=0;l.was='';if(!l.list[i])return finish();l.list[i].start?.()}
 function finish(){if(!lead.full)return endTour();lead.end=true;tell({b:'That’s all there is to it',s:'Now look around. You can pair with Carol too.'})}
 function tell(p){const l=lead,steps=l.list,k=l.i,h=`<b>${say2(p.b)}</b><p>${say2(p.s)}</p><div class="f">${l.end||k<0||!l.full?'<span></span>':`<span>${k+1} of ${steps.length}</span>`}${l.end?'':'<button data-out>Explore on my own</button>'}${l.end||p.go?`<button class="main" data-on>${l.end?'Explore':l.full?'Next':'Got it'}</button>`:''}</div>`;if(l.was!==h)tale.innerHTML=l.was=h}
 // Linger over smaller controls, but keep windows and larger panels at 1:1.
 // Measure in unscaled app coordinates so a moving focus never feeds back into the zoom.
 function resetCamera(){
+ document.body.classList.remove('arriving')
  $('stage').style.transform=''
  if(lead) {
   lead.camera=null
@@ -1185,7 +1231,9 @@ function focusBox(el,r,now,W,H,calm){
   l.start=now
   l.source=l.box
  }
- const progress=calm?1:Math.min(1,(now-l.start)/1150)
+ const arriving=document.body.classList.contains('arriving')
+ const progress=calm?1:Math.min(1,(now-l.start)/(arriving?1500:1150))
+ if(arriving&&progress===1)document.body.classList.remove('arriving')
  const eased=progress*progress*(3-2*progress)
  const blend=(source,target)=>target.map((v,i)=>source[i]+(v-source[i])*eased)
  const [x,y,z]=l.camera=progress===1?dest:blend(l.origin,dest)
@@ -1232,7 +1280,7 @@ tale.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('
 // A click in the dark does nothing, but shows where the way out is
 spot.addEventListener('click',e=>{e.stopPropagation();tale.classList.remove('nudge');tale.offsetWidth;tale.classList.add('nudge')})
 addEventListener('keydown',e=>{if(e.key=='Escape'&&lead&&!win&&!dlg&&!journey){e.stopPropagation();endTour()}},true)
-$('demo-guide').addEventListener('click',e=>{e.stopPropagation();closeApp(true);if(dlg)shut();if(mine)flip();if(view!='tunnels'){view='tunnels';draw()}
+guideButton.addEventListener('click',e=>{e.stopPropagation();if(lead?.overview)return endTour();closeApp(true);if(dlg)shut();if(mine)flip();if(view!='tunnels'){view='tunnels';draw()}
  if(!T.home){show('*');tourFrom()}else if(!T.lisa)tourFrom(story,story.indexOf(pairBob));else{show('lisa');tourFrom(story,story.indexOf(share3[0]))}})
 // "Show me how" and "Share something" give the sharing part only. On a phone the keyboard would cover it
 addEventListener('click',e=>{if(e.target.closest?.('#tip,[data-guide]'))asked=performance.now()},true)
