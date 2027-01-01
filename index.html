@@ -6,7 +6,7 @@
     <title>Onion Tunnels - Private tunnels between two computers</title>
     <meta
       name="description"
-      content="Share a T3 Code thread, a dev site, SSH or files through onion routing on macOS and Linux. Try private pairing on Android with the limited beta."
+      content="Share a T3 Code thread, a dev site, SSH or files through onion routing on macOS, Linux and Android."
     />
 
     <!-- Open Graph / Social Media -->
@@ -821,7 +821,7 @@
           <h2>Questions</h2>
           <details>
             <summary>Do we both need the app?</summary>
-            <p>Yes. Install it on both devices and keep them connected while you use a tunnel. The desktop app runs on macOS and Linux. There’s also a limited <a href="#android-beta">Android beta</a>.</p>
+            <p>Yes. Install it on both devices and keep them connected while you use a tunnel. It runs on macOS and Linux, and there’s an <a href="#android-beta">Android beta</a>.</p>
           </details>
           <details id="download">
             <summary>How do I install it?</summary>
@@ -836,16 +836,17 @@
           </details>
           <details id="android-beta">
             <summary>What’s in the Android beta?</summary>
-            <p>This beta requires Android 7 or later on a 64-bit device. Most phones use ARM64. We’ve done limited testing on x86_64 and haven’t verified the app on ARM64 hardware.</p>
+            <p>Almost everything from the desktop app: chat, files, websites, SSH, TCP ports and live T3 Code threads. It needs Android 8 or later on a 64-bit device. Most phones use ARM64. We’ve tested it on x86_64 and haven’t verified it on ARM64 hardware yet.</p>
             <p>
               <a href="/downloads/Onion-Tunnels-Android-arm64-v8a.apk">ARM64 beta APK</a> ·
               <a href="/downloads/Onion-Tunnels-Android-arm64-v8a.apk.sha256" aria-label="ARM64 APK SHA-256 checksum">SHA-256 checksum</a><br />
               <a href="/downloads/Onion-Tunnels-Android-x86_64.apk">x86_64 beta APK</a> ·
               <a href="/downloads/Onion-Tunnels-Android-x86_64.apk.sha256" aria-label="x86_64 APK SHA-256 checksum">SHA-256 checksum</a>
             </p>
-            <p>Open the APK to install it. Choose <strong>Tunnels only</strong> to keep other apps on their current connection. For quick pairing, tap <strong>Use an invitation</strong> and scan or paste a private, one-time code from a device you trust.</p>
-            <p><strong>Use VPN</strong> replaces your current VPN. Your wallet pays for relays every minute, even while idle. Paid tunnel visits are billed separately.</p>
-            <p>On Android, live T3 Code thread history is read-only. Website previews show only the text of a shared HTTP site’s first page.</p>
+            <p>Open the APK to install it. The app connects by itself and leaves your other apps alone. To pair, tap <strong>Pair</strong>, then <strong>Use invite</strong>, and scan or paste a private, one-time code from a device you trust.</p>
+            <p>If you had the first beta, install this one over it. Then pair your devices and connect your wallet again.</p>
+            <p><strong>Route all traffic</strong>, under Settings → Advanced, sends your other apps through the relays too. It replaces your current VPN, and your wallet pays the relays while it’s on.</p>
+            <p>A phone can open and answer T3 Code threads that others share, but it can’t share its own or run a relay.</p>
           </details>
           <details>
             <summary>Do I need Bitcoin?</summary>
