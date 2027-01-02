@@ -123,6 +123,7 @@ li.row:hover{background:none}
 .bub small{display:block;margin-top:2px;font-size:12px;color:rgb(255 255 255/.75)}
 .m[data-me] small{text-align:right}
 .file{display:flex;align-items:center;gap:10px}
+.sending{display:block;min-width:min(250px,56vw);margin-top:9px;font-size:13px}.sending i{display:block;height:7px;margin-bottom:6px;overflow:hidden;border-radius:9px;background:rgb(0 0 0/.35)}.sending i::after{content:'';display:block;width:calc(var(--sent)*1%);height:100%;border-radius:9px;background:#78e1bf}.sending em{font-style:normal;opacity:.8}.sending b{white-space:nowrap}.sending span{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
 .share{width:min(300px,90%);border:1px solid #4c4263;border-radius:16px;background:#29243a;padding:11px 13px}
 .share .t{display:flex;align-items:center;gap:11px}
 .share .t>svg{color:var(--lila)}
@@ -278,10 +279,12 @@ html,body{height:100%;overflow:hidden;background:transparent}
 .t3 form{flex:none;display:flex;gap:8px;margin:0 clamp(10px,4%,34px) 14px;padding:7px 7px 7px 15px;border:1px solid #37323f;border-radius:14px;background:#17151b}.t3 input{flex:1;min-width:0;border:0;background:none;color:#fff;font:inherit;outline:none!important}.t3 form:focus-within{border-color:#9163d7}.t3 form button{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:#8050c6;color:#fff}
 .site .grid button{display:flex;flex-direction:column}.site .grid .pic,.site .grid .cap0{width:100%}
 @media(max-height:690px){#menu [data-give] .txt span,#menu [data-file] .txt span{display:none}}
+@media(max-height:560px){#menu>p{display:none}#menu hr{margin:2px 0}#menu [data-give],#menu [data-file]{min-height:0;padding-block:6px}}
 .rooms .grid button{display:grid;gap:8px;padding:16px;background:#1d2f3a;color:#a9c0cb;box-shadow:none}.rooms .em{font-size:28px;filter:grayscale(1);opacity:.6}.rooms .grid button::after{content:'Off';font-size:13px}.rooms .grid button[aria-pressed=true]{background:#ffe3a1;color:#3d2c05}.rooms [aria-pressed=true] .em{filter:none;opacity:1}.rooms .grid button[aria-pressed=true]::after{content:'On'}
+.press{max-width:640px;min-height:100%;margin:auto;padding:26px clamp(18px,5%,40px) 34px;font:17px/1.6 Georgia,'Times New Roman',serif;color:#23202a}.press h1{margin:8px 0;font-size:clamp(25px,4.4vw,38px);line-height:1.12;letter-spacing:-.02em}.press .draft{display:inline-block;margin:0;padding:3px 10px;border-radius:99px;background:#fbe3d0;color:#8a3d0c;font:700 12.5px/1.5 system-ui,sans-serif}.press .by{margin:0 0 14px;color:#6a6472;font-size:15px}.press svg{display:block;width:100%;border-radius:8px}.press svg+p{font-weight:700}
 .win .hop{position:relative;display:block;width:100%;height:100%;min-height:210px;padding:0;overflow:hidden;border:0;background:#15101f;color:#f4effb;font:inherit;text-align:center;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.win .hop:focus-visible{outline-offset:-3px}
-.hop canvas{position:absolute;inset:0;width:100%;height:100%}.hop-top{position:absolute;inset:14px 18px auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:#d5c9e8}.hop-top b{font-size:30px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
-.hop-say{position:absolute;inset:48px 16px auto;display:grid;justify-items:center;gap:5px}.hop-say[hidden]{display:none}.hop-say b{font-size:clamp(24px,5vw,34px);line-height:1.1;letter-spacing:-.03em}.hop-say i{margin-top:5px;padding:7px 15px;border-radius:99px;background:#78e1bf;color:#15131a;font-style:normal;font-weight:700;font-size:14px}
+.hop canvas{position:absolute;inset:0;width:100%;height:100%}.hop-top{position:absolute;inset:14px 18px auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:#d5c9e8}.hop-top [data-wins] i{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#5ed39a}.hop-top b{font-size:30px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.hop-say{position:absolute;inset:48px 16px auto;display:grid;justify-items:center;gap:5px}.hop-say[hidden]{display:none}.win .page0:has(.hop){container-type:size}@container (max-height:250px){.win .hop{min-height:0}.hop-top{inset-block-start:8px}.hop-top b{font-size:22px}.hop-say{inset-block-start:32px;gap:3px}.hop-say b{font-size:19px}.hop-say span{display:none}.hop-say i{margin-top:0;padding-block:5px}}.hop-say b{font-size:clamp(24px,5vw,34px);line-height:1.1;letter-spacing:-.03em}.hop-say i{margin-top:5px;padding:7px 15px;border-radius:99px;background:#78e1bf;color:#15131a;font-style:normal;font-weight:700;font-size:14px}
 .films .grid button{background:#2a2338;box-shadow:none}.films [aria-pressed=true] .heart::after{color:#ff7d9c}
 .demo-bar button[hidden]{display:none}
 /* The first screen: a smaller map, so that the steps below it are in view */
@@ -514,10 +517,11 @@ web:'<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 
 t3:'<path d="m7 8-4 4 4 4M17 8l4 4-4 4M14 4l-4 16"/>',file:'<path d="M14 3v5h5M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/>',chat:'<path d="m3 20 1.3-3.9A8.5 8.5 0 1 1 7.700 19z"/>',
 srv:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.500h.01M7 16.500h.01"/>',qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/>'}
 P.game='<path d="M7.500 7h9a5 5 0 0 1 4.900 4l.9 4.500a2.600 2.600 0 0 1-4.500 2.200L15.500 15h-7l-2.300 2.700a2.600 2.600 0 0 1-4.500-2.200l.9-4.500a5 5 0 0 1 4.900-4z"/><path d="M8 9.500v3M6.500 11h3M15 11h.01M17.500 11h.01"/>'
+P.news='<path d="M4 4h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 12h6M7.5 16h4"/>'
 const ic=(n,s=20)=>n=='tunnel'?`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C6.500 4 2 8.500 2 14v6h5v-6a5 5 0 0 1 10 0v6h5v-6C22 8.500 17.500 4 12 4zm0 7a3 3 0 0 0-3 3v6h6v-6a3 3 0 0 0-3-3z"/></svg>`:`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 const kinds={t3:['T3 Code thread','Opens in T3 Code'],web:['Website','Opens in your browser'],ssh:['SSH','Opens in your terminal'],tcp:['TCP port','Address copied']}
-const local=m=>`localhost:${41000+m.id}`,sign=m=>m.share.game?'game':m.share.kind,label=m=>m.share.game?'Game':kinds[m.share.kind][0]+(m.share.kind=='tcp'&&m.share.port?' '+m.share.port:'')
+const local=m=>`localhost:${41000+m.id}`,sign=m=>m.share.game?'game':m.share.article?'news':m.share.kind,label=m=>m.share.game?'Game':m.share.article?'Article':kinds[m.share.kind][0]+(m.share.kind=='tcp'&&m.share.port?' '+m.share.port:'')
 const now=()=>new Date(new Date().setHours(9,33,0,0)+performance.now()).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
 let size='pc',narrow=true
 const wide=()=>$('stage').clientWidth>=640,dev=()=>narrow?'phone':'computer'
@@ -609,6 +613,18 @@ function cover(){$('cover').hidden=!bg;if(!bg)return;const n=live().length,un=li
  put($('cover'),`<span><b>The app is in the background</b>${bg=='short'?`Your tunnels stay open until ${hours()} after you left.`:`${hours()} passed, so the tunnels you opened are closed. They open again when you come back.`}${fresh.slice(0,3).map(n=>{const[a,b]=told(n);return`<span class="notif" data-nid="${n.id}">${face(n)}<span><b>${a}</b>${b}</span></span>`}).join('')}${fresh.length>3?`<span class="more">and ${fresh.length-3} more</span>`:''}${notes&&un.length?`<span class="notif" data-idle="${un.length==1?un[0][0]:'*'}">${ic('clock',22)}<span><b>${un.length==1?`Tunnel with ${un[0][1].name}`:`${un.length} tunnels`}: ${idleFor(un[0][1]).toLowerCase()}</b>You can turn ${un.length==1?'it':'them'} off for now</span></span>`:''}${n?`<span class="notif">${ic('tunnel',22)}<span><b>${n} tunnel${n>1?'s':''} open</b></span></span>`:''}<u>Come back</u></span>`)}
 function online(){on='starting';pct=8;about=false;draw();const i=setInterval(()=>{if(on!='starting')return clearInterval(i);pct+=12;if(pct<100)return side();clearInterval(i);on='on';draw()
   setTimeout(reopen,900)},260)}
+// A big file on its way. The bar is faster than real life, and says so.
+const sending=m=>`<span class="sending" style="--sent:${m.sent}"><i></i><span><b>${(m.sent/20).toFixed(1)} of ${m.size}</b><em>Sped up</em></span></span>`
+function sendBig(k,file){
+ const t=T[k],m=msg('me',{file,size:'5 GB',sent:0,ok:'Sending…'},now()),start=performance.now();say(k,m)
+ const timer=setInterval(()=>{
+  if(!t.msgs.includes(m))return clearInterval(timer)
+  m.sent=Math.min(100,(performance.now()-start)/55)
+  if(m.sent>=100){clearInterval(timer);delete m.sent;m.ok='Delivered';return draw()}
+  const bar=document.querySelector(`#s${m.id} .sending`);if(bar){bar.style.setProperty('--sent',m.sent);bar.querySelector('b').textContent=`${(m.sent/20).toFixed(1)} of ${m.size}`}
+ },60)
+ return m
+}
 // Nothing written and nothing shared: a place for what will be shared
 const bare=t=>!t.pairing&&!t.msgs.some(m=>!m.note)
 const blank=t=>bare(t)?`<li class="empty"><span class="ks" aria-hidden="true">${['t3','web','ssh','tcp'].map(k=>ic(k,22)).join('')}</span><b>Nothing shared yet</b><p>Give ${t.name} a thread, a website, SSH or a TCP port. It appears here for both of you.</p><span class="two"><button class="mini" data-guide="${open}">Show me how</button><button class="mini main" data-add>Share something</button></span></li>`:''
@@ -619,9 +635,9 @@ function chat(){
  $('strip').innerHTML=shares(t).length?'<span>Shared:</span>'+shares(t).map(m=>`<button class="chip" data-find="${m.id}">${ic(sign(m),16)}${m.share.name}</button>`).join(''):t.pairing||bare(t)?'':`<span class="wrap">Nothing shared ${t.msgs.some(m=>m.share)?'right now':'yet'}</span><button class="chip dash" data-add>${ic('plus',15)}Share something</button>`
  $('msgs').innerHTML=t.msgs.map(m=>{
   if(m.note)return`<li class="note">${m.note}</li>`
-  const me=m.who=='me',foot=`<small>${m.at}${me?' · '+m.ok:''}</small>`
+  const me=m.who=='me',foot=`<small>${m.file&&m.size&&m.sent==null?m.size+' · ':''}${m.at}${me?' · '+m.ok:''}</small>`
   if(m.share)return`<li class="m" ${me?'data-me':''}><div class="share ${flash==m.id?'flash':''}" id="s${m.id}" ${m.gone?'data-gone':''}><div class="t">${ic(sign(m),24)}<span class="txt"><b>${m.share.name}${m.fresh&&!m.gone?'<span class="fresh">New</span>':''}</b><span>${m.gone?'No longer shared':label(m)}</span></span>${m.gone?'':`<button class="ic inf" id="i${m.id}" data-info="${m.id}" data-tab="details" aria-label="Details of ${m.share.name}" title="Details">${ic('info')}</button>`}</div>${m.share.kind=='tcp'&&!ours(t,m)&&t.live&&m.used&&!m.gone?`<div class="addr"><code>${local(m)}</code><button class="ic" data-copy aria-label="Copy address" title="Copy">${ic('copy',17)}</button></div>`:''}<div class="f"><span>${m.at}${me&&m.ok!='Delivered'?' · '+m.ok:''}</span>${m.gone?'':act(open,m,t)}</div></div></li>`
-  return`<li class="m" ${me?'data-me':''}><div class="bub" id="s${m.id}">${m.file?`<span class="file">${ic('file',24)}${m.file}</span>`:esc(m.text)}${foot}</div></li>`}).join('')+blank(t)
+  return`<li class="m" ${me?'data-me':''}><div class="bub" id="s${m.id}">${m.file?`<span class="file">${ic('file',24)}${m.file}</span>${m.sent!=null?sending(m):''}`:esc(m.text)}${foot}</div></li>`}).join('')+blank(t)
  $('hint').textContent=t.pairing?'':t.off?'This tunnel is off until you turn it back on. Your messages wait.':on!='on'?'Your messages wait until you are connected.':t.away?`${t.name} can’t be reached right now. Your messages wait.`:t.host&&!t.live?`${t.name} gets your messages at the next connection.`:!t.host&&!t.live&&!t.opening?'Sending a message or opening a shared app starts the tunnel. It stays open until '+hours()+' after you last used the app.':''
  const none=!t.pairing&&!shares(t).some(m=>m.who=='me');$('plus').toggleAttribute('data-wide',none);$('plus').innerHTML=ic('plus')+(none?'Share':'')
  const id=idle(t)&&on=='on';$('alert').hidden=!id;if(id)put($('alert'),`${ic('clock',20)}<span class="txt"><b>${idleFor(t)}</b></span><span class="two"><button class="mini" id="keepit">Keep open</button><button class="mini main" id="offit">Turn off</button></span>`)
@@ -673,14 +689,14 @@ const GIVE=[['t3','Garden plan','Work in one thread together','t3code://thread/g
 // When this tunnel already has the first example, the next one is filled in. No type ever leaves the menu.
 const MORE={t3:['Party plan','t3code://thread/party-plan'],web:['Recipe site','8080'],ssh:['Work login','2222'],tcp:['Test database','5433']}
 const filled=(t,g)=>{const has=n=>shares(t).some(m=>m.share.name==n);if(!has(g[1]))return[g[1],g[3]];const[n,v]=MORE[g[0]];let i=1;while(has(i>1?`${n} ${i}`:n))i++;return[i>1?`${n} ${i}`:n,v]}
-let give=''
+let give='',big=''
 function share(){const w=$('gwhat').value.trim(),n=$('gname').value.trim(),p=+w,bad=give=='t3'?!w&&'Paste the link of the thread.':!(Number.isInteger(p)&&p>0&&p<65536)&&'A port is a number from 1 to 65535.';if(bad){$('gbad').hidden=false;$('gbad').textContent=bad;$('gwhat').focus();return}
  const kind=give,name=esc(n||`${kinds[kind][0]}${kind=='t3'?'':' '+p}`);give='';menu=false;post(open,{share:{kind,name,...(kind=='t3'?{}:{port:p}),...(kind=='web'&&p==5173?{game:true}:{})}})}
 function more(){if(!menu)give='';
  const t=T[open];$('menu').hidden=!menu;$('plus').setAttribute('aria-expanded',menu);if(!menu||!t)return
  const pick=(x,i,a,b)=>`<button ${x}>${ic(i)}<span class="txt"><b>${a}</b><span>${b}</span></span></button>`
  if(give){const g=GIVE.find(g=>g[0]==give),[gn,gv]=filled(t,g);return put($('menu'),`<button class="giveback" id="giveback">${ic('left',16)}Back</button><div class="give"><b>Share ${give=='web'?'a website or game':things[give]} with ${t.name}</b><label class="field"><b>${give=='t3'?'Link of the thread':`Port on this ${dev()}`}</b><input id="gwhat" ${give=='t3'?'':'inputmode="numeric"'} value="${gv}" placeholder="${give=='t3'?'Paste it here':'1–65535'}"></label><label class="field"><b>Name, ${t.name} sees it</b><input id="gname" value="${gn}"></label><p class="bad" id="gbad" role="alert" hidden></p><p>${g[4](t.name)}</p><button class="main" id="gok">Share</button></div>`)}
- put($('menu'),`<p>Share with ${t.name}</p>`+GIVE.map(([k,,b],i)=>pick(`data-give="${k}" ${tour&&tour.step==i+2?'data-lit':''}`,k=='web'?'game':k,k=='web'?'Website or game':kinds[k][0],b)).join('')+'<hr>'+pick('data-file','file','File',`Goes straight to ${t.name}`))
+ put($('menu'),`<p>Share with ${t.name}</p>`+GIVE.map(([k,,b],i)=>pick(`data-give="${k}" ${tour&&tour.step==i+2?'data-lit':''}`,k=='web'?'game':k,k=='web'?'Website or game':kinds[k][0],b)).join('')+'<hr>'+pick('data-file="river-report.pdf"','news','Article or evidence','A draft, a photo or a document')+(big?pick(`data-file="${big}"`,'file','File',`${big} · 5 GB`):pick('data-file="floor-plan.pdf"','file','File',`Goes straight to ${t.name}`)))
 }
 // The tip after pairing. It plays by itself, "Got it" or any click ends it.
 let tour=null
@@ -705,7 +721,7 @@ const seen=k=>view=='tunnels'&&k==open&&!bg
 function entry(k,kind,m){const old=kind=='text'&&nt.find(n=>n.k==k&&n.kind=='text'),e={id:++nid,k,kind,m,n:(old?.n||0)+1,at:m?.at||now(),bg:!!bg};nt=[e,...nt.filter(n=>n!=old)];return e}
 function notify(k,kind,m){const e=entry(k,kind,m);if(notes&&(bg||!bell)){news=e.id;fade()}}
 function got(k,m){if(m.who!='them'||seen(k))return;T[k].unread++;notify(k,m.share?'share':m.file?'file':'text',m)}
-function told({k,kind,m,n}){const t=T[k];return kind=='share'?[`${t.name} shared ${m.share.game?'a game':things[m.share.kind]}`,m.share.name,sign(m)]:kind=='file'?[`${t.name} sent a file`,`${m.file} · ${m.size}`,'file']:kind=='pair'?[`${t.name} paired with you`,'You can write and share now','tunnel']:kind=='idle'?[`Tunnel with ${t.name}`,idleFor(t),'clock']:[t.name+(n>1?` · ${n} messages`:''),esc(m.text),'chat']}
+function told({k,kind,m,n}){const t=T[k];return kind=='share'?[`${t.name} shared ${m.share.game?'a game':m.share.article?'an article':things[m.share.kind]}`,m.share.name,sign(m)]:kind=='file'?[`${t.name} sent a file`,`${m.file} · ${m.size}`,'file']:kind=='pair'?[`${t.name} paired with you`,'You can write and share now','tunnel']:kind=='idle'?[`Tunnel with ${t.name}`,idleFor(t),'clock']:[t.name+(n>1?` · ${n} messages`:''),esc(m.text),'chat']}
 const face=n=>av({...T[n.k],live:false}).replace(/<\/span>$/,`<i class="kd">${ic(told(n)[2],12)}</i></span>`)
 function fade(){clearTimeout(newsTimer);if(news&&!bg)newsTimer=setTimeout(()=>{news=0;draw()},8000)}
 function wipe(f){nt=nt.filter(n=>!f(n));draw()}
@@ -747,7 +763,7 @@ function use(k,id,kind){const t=T[k],it=t.msgs.find(m=>m.id==id);if(it.fresh&&on
 // Bob's computer: the same tunnel, seen from the other end
 let mine=null
 const words=s=>s.replace('you and Bob','you and Alice').replace('Bob was','You were'),back=s=>s.replace('you and Alice','you and Bob').replace('You were','Bob was')
-const turn=(m,f)=>({...m,who:m.who=='me'?'them':m.who=='them'?'me':'',ok:m.ok=='Sending…'?'Delivered':m.ok,...(m.note?{note:f(m.note)}:{})})
+const turn=(m,f)=>({...m,sent:undefined,who:m.who=='me'?'them':m.who=='them'?'me':'',ok:m.ok=='Sending…'?'Delivered':m.ok,...(m.note?{note:f(m.note)}:{})})
 function flip(){
  bell=false;news=0;[nt,ntHers]=[ntHers,nt];if(dlg)shut();menu=about=false;view='tunnels';$('text').value=''
  if(!mine){mine=T;const l=T.lisa,all=l.msgs.map(m=>turn(m,words))
@@ -811,7 +827,7 @@ document.addEventListener('click',e=>{
  else if('add'in d){menu=true;more();document.querySelector('#menu [data-give]:not(:disabled)')?.focus({preventScroll:true})}
  else if(b.id=='tip'){const k=T[open]&&!T[open].off?open:Object.entries(T).filter(([,t])=>!t.pairing&&!t.off).sort((a,b)=>!!a[1].own-!!b[1].own||b[1].at-a[1].at)[0][0];if(dlg)shut();show(k);setTimeout(()=>guide(k),300)}
  else if(b.id=='send')send()
- else if('file'in d){stopTour();menu=false;post(open,{file:'floor-plan.pdf'})}
+ else if('file'in d){stopTour();menu=false;if(big&&d.file==big){big='';const m=sendBig(open,d.file);fresh=true;if(lead)lead.sent=m}else post(open,{file:d.file})}
  else if(d.give){stopTour();give=d.give;more();const i=$('gwhat');i.focus({preventScroll:true});i.select()}
  else if(b.id=='giveback'){const g=give;give='';more();document.querySelector(`[data-give=${g}]`)?.focus({preventScroll:true})}
  else if(b.id=='gok')share()
@@ -829,7 +845,8 @@ draw(true)
 
 // ---- Website demo ----
 const demoStart=$('demo-start'),next=id=>document.querySelectorAll('.demo-bar button').forEach(b=>b.toggleAttribute('data-next',b.id==id))
-demoStart.addEventListener('click',e=>{e.stopPropagation();demoStart.hidden=true;$('front').inert=false;document.querySelector('.demo-bar').inert=false;document.querySelector('.whose').inert=false;tourFrom()})
+function unlock(){demoStart.hidden=true;$('front').inert=false;document.querySelector('.demo-bar').inert=false;document.querySelector('.whose').inert=false}
+demoStart.addEventListener('click',e=>{e.stopPropagation();unlock();tourFrom()})
 $('demo-again').addEventListener('click',e=>{e.stopPropagation();location.reload()})
 document.querySelector('.demo-bar').addEventListener('click',()=>closeApp(true),true)
 // It starts like a new app: connected, nothing paired. These three pair first, with what they share
@@ -1095,7 +1112,7 @@ const story=[
  ...share3,
  {b:'See it as Bob',s:'Switch to Bob’s side of the tunnel.',at:()=>$('flip'),done:()=>mine},
  {b:'You’re Bob now',s:'Open what Alice shared.',at:lastCard,done:()=>win},
- {b:()=>one('.hop')?'Play Alice’s game':'It runs on Alice’s side',s:()=>one('.hop')?'She built it, and it still runs on her computer. Beat her score!':'Bob gets this one thing and nothing else.',at:()=>one('.win'),done:()=>!win,go:()=>closeApp()}]
+ {b:()=>one('.press')?'Read it before it’s out':one('.hop')?'You’re playing together':'It runs on Alice’s side',s:()=>one('.press')?'The draft stays on Alice’s device. There’s no public link and no cloud copy.':one('.hop')?'Alice and Bob are in the same round, live through the tunnel.':'Bob gets this one thing and nothing else.',at:()=>one('.win'),done:()=>!win,go:()=>closeApp()}]
 // A file arrives directly. It has no service to launch on Bob's device.
 const fileStory=[...story.slice(0,-2),
  {b:'Bob received your file',s:'Here’s the copy on Bob’s device.',at:lastCard,go:()=>1}]
@@ -1136,7 +1153,7 @@ function endTour(ask=true){
 }
 function step2(i){const l=lead;l.i=i;l.lost=0;l.was='';if(!l.list[i])return finish();l.list[i].start?.()}
 function finish(){if(!lead.full)return endTour();lead.end=true;tell({b:'That’s all there is to it',s:'Now look around. You can pair with Carol too.'})}
-function tell(p){const l=lead,steps=l.list,k=l.i,h=`<b>${say2(p.b)}</b><p>${say2(p.s)}</p><div class="f">${l.end||k<0||!l.full?'<span></span>':`<span>${k+1} of ${steps.length}</span>`}${l.end?'':'<button data-out>Explore on my own</button>'}${l.end||p.go?`<button class="main" data-on>${l.end?'Explore':l.full?'Next':'Got it'}</button>`:''}</div>`;if(l.was!==h)tale.innerHTML=l.was=h}
+function tell(p){const l=lead,steps=l.list,k=l.i,h=`<b>${say2(p.b)}</b><p>${say2(p.s)}</p><div class="f">${l.end||k<0||!l.full?'<span></span>':`<span>${k+1} of ${steps.length}</span>`}${l.end?'':'<button data-out>Explore on my own</button>'}${l.end||p.go?`<button class="main" data-on>${l.end?'Explore':p.next||(l.full?'Next':'Got it')}</button>`:''}</div>`;if(l.was!==h)tale.innerHTML=l.was=h}
 // Linger over smaller controls, but keep windows and larger panels at 1:1.
 // Measure in unscaled app coordinates so a moving focus never feeds back into the zoom.
 function resetCamera(){
@@ -1228,6 +1245,51 @@ addEventListener('click',e=>{if(e.target.closest?.('#tip,[data-guide]'))asked=pe
 guide=k=>{if(performance.now()-asked<900&&T[k]&&open==k){asked=-1e9;menu=false;more();tourFrom(share3)}}
 document.addEventListener('click',e=>{if(lead&&narrow&&e.target.closest?.('[data-give]'))document.activeElement.blur()})
 
+// Links on the page come straight here: Bob's chat with Alice, with the thing she shared ready to open.
+const scenes={
+ game:{is:m=>m.share?.game,b:'Alice is waiting in her game',s:'You’re Bob here. Press Open to join her.',
+  msgs:[{text:'I made a game for two! Come and play, I’m already in.'},{share:{kind:'web',name:'Onion Hop',port:5173,game:true}}]},
+ story:{is:m=>m.share?.article,b:'Alice shared her story',s:'You’re Bob, her editor. Press Open to read it.',
+  msgs:[{text:'This is the report that proves it. My draft is below.'},{file:'river-report.pdf'},{share:{kind:'web',name:'Draft article',port:8000,article:true}}]},
+ // Alice sends this one herself
+ file:{file:'wedding-video.mp4'}
+}
+const sentFile=()=>$('s'+lead.sent.id)
+const bigStory=[
+ {b:'Send Bob a 5 GB video',s:'Press File.',at:()=>document.querySelector(`#menu [data-file="${big}"]`),done:()=>lead.sent,start(){lead.sent=null}},
+ {b:'Straight to Bob',s:'No waiting for a cloud upload first. Bob receives it while Alice sends it.',at:sentFile,done:()=>lead.sent.sent==null},
+ {b:'Sent',s:'No storage plan, and no copy in a cloud.',at:sentFile,next:'See Bob’s side',go:()=>$('flip').click()},
+ {b:'Bob has the whole video',s:'All 5 GB came straight from Alice.',at:()=>[...document.querySelectorAll('#msgs .bub:has(.file)')].at(-1),go:()=>1}]
+window.openScene=name=>{
+ const scene=scenes[name]
+ big=''
+ unlock()
+ endTour(false)
+ if(journey)leavePairing(true)
+ closeApp(true);if(dlg)shut()
+ if(mine)flip()
+ if(on!=='on'){on='on';pct=100}
+ const bob=crew.lisa
+ if(!T.lisa){
+  later.splice(later.findIndex(([k])=>k==='lisa'),1)
+  Object.assign(bob,{since:'Today',at:++seq,msgs:[msg('',{note:'Tunnel established. Only you and Bob can read this chat.'},'')]})
+  T.lisa=bob
+ }
+ Object.assign(bob,{live:true,off:false,theirOff:false,opening:false});connected(bob)
+ if(scene.file){
+  show('lisa')
+  big=scene.file;give='';menu=true;more()
+  return tourFrom(bigStory)
+ }
+ // Last in the chat, also when something else was shared since
+ const old=shares(bob).find(scene.is)
+ if(old)bob.msgs.push(...bob.msgs.splice(bob.msgs.indexOf(old),1))
+ else bob.msgs.push(...scene.msgs.map(m=>msg('me',m,now())))
+ flip();show('alex')
+ const card=T.alex.msgs.findLast(m=>scene.is(m)&&!m.gone)
+ tourFrom([{b:scene.b,s:scene.s,at:()=>$('s'+card.id),done:()=>win},story.at(-1)])
+}
+
 // What Open opens
 const me=()=>mine?'Bob':'Alice'
 let win=null,winFrom=null
@@ -1237,14 +1299,14 @@ function openApp(t,it,kind){
  const n=it.share.name,own=ours(t,it),addr=own?`localhost:${it.share.port||{web:8080,ssh:22,tcp:5432}[kind]||8080}`:local(it),veil=document.createElement('button'),w=document.createElement('div')
  veil.className='win-veil';veil.tabIndex=-1;veil.setAttribute('aria-label','Close');w.className='win';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',n)
  const head={web:`<span class="t"><span class="url">${addr}</span></span>`,ssh:`<span class="t">Terminal</span>`,tcp:`<span class="t">Database client · ${addr}</span>`,t3:`<span class="t">T3 Code · ${n}</span>`}[kind]
- w.innerHTML=`<header><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>${head}<button data-end aria-label="Close">${ic('x',18)}</button></header>${kind=='web'?`<div class="page0" tabindex="-1">${it.share.game?game():site(n,own?me():t.name)}</div>`:kind=='t3'?thread(n):term()}<footer>${ic('tunnel',16)}<span>${own?`This is yours. ${t.own?'Your home server':t.name} sees the same`:`Runs on ${t.own?'your home server':t.name+'’s '+(narrow?'device':dev())}, through the tunnel`}</span></footer>`
+ w.innerHTML=`<header><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>${head}<button data-end aria-label="Close">${ic('x',18)}</button></header>${kind=='web'?`<div class="page0" tabindex="-1">${it.share.game?game():it.share.article?article():site(n,own?me():t.name)}</div>`:kind=='t3'?thread(n):term()}<footer>${ic('tunnel',16)}<span>${own?`This is yours. ${t.own?'Your home server':t.name} sees the same`:`Runs on ${t.own?'your home server':t.name+'’s '+(narrow?'device':dev())}, through the tunnel`}</span></footer>`
  $('frame').append(veil,w);win=[veil,w];$('app').inert=true
  w.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(b&&'end'in b.dataset)return closeApp();if(b?.dataset.pick){const on=b.getAttribute('aria-pressed')!='true';if(b.dataset.pick=='one')w.querySelectorAll('[data-pick]').forEach(x=>x.setAttribute('aria-pressed',false));b.setAttribute('aria-pressed',on);const s=w.querySelector('[data-say]');if(s)s.textContent=on?`${b.getAttribute('aria-label')} is yours. See you then!`:s.dataset.say}
   else if(e.target.closest('.term')&&!getSelection().toString())w.querySelector('input').focus({preventScroll:true})})
  veil.addEventListener('click',e=>{e.stopPropagation();closeApp()})
  w.addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Escape')return closeApp();if(e.key=='Tab'){const f=[...w.querySelectorAll('button:not(:disabled),input')],i=f.indexOf(document.activeElement),j=e.shiftKey?i-1:i+1;if(i<0||j<0||j>=f.length){e.preventDefault();f.at(e.shiftKey?-1:0).focus({preventScroll:true})}}})
  if(kind=='t3')runThread(w,n);if(kind=='ssh'||kind=='tcp')runTerm(w,kind,n,own?me():t.name,addr)
- if(it.share.game)runGame(w.querySelector('.hop'))
+ if(it.share.game)runGame(w.querySelector('.hop'),t.own?'':t.name)
  if(!narrow||kind=='web')w.querySelector(it.share.game?'.hop':kind=='web'?'[data-end]':'input').focus({preventScroll:true})
 }
 // Websites
@@ -1257,13 +1319,17 @@ function site(n,who){
  if(/movie|film/i.test(n))return`<div class="site films" style="background:#17131f;color:#f1eaf9"><h1>${n}</h1><p>212 films on your own disk</p>${cards([['🧅','The Onion','1 h 52','linear-gradient(#7a48b8,#2b1747)'],['🚀','Slow Rocket','2 h 04','linear-gradient(#274b8f,#0c1836)'],['🦊','Fox at Night','1 h 38','linear-gradient(#f08a3c,#5b1f24)'],['🐼','Bamboo','1 h 21','linear-gradient(#4aa58c,#12392f)'],['🌊','The Long Swim','1 h 47','linear-gradient(#49b3d8,#12395c)'],['🕰️','One Minute','1 h 01','linear-gradient(#c9a35a,#4a3216)']])}</div>`
  if(/price/i.test(n))return`<div class="site" style="background:#f4f1ea;color:#2c2a22"><h1>${n}</h1><p>From 1 January</p><table class="prices">${[['Coffee','2.80'],['Tea','2.50'],['Cake of the day','4.20'],['Lunch','11.50'],['Dinner for two','46.00']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></div>`
  return`<div class="site" style="background:linear-gradient(135deg,#e9defa,#d5f3ef);color:#2a1d42"><h1>${n}</h1><p>Hello from ${who}! This page has no public address.</p></div>`}
-// The game Alice built: hop over the firewalls. Both play the same one, so the scores are shared too
-const best={Alice:8,Bob:0}
-const game=()=>`<button class="hop" aria-label="Onion Hop. Press space to jump"><canvas aria-hidden="true"></canvas><span class="hop-top"><span data-best></span><b data-score></b></span><span class="hop-say" role="status"></span></button>`
-function runGame(b){
- const cv=b.querySelector('canvas'),c=cv.getContext('2d'),say=b.querySelector('.hop-say'),R=15,X=70,me0=me()
- let W,H,G,k,state='ready',y=0,v=0,far=0,score=0,walls=[],next=0,want=0,last=0,ended=0,touched=false
- const head=()=>{b.querySelector('[data-best]').textContent=`Best: Alice ${best.Alice} · Bob ${best.Bob||'–'}`;b.querySelector('[data-score]').textContent=score}
+// The draft Alice shares with her editor
+const article=()=>`<article class="press"><p class="draft">Draft · not published</p><h1>The river turned orange. The factory knew.</h1><p class="by">By Alice</p><svg viewBox="0 0 640 220" role="img" aria-label="A factory beside an orange river"><rect width="640" height="220" fill="#d9e3e6"/><path d="M0 128Q160 92 330 122T640 108V220H0z" fill="#8fa58d"/><path d="M392 118V66h34v20l34-20v20l34-20v52z" fill="#4d5460"/><path d="M404 66V28h12v38M466 66V38h11v28" fill="#4d5460"/><path d="M410 24q10-16 26-10t30-6M471 34q12-14 28-8" fill="none" stroke="#aab3b8" stroke-width="9" stroke-linecap="round"/><path d="M452 118q-60 22-150 30T120 220H400Q380 176 470 150t24-32z" fill="#dd7a35"/><path d="M330 160q50-4 90-16M250 192q60-4 110-16" fill="none" stroke="#f3b27a" stroke-width="4" stroke-linecap="round"/></svg><p>Managers were warned about the leak three months before anyone told the town, an internal report shows.</p><p>The report lists eleven tests. Nine of them were over the limit. The last page says: “Do not share outside the company.”</p></article>`
+// The game Alice built. Two people play it at the same time, each in their own window of the same round.
+// The visitor is one of them, the demo plays the other. Their wins stay while the demo is open.
+const wins={}
+const looks={Alice:['#c3a1f0','#8a5fd0','#78e1bf'],Bob:['#5fd0bb','#2c8f7d','#d9f27c']}
+const game=()=>`<button class="hop" aria-label="Onion Hop. Press space to jump"><canvas aria-hidden="true"></canvas><span class="hop-top"><span data-wins></span><b data-score></b></span><span class="hop-say" role="status"></span></button>`
+function runGame(b,pal){
+ const cv=b.querySelector('canvas'),c=cv.getContext('2d'),say=b.querySelector('.hop-say'),R=15,X=62,PX=118,me0=me(),duo=pal?[me0,pal].sort():[]
+ let W,H,G,k,state='ready',y=0,v=0,far=0,score=0,walls=[],next=0,want=0,last=0,ended=0,touched=false,p={y:0,v:0,x:PX,score:0,stop:0,out:false}
+ const head=()=>{b.querySelector('[data-wins]').innerHTML=pal?`<i></i>${duo.map(n=>`${n} ${wins[n]||0}`).join(' · ')}`:'';b.querySelector('[data-score]').textContent=score}
  const words=(a,s,go)=>{say.innerHTML=`<b>${a}</b><span>${s}</span><i>${go}</i>`;say.hidden=false}
  const press=narrow?'Tap to jump':'Click or press space to jump'
  function fit(){
@@ -1279,19 +1345,28 @@ function runGame(b){
   c.fillStyle='#3d2d5c';for(let i=0;i<W/46+2;i++)c.fillRect(i*46-far%46,G+17,22,3)
   walls.forEach(w=>{for(let r=0;r*12<w.h;r++){const top=G-w.h+r*12;c.fillStyle='#e76624';c.fillRect(w.x,top,w.w,11);c.fillStyle='#8f3510';c.fillRect(w.x+(r%2?w.w*.3:w.w*.65),top,2,11)}
    c.fillStyle='#ffc46b';for(let i=0;i<3;i++){const fx=w.x+(i+.5)*w.w/3,fh=8+4*Math.sin(far/14+i*2);c.beginPath();c.moveTo(fx-w.w/6,G-w.h);c.quadraticCurveTo(fx-3,G-w.h-fh*.5,fx,G-w.h-fh);c.quadraticCurveTo(fx+3,G-w.h-fh*.5,fx+w.w/6,G-w.h);c.fill()}})
-  // The onion
-  c.save();c.translate(X,G-R-y);c.rotate(state=='over'?-.5:Math.max(-.3,Math.min(.3,-v/1500)))
-  c.strokeStyle='#78e1bf';c.lineWidth=3.5;c.lineCap='round';c.beginPath();c.moveTo(0,-R);c.quadraticCurveTo(-1,-R-8,-7,-R-11);c.moveTo(0,-R);c.quadraticCurveTo(1,-R-9,6,-R-13);c.stroke()
-  c.fillStyle='#c3a1f0';c.beginPath();c.moveTo(0,-R-4);c.bezierCurveTo(5,-R+3,R+3,-8,R+2,3);c.bezierCurveTo(R+1,R-1,7,R,0,R);c.bezierCurveTo(-7,R,-R-1,R-1,-R-2,3);c.bezierCurveTo(-R-3,-8,-5,-R+3,0,-R-4);c.fill()
-  c.strokeStyle='#8a5fd0';c.lineWidth=1.8;[-9,-3].forEach(o=>{c.beginPath();c.moveTo(-1,-R+1);c.quadraticCurveTo(o*1.5,0,o*.5,R-2);c.stroke()})
+  if(pal)onion(p.x,p.y,p.v,p.out,pal,pal)
+  onion(X,y,v,state=='over',me0,pal?'You':'')
+ }
+ function onion(x,y,v,hit,who,name){
+  const[skin,line,leaf]=looks[who]||['#f0b27a','#b3733a','#78e1bf']
+  if(name){c.font='700 11px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#fff';c.fillText(name,x,G-R-y-R-19)}
+  c.save();c.translate(x,G-R-y);c.rotate(hit?-.5:Math.max(-.3,Math.min(.3,-v/1500)))
+  c.strokeStyle=leaf;c.lineWidth=3.5;c.lineCap='round';c.beginPath();c.moveTo(0,-R);c.quadraticCurveTo(-1,-R-8,-7,-R-11);c.moveTo(0,-R);c.quadraticCurveTo(1,-R-9,6,-R-13);c.stroke()
+  c.fillStyle=skin;c.beginPath();c.moveTo(0,-R-4);c.bezierCurveTo(5,-R+3,R+3,-8,R+2,3);c.bezierCurveTo(R+1,R-1,7,R,0,R);c.bezierCurveTo(-7,R,-R-1,R-1,-R-2,3);c.bezierCurveTo(-R-3,-8,-5,-R+3,0,-R-4);c.fill()
+  c.strokeStyle=line;c.lineWidth=1.8;[-9,-3].forEach(o=>{c.beginPath();c.moveTo(-1,-R+1);c.quadraticCurveTo(o*1.5,0,o*.5,R-2);c.stroke()})
   c.fillStyle='#1d1528';[4,11].forEach(o=>{c.beginPath();c.arc(o,1,2.1,0,7);c.fill()});c.restore()
  }
- function begin(){state='play';y=v=score=0;walls=[];next=W*.85;want=0;last=performance.now();say.hidden=true;head();requestAnimationFrame(frame)}
+ function begin(){state='play';y=v=score=0;walls=[];next=W*.85;want=0;p={y:0,v:0,x:PX,score:0,stop:5+Math.floor(Math.random()*7),out:!pal};last=performance.now();say.hidden=true;head();requestAnimationFrame(frame)}
  function jump(){if(state=='play')want=performance.now()+130;else if(performance.now()-ended>450)begin()}
  function crash(){
-  state='over';ended=performance.now();const mark=best[me0],other=me0=='Bob'?'Alice':'Bob',won=score>mark&&score>best[other]
-  best[me0]=Math.max(mark,score);head()
-  words(won?me0=='Bob'&&mark<=best.Alice?'You beat Alice!':`New best: ${score}!`:`${score} firewall${score==1?'':'s'}`,won?'Both of you see the new score.':`The score to beat is ${Math.max(best.Alice,best.Bob)}.`,narrow?'Tap to play again':'Click or press space to play again')
+  state='over';ended=performance.now()
+  const alone=`${score} firewall${score==1?'':'s'}`,again=narrow?'Tap to play again':'Click or press space to play again'
+  if(!pal)return words(alone,'How far can you get?',again)
+  // The one who lasts longer wins. Still running counts as longer.
+  const won=p.out&&score>p.score,lost=!p.out||score<p.score
+  if(won||lost)wins[won?me0:pal]=(wins[won?me0:pal]||0)+1
+  head();words(won?`You beat ${pal}!`:lost?`${pal} wins this one`:'It’s a tie!',won?`${pal} got ${p.score}, you got ${score}.`:lost?`You got ${score}. Ask for a rematch.`:`You both got ${score}.`,narrow?'Tap for a rematch':'Click or press space for a rematch')
  }
  function frame(now){
   if(!b.isConnected||state!='play')return
@@ -1300,6 +1375,14 @@ function runGame(b){
   v-=1560*dt;y+=v*dt;if(y<=0){y=0;v=Math.max(0,v)}
   next-=pace*dt;if(next<W*.1){const w=18+Math.random()*12;walls.push({x:W+10,w,h:24+12*Math.floor(Math.random()*3)});next=W*.1+pace*(1+Math.random()*.75)}
   walls.forEach(w=>{w.x-=pace*dt;if(!w.done&&w.x+w.w<X-R){w.done=true;score++;head()}});walls=walls.filter(w=>w.x>-50)
+  if(!p.out){
+   // The friend jumps in time, until the wall where they slip
+   const near=walls.find(w=>w.x+w.w>p.x-R)
+   if(near&&p.y<=0&&p.score<p.stop&&near.x-(p.x+R)<pace*.17)p.v=535
+   p.v-=1560*dt;p.y+=p.v*dt;if(p.y<=0){p.y=0;p.v=Math.max(0,p.v)}
+   walls.forEach(w=>{if(!w.theirs&&w.x+w.w<p.x-R){w.theirs=true;p.score++}})
+   if(walls.some(w=>w.x<p.x+R-5&&w.x+w.w>p.x-R+5&&p.y<w.h-4)){p.out=true;p.y=0}
+  }else if(pal)p.x-=pace*dt
   // A little forgiving at the corners
   if(walls.some(w=>w.x<X+R-5&&w.x+w.w>X-R+5&&y<w.h-4))crash()
   paint();requestAnimationFrame(frame)
@@ -1308,7 +1391,7 @@ function runGame(b){
  b.addEventListener('click',()=>{if(!touched)jump();touched=false})
  b.addEventListener('keydown',e=>{if(!/^( |ArrowUp|Enter)$/.test(e.key))return;e.preventDefault();if(!e.repeat)jump()})
  b.addEventListener('keyup',e=>{if(e.key==' ')e.preventDefault()})
- head();words('Onion Hop',me0=='Bob'?`Hop over the firewalls. Alice got ${best.Alice}.`:'Hop over the firewalls.',press);new ResizeObserver(fit).observe(b)
+ head();words(pal?`${pal} is in the game`:'Onion Hop',pal?'Hop over the firewalls together. The last one standing wins.':'Hop over the firewalls.',press);new ResizeObserver(fit).observe(b)
 }
 // T3 Code: both sides see the same thread, also what a visitor writes here
 const talks={'Nightly backup':[['Alice','Back up my photos every night at three'],['','Done. The job runs at 03:00 and keeps the last seven days.'],['Alice','Did it work last night?'],['','Yes, it copied 2.4 GB in six minutes, without errors.']],'Kitchen planner':[['Alice','Plan a kitchen of 4 by 3 metres with an island'],['','Here is a first plan: the sink under the window, the oven in the corner and an island of 120 cm in the middle.'],['Bob','The island is 20 cm too wide'],['','Fixed. The island is 100 cm now, so there is more room to walk around it.']],'Garden plan':[['Alice','Plan a small garden with herbs and a bench'],['','The herbs go by the kitchen door, and the bench gets the evening sun. Shall I add a path?']],'Menu texts':[['Carol','Write short texts for the new lunch menu'],['','Done, five dishes with one line each. The soup now says: “Slow onions, quick lunch.”']]}

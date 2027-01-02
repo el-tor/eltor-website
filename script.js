@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupDownloadLinks();
     setupLinkedDetails();
     setupSpeedTest();
+    setupDemoLinks();
     initNavToggle();
     document.getElementById('current-year').textContent = new Date().getFullYear();
 });
@@ -134,6 +135,25 @@ function initCopyButtons() {
             }, 2000);
         });
     });
+}
+
+/**
+ * These links open a chat in the demo with something to open. Without scripts they just go to the demo.
+ */
+function setupDemoLinks() {
+    const demo = document.querySelector('.demo');
+    document.querySelectorAll('[data-demo-scene]').forEach(link => link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        const open = () => demo.contentWindow.openScene?.(link.dataset.demoScene);
+        if (demo.contentWindow.openScene) open();
+        else {
+            demo.addEventListener('load', open, { once: true });
+            demo.loading = 'eager';
+        }
+        const header = document.querySelector('.header').offsetHeight;
+        scrollTo({ top: demo.getBoundingClientRect().top + scrollY - header - 8 });
+    }));
 }
 
 /**

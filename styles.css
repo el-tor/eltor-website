@@ -447,7 +447,7 @@ h3 {
     stroke: var(--teal-3);
 }
 
-.block-https svg,
+.block-article svg,
 .block-chat svg {
     stroke: var(--pink);
 }
@@ -455,7 +455,7 @@ h3 {
 .block-chat { --tilt: -7deg; }
 .block-files { --tilt: 8deg; }
 .block-tcp { --tilt: -9deg; }
-.block-https { --tilt: 7deg; }
+.block-article { --tilt: 7deg; }
 .block-ssh { --tilt: -8deg; }
 .block-web { --tilt: 9deg; }
 .block-t3 { --tilt: -6deg; }
@@ -1116,7 +1116,7 @@ details p {
 }
 
 .tiles li {
-    flex: 1 1 0;
+    flex: 0 0 calc((100% - 3rem) / 4);
     text-wrap: balance;
 }
 
@@ -1145,8 +1145,35 @@ details p {
     color: var(--mint);
 }
 
-.game-note {
+.uses {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
     margin-top: var(--content-gap);
+}
+
+.uses .callout {
+    flex-direction: column;
+    max-width: none;
+    margin: 0;
+    text-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+    .uses {
+        grid-template-columns: minmax(0, 42rem);
+        justify-content: center;
+    }
+
+    .uses .callout {
+        text-wrap: balance;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+    .uses .callout {
+        flex-direction: row;
+    }
 }
 
 .tile svg:not(.t3-mark) {
@@ -1586,10 +1613,6 @@ details p {
 
     .step:not(:last-child)::after {
         display: none;
-    }
-
-    .tiles li {
-        flex: 0 0 calc((100% - 2rem) / 3);
     }
 }
 
