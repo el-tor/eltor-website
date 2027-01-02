@@ -428,6 +428,7 @@ h3 {
     font-size: calc(var(--size) * 0.16);
     font-weight: 700;
     line-height: 1;
+    white-space: nowrap;
     transform: rotate(var(--tilt));
 }
 
@@ -441,6 +442,7 @@ h3 {
 }
 
 .block-web svg,
+.block-game svg,
 .block-tcp svg {
     stroke: var(--teal-3);
 }
@@ -457,6 +459,7 @@ h3 {
 .block-ssh { --tilt: -8deg; }
 .block-web { --tilt: 9deg; }
 .block-t3 { --tilt: -6deg; }
+.block-game { --tilt: 8deg; }
 
 /* drawTunnel positions the still frame before the animation starts. */
 .blocks .block:not(.in-tunnel) {
@@ -1142,7 +1145,7 @@ details p {
     color: var(--mint);
 }
 
-.file-note {
+.game-note {
     margin-top: var(--content-gap);
 }
 
@@ -1636,7 +1639,7 @@ details p {
     }
 
     .block {
-        --size: 11.5cqw;
+        --size: 10.5cqw;
         font-size: calc(var(--size) * 0.205);
     }
 }
@@ -1699,10 +1702,6 @@ details p {
 
     .tiles li {
         flex-basis: calc((100% - 1rem) / 2);
-    }
-
-    .tiles li:last-child {
-        flex-basis: 100%;
     }
 
     .tiles b {

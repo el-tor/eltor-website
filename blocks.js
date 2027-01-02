@@ -1,5 +1,5 @@
 // Blocks leave the tunnel, bounce past the downloads and demo, then fade out.
-// All seven drop again in the last section. On phones they stay in the tunnel.
+// They all drop again in the last section. On phones they stay in the tunnel.
 // Physics: Matter.js. With reduced motion the blocks just stay in the hero.
 (() => {
     const originals = [...document.querySelectorAll('.hero .block')];

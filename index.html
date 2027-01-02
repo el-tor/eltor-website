@@ -21,17 +21,17 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/svg+xml" href="assets/onion-tunnels-icon.svg?v=1" />
-    <link rel="stylesheet" href="styles.css?v=video-frame-1" />
+    <link rel="stylesheet" href="styles.css?v=game-3" />
 
     <!-- D3.js and TopoJSON draw the map behind the hero -->
     <script defer src="https://d3js.org/d3.v7.min.js"></script>
     <script defer src="https://unpkg.com/topojson@3"></script>
     <script defer src="map-background.js"></script>
-    <script defer src="script.js?v=tunnel-seven-1"></script>
+    <script defer src="script.js?v=game-1"></script>
 
     <!-- Falling service blocks -->
     <script defer src="matter-0.20.0.js"></script>
-    <script defer src="blocks.js?v=demo-fade-2"></script>
+    <script defer src="blocks.js?v=game-1"></script>
   </head>
   <body>
     <!-- Icons and wordmarks -->
@@ -123,7 +123,7 @@
 
           <div class="hero-shots">
             <svg class="tunnel" viewBox="0 0 1280 456" role="img" aria-labelledby="tunnel-title">
-              <title id="tunnel-title">Alice shares files, HTTP services, AI threads, SSH, websites, TCP ports and chats with Bob through a private onion tunnel.</title>
+              <title id="tunnel-title">Alice shares files, HTTP services, games, AI threads, SSH, websites, TCP ports and chats with Bob through a private onion tunnel.</title>
               <defs>
                 <path id="tunnel-path" d="M115 210A168 168 0 0 0 283 378H997A168 168 0 0 0 1165 210" />
                 <!-- Studio laptops, also used in the pairing illustration. -->
@@ -208,6 +208,7 @@
             <div class="blocks" aria-hidden="true">
               <span class="block block-files"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5" /></svg>Files</span>
               <span class="block block-https"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2" /></svg>HTTP</span>
+              <span class="block block-game"><svg viewBox="0 0 24 24"><path d="M7.5 7h9a5 5 0 0 1 4.9 4l.9 4.5a2.6 2.6 0 0 1-4.5 2.2L15.5 15h-7l-2.3 2.7a2.6 2.6 0 0 1-4.5-2.2l.9-4.5a5 5 0 0 1 4.9-4z" /><path d="M8 9.5v3M6.5 11h3M15 11h.01M17.5 11h.01" /></svg>Game</span>
               <span class="block block-t3"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>AI thread</span>
               <span class="block block-ssh"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M13 15h4" /></svg>SSH</span>
               <span class="block block-web"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" /></svg>Website</span>
@@ -249,7 +250,7 @@
             End to End Encrypted. Onion Routed.
           </p>
           <h2 class="huge"><span>Try it out.</span> <span>Right here.</span></h2>
-          <iframe class="demo" src="demo.html?v=tour-intro-2" title="Demo of the Onion Tunnels app: pair a home server, then share something with Bob and open it on his side" loading="lazy"></iframe>
+          <iframe class="demo" src="demo.html?v=share-all-2" title="Demo of the Onion Tunnels app: pair a home server, then share something with Bob and open it on his side" loading="lazy"></iframe>
         </div>
       </section>
 
@@ -271,6 +272,11 @@
               <span>Preview a local site</span>
             </li>
             <li>
+              <span class="tile"><svg viewBox="0 0 24 24"><path d="M7.5 7h9a5 5 0 0 1 4.9 4l.9 4.5a2.6 2.6 0 0 1-4.5 2.2L15.5 15h-7l-2.3 2.7a2.6 2.6 0 0 1-4.5-2.2l.9-4.5a5 5 0 0 1 4.9-4z" /><path d="M8 9.5v3M6.5 11h3M15 11h.01M17.5 11h.01" /></svg></span>
+              <b>Game</b>
+              <span>Play what you built</span>
+            </li>
+            <li>
               <span class="tile"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M13 15h4" /></svg></span>
               <b>SSH</b>
               <span>Open a remote shell</span>
@@ -286,6 +292,13 @@
               <span>Send a message or file</span>
             </li>
           </ul>
+          <div class="callout game-note" role="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7h9a5 5 0 0 1 4.9 4l.9 4.5a2.6 2.6 0 0 1-4.5 2.2L15.5 15h-7l-2.3 2.7a2.6 2.6 0 0 1-4.5-2.2l.9-4.5a5 5 0 0 1 4.9-4z" /><path d="M8 9.5v3M6.5 11h3M15 11h.01M17.5 11h.01" /></svg>
+            <div>
+              <strong>Vibe coded a game? Let a friend play it.</strong>
+              <p>It runs on your computer and opens on theirs. Nothing to deploy. <a href="#try">Try it in the demo</a></p>
+            </div>
+          </div>
           <div class="callout file-note" role="note">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
