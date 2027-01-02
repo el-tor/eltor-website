@@ -1,14 +1,11 @@
-// The service blocks. They travel through the tunnel in the hero and drop as the visitor
-// scrolls: over the downloads and demo, then past the feature tiles
-// and down to "Connect services". Scrolling back to the top returns
-// them to the tunnel. A second set drops into the last section. A mouse can throw them
-// around. On a phone nothing falls: there the blocks only travel through the tunnel.
+// Blocks leave the tunnel, bounce past the downloads and demo, then fade out.
+// All seven drop again in the last section. On phones they stay in the tunnel.
 // Physics: Matter.js. With reduced motion the blocks just stay in the hero.
 (() => {
     const originals = [...document.querySelectorAll('.hero .block')];
     if (!window.Matter || !originals.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const { Bodies, Body, Composite, Constraint, Engine, Events, Query } = Matter;
+    const { Bodies, Body, Composite, Constraint, Engine, Query } = Matter;
     const RESTITUTION = 0.3, FRICTION = 0.6;
     const STEP = 1000 / 120;
     const phone = matchMedia('(max-width: 640px), (max-height: 480px)');
@@ -18,6 +15,11 @@
     const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
     const pageTop = el => el.getBoundingClientRect().top + scrollY;
     const pageBottom = el => el.getBoundingClientRect().bottom + scrollY;
+
+    function fade(progress) {
+        const t = Math.max(0, Math.min(1, progress));
+        return t * t * (3 - 2 * t);
+    }
 
     const layer = document.createElement('div');
     layer.className = 'block-layer';
@@ -44,7 +46,7 @@
                 const spare = (cell.height - font.fontBoundingBoxAscent - font.fontBoundingBoxDescent) / 2;
                 const baseline = cell.top + spare + font.fontBoundingBoxAscent;
                 boxes.push({
-                    left: cell.left - gap, width: cell.width + gap * 2, baseline: baseline + scrollY,
+                    left: cell.left - gap, width: cell.width + gap * 2,
                     top: baseline - ink.actualBoundingBoxAscent - gap,
                     height: ink.actualBoundingBoxAscent + ink.actualBoundingBoxDescent + gap * 2,
                 });
@@ -57,42 +59,28 @@
         box.left + box.width / 2, box.top + scrollY + box.height / 2, box.width, box.height,
         { isStatic: true, friction: 0.5, chamfer: radius ? { radius } : null, collisionFilter: { category } });
 
-    /**
-     * One playground with its own blocks.
-     * scene.things()       page elements the blocks bump into, as { letters, boxes, tiles, ledges? }
-     * scene.floor(old)     where the ground is now, in page pixels
-     * scene.place(i)       where block i starts
-     * scene.steer(block, engine)   true when the scene moves the block itself
-     * scene.busy()         true while the scene keeps its blocks moving
-     * scene.lane(part)     where across the page a block should drift while it falls
-     */
+    // Each scene measures its own surfaces and steers its blocks. When it
+    // releases a block, gravity and the collisions with those surfaces take over.
     function playground(scene) {
         const engine = Engine.create({ gravity: { x: 0, y: 2.1 }, positionIterations: 8 });
         const world = engine.world;
-        let blocks = [], things = [], tiles = [], ground, floorY = 0, width = 0;
+        let blocks = [], things = [], floorY, width;
         let grab = null, frame = 0, last = 0, stirred = 0, moved = 0, seen = [];
 
         function build() {
             const old = blocks;
             Composite.clear(world, false);
             grab = null;
-            for (const { el } of tiles) el.style.rotate = '';
             width = document.documentElement.clientWidth;
-
-            const found = scene.things();
-            tiles = found.tiles.map(el => {
-                const body = solid(el.getBoundingClientRect());
-                return { el, body, x: body.position.x, half: el.offsetWidth / 2, lean: 0, speed: 0 };
-            });
-            things = [
-                ...found.letters.map(box => solid(box)),
-                ...found.boxes.map(el => solid(el.getBoundingClientRect())),
-                ...tiles.map(tile => tile.body),
-            ];
-
-            floorY = scene.floor(old.length ? floorY : 0);
-            ground = Bodies.rectangle(width / 2, floorY + 500, width * 3, 1000,
-                { isStatic: true, friction: 0.7, collisionFilter: { category: EDGE } });
+            const surfaces = scene.measure();
+            things = surfaces.things;
+            // Keep the final pile on its floor if an accordion above it opens.
+            const shift = floorY == null ? 0 : surfaces.floor - floorY;
+            floorY = surfaces.floor;
+            if (floorY != null) {
+                Composite.add(world, Bodies.rectangle(width / 2, floorY + 500, width * 3, 1000,
+                    { isStatic: true, friction: 0.7, collisionFilter: { category: EDGE } }));
+            }
             const tall = document.body.offsetHeight;
             const side = x => Bodies.rectangle(x, tall / 2, 400, tall * 3, { isStatic: true, collisionFilter: { category: EDGE } });
 
@@ -100,24 +88,25 @@
                 const size = original.offsetWidth;
                 const start = scene.place(i, original, size, width);
                 const before = old[i]?.body;
-                const body = Bodies.rectangle(
-                    Math.min(before?.position.x ?? start.x, width - size / 2), before?.position.y ?? start.y, size, size, {
-                        chamfer: { radius: size * 0.24 }, angle: before?.angle ?? start.angle,
-                        restitution: RESTITUTION, friction: FRICTION, frictionStatic: 0.8, frictionAir: 0.01, density: 0.002,
-                        collisionFilter: { category: BLOCK, mask: BLOCK | EDGE },
-                    });
+                const x = Math.min(before?.position.x ?? start.x, width - size / 2);
+                const y = before ? before.position.y + shift : start.y;
+                const body = Bodies.rectangle(x, y, size, size, {
+                    chamfer: { radius: size * 0.24 }, angle: before?.angle ?? start.angle,
+                    restitution: RESTITUTION, friction: FRICTION, frictionStatic: 0.8, frictionAir: 0.01, density: 0.002,
+                    collisionFilter: { category: BLOCK, mask: BLOCK | EDGE },
+                });
                 if (before) {
                     Body.setVelocity(body, before.velocity);
                     Body.setAngularVelocity(body, before.angularVelocity);
+                    if (before.isStatic) Body.setStatic(body, true);
                 }
                 const el = old[i]?.el ?? loosen(original, i);
                 el.style.width = el.style.height = `${size}px`;
                 el.style.fontSize = getComputedStyle(original).fontSize;
-                return { el, body, size, home: start, slide: 0, pushes: 0, scale: old[i]?.scale ?? 1, free: old[i]?.free ?? false };
+                return { el, body, size, home: start, scale: old[i]?.scale ?? 1, free: old[i]?.free ?? false };
             });
-            const order = [...blocks].sort((a, b) => a.home.x - b.home.x);
-            order.forEach((block, i) => { block.lane = scene.lane((i + 0.5) / order.length); });
-            Composite.add(world, [ground, side(-200), side(width + 200), ...things, ...(found.ledges ?? []), ...blocks.map(block => block.body)]);
+            Composite.add(world, [side(-200), side(width + 200), ...things, ...blocks.map(block => block.body)]);
+            scene.update(blocks);
         }
 
         function loosen(original, i) {
@@ -155,51 +144,24 @@
         }
 
         function fall(block) {
-            const { body, size } = block;
-            const { x, y } = body.position;
+            const { body, home } = block;
+            const { x } = body.position;
             // A light wind spreads the blocks out, so they do not all land in one heap.
-            if (body.speed > 1) body.force.x += body.mass * 0.0005 * clamp((block.lane - x) / 150, 1);
-            // Left behind above the screen: drop straight through to catch up.
-            const late = y < scrollY - size && y < scene.hurryAbove();
-            const hits = late ? [] : Query.collides(body, things);
+            if (body.speed > 1) body.force.x += body.mass * 0.0005 * clamp((home.lane - x) / 150, 1);
+            const hits = Query.collides(body, things);
             // A block that starts inside something first has to get out of it.
             const solidNow = body.collisionFilter.mask & THING;
-            body.collisionFilter.mask = BLOCK | EDGE | (!late && (solidNow || !hits.length) ? THING : 0);
+            body.collisionFilter.mask = BLOCK | EDGE | (solidNow || !hits.length ? THING : 0);
 
-            if (body.speed > 6) block.pushes = 0; // a new fall
-            if (!solidNow || !hits.length) block.slide = 0;
-            // Came to rest on something: slide off its nearer side, or give up and stay.
-            else if (body.speed < 1.5 && block.pushes < 24) {
-                block.pushes++;
-                const thing = hits[0].bodyA === body ? hits[0].bodyB : hits[0].bodyA;
-                block.slide ||= x < thing.position.x ? -1 : 1;
-                Body.setVelocity(body, { x: block.slide * 3, y: body.velocity.y });
+            // Roll outwards across the heading to avoid catching between letters.
+            if (solidNow && hits.length && body.speed < 3) {
+                const side = Math.sign(x - width / 2) || 1;
+                Body.setVelocity(body, { x: side * 4, y: body.velocity.y });
             }
-            // In the air, turn slowly back towards upright.
             if (body.speed > 2) {
                 const turn = Math.atan2(Math.sin(body.angle), Math.cos(body.angle));
-                Body.setAngularVelocity(body, body.angularVelocity * 0.995 - turn * 0.001);
+                Body.setAngularVelocity(body, body.angularVelocity * 0.94 - turn * 0.006);
             }
-        }
-
-        // A hit makes a tile rock on its foot.
-        Events.on(engine, 'collisionStart', ({ pairs }) => {
-            for (const { bodyA, bodyB } of pairs) {
-                const tile = tiles.find(({ body }) => body === bodyA || body === bodyB);
-                const block = tile && blocks.find(({ body }) => body === bodyA || body === bodyB);
-                if (!block || block.body.speed < 2) continue;
-                const side = clamp((block.body.position.x - tile.x) / tile.half, 1);
-                tile.speed += side * Math.min(block.body.speed, 22) / 22 * (block.size / 110) * 2.4;
-            }
-        });
-
-        function rock(tile) {
-            if (!tile.lean && !tile.speed) return;
-            const seconds = STEP / 1000;
-            tile.speed += (-tile.lean * 130 - tile.speed * 12) * seconds;
-            tile.lean = clamp(tile.lean + tile.speed * seconds, 0.12);
-            if (Math.abs(tile.lean) < 0.0005 && Math.abs(tile.speed) < 0.005) tile.lean = tile.speed = 0;
-            Body.setAngle(tile.body, tile.lean);
         }
 
         function step() {
@@ -210,24 +172,20 @@
                 } else if (!scene.steer(block, engine)) fall(block);
                 if (block.free) block.scale += (1 - block.scale) * 0.08;
             }
-            tiles.forEach(rock);
             Engine.update(engine, STEP);
         }
 
         function draw() {
             for (const { el, body, size, scale } of blocks) {
                 el.style.transform = `translate3d(${body.position.x - size / 2}px, ${body.position.y - size / 2}px, 0) rotate(${body.angle}rad) scale(${scale})`;
-                if (scene.opacity) {
-                    const opacity = grab?.bodyB === body ? 1 : scene.opacity(body.position, size);
-                    el.style.opacity = opacity;
-                    el.style.visibility = opacity === 0 ? 'hidden' : '';
-                }
+                const opacity = scene.opacity(body, size);
+                el.style.opacity = opacity;
+                el.style.visibility = opacity === 0 ? 'hidden' : '';
             }
-            for (const { el, lean } of tiles) el.style.rotate = lean ? `${lean}rad` : '';
         }
 
         function somethingMoves() {
-            if (grab || tiles.some(tile => tile.lean || tile.speed)) return true;
+            if (grab) return true;
             const now = blocks.map(({ body }) => [body.position.x, body.position.y, body.angle * 60]);
             const changed = now.some((spot, i) => !seen[i] || spot.some((value, k) => Math.abs(value - seen[i][k]) > 1.5));
             if (changed) seen = now;
@@ -235,8 +193,6 @@
         }
 
         function tick(now) {
-            floorY = scene.floor(floorY);
-            Body.setPosition(ground, { x: width / 2, y: floorY + 500 });
             const until = now - STEP;
             last = Math.max(last, now - 34); // after a slow frame, go on instead of racing
             for (; last <= until; last += STEP) step();
@@ -259,18 +215,21 @@
         step();
         draw();
         wake();
-        return { build, wake };
+        // Scrolling through the middle of the page can leave both engines idle.
+        function onScroll() {
+            if (scene.update(blocks)) wake();
+        }
+        return { build, wake, onScroll };
     }
 
-    // First playground: from the hero to the headline after the tiles.
+    // First playground: from the tunnel to the bottom of the demo.
     function heroScene(demo) {
-        const intro = $('#try h2'), big = $('#services h2'), landing = $('#get h2');
+        const intro = $('#try h2');
         const path = $('#tunnel-path'), TRIP = 32000; // milliseconds per rotation
-        let ledges, rim, downloadY, introY, drift, servicesY;
-        let atIntro = true;
-        let thingsEnd = 0, landingY = 0, left = 0, right = 0, track = [], captions = [];
+        let ledges, rim, downloadY, introY, drift, demoEnd, sectionEnd;
+        let atIntro = true, track = [];
         // On smaller screens keep the blocks in the tunnel until it reaches the header.
-        let stacked = false, letGo = 24;
+        let letGo = 24;
         const top = () => phone.matches || scrollY < letGo;
         const inView = el => pageBottom(el) > scrollY && pageTop(el) < scrollY + innerHeight;
         // A half-space at each end keeps even the first and last service clear of the laptops.
@@ -279,14 +238,9 @@
             return (0.5 + (i + 0.5 + n * time / TRIP) % n) / (n + 1);
         };
 
-        function measure() {
-            // Cache page coordinates here, so animation frames never have to measure the text.
-            captions = all('#services .section-label, #get h2, #get .lead, .alternatives, .tiles b, .tiles b + span, .file-note').map(el => {
-                const { left, right, top, bottom } = el.getBoundingClientRect();
-                return { left, right, top: top + scrollY, bottom: bottom + scrollY };
-            });
+        function measureTrack() {
             const view = $('.tunnel').getScreenCTM(), length = path.getTotalLength();
-            stacked = pageTop($('.tunnel')) > pageTop($('.hero-text')) + 40;
+            const stacked = pageTop($('.tunnel')) > pageTop($('.hero-text')) + 40;
             letGo = stacked ? Math.max(24, pageTop($('.tunnel')) - 90) : 24;
             track = Array.from({ length: 201 }, (_, i) => {
                 const spot = path.getPointAtLength(length * i / 200).matrixTransform(view);
@@ -303,7 +257,8 @@
             const title = letters(intro, 2);
             downloadY = pageTop($('.get-buttons'));
             introY = pageTop(intro);
-            servicesY = pageTop($('#services'));
+            demoEnd = pageBottom(demo);
+            sectionEnd = pageBottom($('#try'));
             // On small screens the downloads can extend past both ends of the title.
             const overhang = title[0].left - $('.get-buttons .button').getBoundingClientRect().left;
             drift = 3 + Math.max(0, overhang) / 14;
@@ -355,39 +310,21 @@
         }
 
         return {
-            // Fade before even the corner of a rotating block reaches a logo or caption.
-            opacity({ x, y }, size) {
-                if (y < captions[0].top - size - 28) return 1;
-                let distance = Infinity;
-                for (const box of captions) {
-                    distance = Math.min(distance, Math.max(box.left - x, x - box.right, box.top - y, y - box.bottom));
-                }
-                return Math.max(0, Math.min(1, (distance - size * Math.SQRT1_2) / 28));
-            },
-            things() {
-                measure();
+            measure() {
+                measureTrack();
                 measureLedges();
-                // Leave breathing room between the moving blocks and the headline ink.
-                const gap = 16;
-                const target = letters(landing, gap);
-                landingY = Math.max(...target.map(letter => letter.baseline));
-                left = Math.min(...target.map(letter => letter.left));
-                right = Math.max(...target.map(letter => letter.left + letter.width));
-                thingsEnd = pageBottom(big);
-                return {
-                    ledges,
-                    letters: [...letters($('h1')), ...letters(big, gap), ...target],
-                    boxes: all('.laptop'),
-                    tiles: all('.tiles .tile'),
-                };
+                return { things: ledges };
             },
-            // Keep the viewport floor below the demo so a block can fall off either side.
-            floor(old) {
+            update(blocks) {
                 if (top()) atIntro = true;
                 else if (scrollY >= rim.bounds.min.y) atIntro = false;
-                const edge = Math.max(servicesY, scrollY + innerHeight);
-                const now = !stacked && edge > thingsEnd ? landingY : Math.min(edge, landingY);
-                return top() ? now : Math.max(old, now);
+                if (phone.matches) return inView($('.tunnel'));
+                return top() || blocks.some(({ body }) => !body.isStatic);
+            },
+            // Fade as the top edge crosses the padding below the app.
+            opacity(body, size) {
+                if (body.isStatic) return 0;
+                return fade((sectionEnd + size / 2 - body.position.y) / (sectionEnd - demoEnd));
             },
             place(i, original) {
                 original.style.visibility = 'hidden';
@@ -397,28 +334,40 @@
                     angle: parseFloat(getComputedStyle(original).getPropertyValue('--tilt')) * Math.PI / 180,
                 };
             },
-            lane: part => left + (right - left) * part,
             busy: () => phone.matches ? inView($('.tunnel')) : top(),
-            hurryAbove: () => pageBottom($('#services')),
             steer(block, engine) {
                 const { body, home } = block;
                 if (!top()) {
+                    // Park each block once it has cleared the section. It can no
+                    // longer bounce back into view or collide with the next one.
+                    if (body.isStatic || body.position.y >= sectionEnd + block.size / 2) {
+                        body.collisionFilter.mask = 0;
+                        if (!body.isStatic) Body.setStatic(body, true);
+                        return true;
+                    }
                     if (!block.free) {
                         block.free = true;
                         Body.setVelocity(body, { x: (Math.random() - 0.5) * 5, y: 0 });
                         Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.08);
                     }
+                    // Ease the descent near the bottom so the fade is visible.
+                    body.frictionAir = 0.01 + 0.13 * fade((body.position.y - demoEnd + 320) / 320);
                     if (atIntro && body.position.y < rim.bounds.max.y + block.size / 2) {
                         bounce(block);
                         return true;
                     }
-                    body.restitution = RESTITUTION;
-                    body.friction = FRICTION;
-                    return false;
+                    body.collisionFilter.mask = BLOCK | EDGE;
+                    return true;
                 }
                 // At the top of the page each block glides back into the tunnel and on to Bob.
                 const part = share(home.order, engine.timing.timestamp);
                 Object.assign(home, along(part));
+                body.frictionAir = 0.01;
+                if (body.isStatic) {
+                    Body.setStatic(body, false);
+                    Body.setPosition(body, home);
+                    Body.setAngle(body, home.angle);
+                }
                 // Wrap under the laptops, never across the headline or offscreen.
                 if (!block.free && part < home.part) {
                     Body.setPosition(body, home);
@@ -441,27 +390,48 @@
         };
     }
 
-    // Second playground: a pile in the last section, dropped when it comes into view.
+    // Drop the full set once the landing area above the footer is in view.
     function lastScene() {
         const section = $('.last-call');
-        const order = originals.map((_, i) => i * 3 % originals.length);
-        let open = false;
+        let start, floor, open = false;
         return {
-            things: () => ({ letters: letters(section.querySelector('h2')), boxes: [...section.querySelectorAll('img, .button')], tiles: [] }),
-            floor: () => pageBottom(section),
-            place: (i, original, size, width) => ({
-                x: width * (order[i] + 0.7) / (originals.length + 0.4),
-                y: pageTop(section) - size * (0.8 + i * 0.55),
-                angle: (i % 2 ? 1 : -1) * (0.2 + i * 0.12),
-            }),
-            lane: part => document.documentElement.clientWidth * part,
-            hurryAbove: () => 0,
-            steer(block) {
-                if (!phone.matches && !open && scrollY + innerHeight > pageTop(section) + 220) open = true;
-                block.el.style.visibility = open ? '' : 'hidden';
+            measure() {
+                start = pageTop(section);
+                floor = pageBottom(section);
+                return {
+                    floor,
+                    things: [
+                        ...letters(section.querySelector('h2')).map(box => solid(box)),
+                        ...all('.last-call img, .last-call .button').map(el => solid(el.getBoundingClientRect())),
+                    ],
+                };
+            },
+            update() {
+                const wasOpen = open;
+                const bottom = scrollY + innerHeight;
+                if (phone.matches || bottom <= start) open = false;
+                else if (bottom >= floor - 1) open = true;
+                return open || wasOpen;
+            },
+            place(i, original, size, width) {
+                const order = i * 3 % originals.length;
+                return {
+                    x: width * (order + 0.7) / (originals.length + 0.4),
+                    lane: width * (order + 0.5) / originals.length,
+                    y: start - size * (0.5 + i * 0.4),
+                    angle: (i % 2 ? 1 : -1) * (0.2 + i * 0.12),
+                };
+            },
+            // Stagger their entrance without drawing over the questions above.
+            opacity(body, size) {
+                return open ? fade((body.position.y - start) / size + 0.35) : 0;
+            },
+            steer({ body, home }) {
                 if (open) return false;
-                Body.setPosition(block.body, block.home);
-                Body.setVelocity(block.body, { x: 0, y: 0 });
+                Body.setPosition(body, home);
+                Body.setAngle(body, home.angle);
+                Body.setVelocity(body, { x: 0, y: 0 });
+                Body.setAngularVelocity(body, 0);
                 return true;
             },
         };
@@ -472,7 +442,9 @@
         await Promise.allSettled(originals.flatMap(el => el.getAnimations()).map(animation => animation.finished));
         const demo = $('.demo');
         const grounds = [playground(heroScene(demo)), playground(lastScene())];
-        addEventListener('scroll', () => grounds.forEach(ground => ground.wake()), { passive: true });
+        const onScroll = () => grounds.forEach(ground => ground.onScroll());
+        addEventListener('scroll', onScroll, { passive: true });
+        addEventListener('resize', onScroll);
 
         const dimensions = () => [
             document.body.offsetWidth, document.body.offsetHeight,
