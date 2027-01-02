@@ -1327,7 +1327,7 @@ const wins={}
 const looks={Alice:['#c3a1f0','#8a5fd0','#78e1bf'],Bob:['#5fd0bb','#2c8f7d','#d9f27c']}
 const game=()=>`<button class="hop" aria-label="Onion Hop. Press space to jump"><canvas aria-hidden="true"></canvas><span class="hop-top"><span data-wins></span><b data-score></b></span><span class="hop-say" role="status"></span></button>`
 function runGame(b,pal){
- const cv=b.querySelector('canvas'),c=cv.getContext('2d'),say=b.querySelector('.hop-say'),R=15,X=62,PX=118,me0=me(),duo=pal?[me0,pal].sort():[]
+ const cv=b.querySelector('canvas'),c=cv.getContext('2d'),say=b.querySelector('.hop-say'),R=15,X=100,PX=46,me0=me(),duo=pal?[me0,pal].sort():[]
  let W,H,G,k,state='ready',y=0,v=0,far=0,score=0,walls=[],next=0,want=0,last=0,ended=0,touched=false,p={y:0,v:0,x:PX,score:0,stop:0,out:false}
  const head=()=>{b.querySelector('[data-wins]').innerHTML=pal?`<i></i>${duo.map(n=>`${n} ${wins[n]||0}`).join(' · ')}`:'';b.querySelector('[data-score]').textContent=score}
  const words=(a,s,go)=>{say.innerHTML=`<b>${a}</b><span>${s}</span><i>${go}</i>`;say.hidden=false}
